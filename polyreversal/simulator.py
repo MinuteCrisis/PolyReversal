@@ -1,9 +1,10 @@
 from dataclasses import dataclass, field, asdict
 from collections import defaultdict
 from datetime import datetime, timezone
-from math import inf
+from math import isfinite
 from .models import fee, opposite
 from .features import score
+from .sizing import limits
 
 
 @dataclass(frozen=True)
@@ -25,14 +26,23 @@ class Config:
     min_score: float = 0
     max_age: float = 15
     settlement_delay: float = 60
+    sizing_mode: str = "equity"
+    initial_fraction: float = .08
+    exposure_fraction: float = .20
+    reserve_fraction: float = .40
+    daily_loss_fraction: float = .08
 
     def __post_init__(self):
-        if not (0 < self.entry < self.pair_target < 1 and self.balance > 0 and
+        if not (all(isfinite(v) for v in vars(self).values() if isinstance(v, (int, float))) and
+                0 < self.entry < self.pair_target < 1 and self.balance > 0 and
                 self.initial_budget > 0 and self.max_exposure >= self.initial_budget and
                 self.max_positions > 0 and self.daily_loss > 0 and self.reserve >= 0 and
                 self.latency >= 0 and self.max_wait > 0 and self.min_remaining >= 0 and
                 self.exit_policy in ("hold", "sell", "hedge") and 0 <= self.min_score <= 1 and
-                self.max_age > 0 and self.settlement_delay >= 0 and 0 <= self.stop_bid < 1 and 0 <= self.max_pair_loss < 1):
+                self.max_age > 0 and self.settlement_delay >= 0 and 0 <= self.stop_bid < 1 and 0 <= self.max_pair_loss < 1 and
+                self.sizing_mode in ("equity", "fixed") and
+                all(isfinite(x) and 0 < x <= 1 for x in (self.initial_fraction, self.exposure_fraction,
+                    self.reserve_fraction, self.daily_loss_fraction)) and self.initial_fraction <= self.exposure_fraction):
             raise ValueError("Invalid strategy configuration")
 
 
@@ -48,6 +58,10 @@ class Position:
     limit: float = 0
     reserved: float = 0
     qty: float = 0
+    original_qty: float = 0
+    exposure_limit: float = 0
+    entry_equity: float = 0
+    entry_budget: float = 0
     cost: float = 0
     hedged: float = 0
     hedge_cost: float = 0
@@ -70,7 +84,13 @@ class Simulator:
         cash = c.balance
         positions, seen, history, trades, equity = {}, set(), defaultdict(list), [], []
         daily = defaultdict(float)
+        day_open = {}
         prior = defaultdict(lambda: [0, 0])
+
+        def equity_value():
+            # Keep unsold shares at acquisition cost and account for partial exits.
+            return max(0, cash + sum(p.cost * p.qty / p.original_qty + p.hedge_cost
+                       for p in positions.values() if p.original_qty > 0))
         # Settlement is processed at expiry, after all pre-expiry snapshots.
         events = [(s.ts, 1, i, s) for i, s in enumerate(snapshots)]
         ends = {s.market: s.end for s in snapshots}
@@ -89,11 +109,13 @@ class Simulator:
             p.transition("COMPLETED", ts)
             trades.append({"market": p.market, "coin": p.coin, "side": p.side,
                            "pnl": pnl, "reason": reason, "completed_pair": p.hedged >= p.qty-1e-8,
+                           "entry_equity": p.entry_equity, "initial_budget_limit": p.entry_budget,
+                           "exposure_limit": p.exposure_limit, "first_leg_cost": p.cost,
                            "timeline": p.timeline})
             prior[p.coin][0] += int(p.hedged >= p.qty-1e-8)
             prior[p.coin][1] += 1
             positions.pop(p.market, None)
-            equity.append((ts, cash + sum(x.cost+x.hedge_cost for x in positions.values())))
+            equity.append((ts, equity_value()))
 
         def buy(p, s, hedge=False, limit=None):
             nonlocal cash
@@ -102,7 +124,11 @@ class Simulator:
             q, value = s.book(side).fill(wanted, limit if limit is not None else p.limit)
             charge = fee(q, value, s.fee_rate)
             # Do not spend cash reserved for other positions or the minimum reserve.
-            available = cash - c.reserve - sum(x.reserved for x in positions.values() if x is not p)
+            day = datetime.fromtimestamp(s.ts, timezone.utc).date().isoformat()
+            risk = limits(c, equity_value(), day_open[day])
+            available = cash - risk.reserve - sum(x.reserved for x in positions.values() if x is not p)
+            if hedge and value + charge > p.exposure_limit - p.cost - p.hedge_cost + 1e-9:
+                return 0
             if value + charge > available + 1e-9:
                 return 0
             cash -= value + charge
@@ -112,11 +138,15 @@ class Simulator:
                 p.reserved = max(0, p.reserved - value - charge)
             else:
                 p.qty += q
+                p.original_qty += q
                 p.cost += value + charge
                 p.reserved = max(0, p.reserved - value - charge)
             return q
 
         for ts, kind, _, item in events:
+            day = datetime.fromtimestamp(ts, timezone.utc).date().isoformat()
+            if day not in day_open:
+                day_open[day] = equity_value()
             if kind == 0:
                 p = positions.get(item)
                 if not p:
@@ -182,9 +212,9 @@ class Simulator:
                             p.due = ts+c.latency
                             p.transition("HEDGE_ORDER_PENDING", ts)
                 continue
-            day = datetime.fromtimestamp(ts, timezone.utc).date().isoformat()
+            risk = limits(c, equity_value(), day_open[day])
             if (s.market in seen or s.end-ts < c.min_remaining or len(positions) >= c.max_positions
-                    or daily[day] <= -c.daily_loss):
+                    or risk.initial <= 0 or risk.exposure <= 0 or daily[day] <= -risk.daily_loss):
                 continue
             candidates = [(s.book(side).asks[0].price, side) for side in ("UP", "DOWN")
                           if s.book(side).asks and s.book(side).asks[0].price <= c.entry]
@@ -195,22 +225,25 @@ class Simulator:
             if score(h, side, (wins+1)/(total+2))[0] < c.min_score:
                 continue
             unit = price + fee(1, price, s.fee_rate)
-            qty = min(c.initial_budget/unit, c.max_exposure/(c.pair_target+s.fee_rate/2))
+            qty = min(risk.initial/unit, risk.exposure/(c.pair_target+s.fee_rate/2))
             budget = qty*unit
             # Reserve the worst-case complementary purchase including a fee buffer.
             reserve = qty * (1-price + s.fee_rate/4)
             committed = sum(x.reserved for x in positions.values())
-            if cash-c.reserve-committed < budget+reserve:
+            if cash-risk.reserve-committed < budget+reserve:
                 continue
             p = Position(s.market, s.coin, side, s.end, due=ts+c.latency,
-                         requested=qty, limit=price, reserved=reserve+budget)
+                         requested=qty, limit=price, reserved=reserve+budget, exposure_limit=risk.exposure,
+                         entry_equity=equity_value(), entry_budget=risk.initial)
             p.transition("FIRST_ORDER_PENDING", ts)
             positions[s.market] = p
             seen.add(s.market)
         if positions and as_of is None:
             raise ValueError("Unsettled positions remain")
-        result = report(trades, equity, c.balance, cash + sum(p.cost+p.hedge_cost for p in positions.values()), daily)
+        result = report(trades, equity, c.balance, equity_value(), daily)
         result["cash"] = cash
+        result["sizing_mode"] = c.sizing_mode
+        result["current_limits"] = vars(limits(c, equity_value(), day_open.get(day, equity_value()))) if events else vars(limits(c, equity_value(), equity_value()))
         result["open_positions"] = [asdict(p) for p in positions.values()]
         return result
 

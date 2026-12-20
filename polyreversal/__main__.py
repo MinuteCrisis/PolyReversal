@@ -45,6 +45,9 @@ def main():
     p.add_argument("--port", type=int, default=8765)
     sub.add_parser("resume")
     sub.add_parser("status")
+    p = sub.add_parser("sizing")
+    p.add_argument("--config")
+    p.add_argument("--balances", default="15,25,50,100")
     p = sub.add_parser("import")
     p.add_argument("file", help="JSONL records with type market, snapshot or outcome")
     args = parser.parse_args()
@@ -104,6 +107,11 @@ def main():
     elif args.command == "serve":
         from .local import serve
         serve(args.db, args.port)
+    elif args.command == "sizing":
+        from dataclasses import asdict
+        from .sizing import limits
+        values = [float(x) for x in args.balances.split(",")]
+        output([{"equity": v, **asdict(limits(config, v, v))} for v in values])
     elif args.command == "import":
         from .models import Snapshot
         store = Store(args.db)

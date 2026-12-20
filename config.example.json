@@ -12,5 +12,10 @@
   "max_wait": 300,
   "exit_policy": "hold",
   "min_score": 0,
-  "max_age": 15
+  "max_age": 15,
+  "sizing_mode": "equity",
+  "initial_fraction": 0.08,
+  "exposure_fraction": 0.20,
+  "reserve_fraction": 0.40,
+  "daily_loss_fraction": 0.08
 }

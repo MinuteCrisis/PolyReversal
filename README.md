@@ -50,6 +50,24 @@ Optimization splits by interval start into chronological 60% training, 20% valid
 
 ## Paper operation
 
+### Capital sizing
+
+Equity sizing is the default in backtests, analysis, optimization and paper trading. The shared policy uses cash plus the acquisition cost of remaining shares. It compounds realized gains and reduces subsequent allocations after losses. Open shares are carried at cost, so this is not a liquidation-value estimate.
+
+| Cost-basis equity | Initial budget | Market exposure limit | Cash reserve | Daily loss limit at day open |
+|---:|---:|---:|---:|---:|
+| $25 | $2 | $5 | $10 | $2 |
+| $50 | $4 | $10 | $20 | $4 |
+| $100 | $8 | $20 | $40 | $8 |
+
+The cash reserve has a $10 minimum. Daily loss limits use equity at the first observed event of each UTC day and remain fixed for that day. Available cash and reservations for existing positions can prevent entry. The percentages are experimental defaults and should be validated with real data.
+
+Configure `initial_fraction`, `exposure_fraction`, `reserve_fraction` and `daily_loss_fraction` in the JSON configuration. Set `sizing_mode` to `fixed` to use `initial_budget`, `max_exposure` and `daily_loss` as fixed dollar limits. The `reserve` field is the cash floor in equity mode and the cash reserve in fixed mode. Existing paper runs created before equity sizing require `"sizing_mode": "fixed"` to resume with their original sizing.
+
+Trade reports include entry equity, budget limit, exposure limit and first-leg cost. Use those fields to inspect sizing across assets and outcomes.
+
+Preview the limits for other balances with `python -m polyreversal sizing --balances 15,25,50,100`. Add `--config config.example.json` to preview a custom configuration.
+
 With a collector running, start these commands in separate terminals.
 
 ```powershell
