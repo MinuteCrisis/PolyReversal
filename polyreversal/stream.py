@@ -3,7 +3,7 @@ import json
 import logging
 import time
 from itertools import groupby
-from .collector import discover, resolve_market, COINS
+from .collector import discover, resolve_market, attach_minimums, COINS
 from .models import Snapshot
 
 log = logging.getLogger(__name__)
@@ -74,7 +74,20 @@ async def stream(store, interval=2, coins=COINS):
     delay = 1
     while True:
         try:
-            markets = await asyncio.to_thread(discover, coins)
+            cached = [m for m in store.current_markets(time.time())
+                      if m["coin"] in coins and all(k in m for k in ("up_id", "down_id"))]
+            if cached and any("min_up" not in m or "min_down" not in m for m in cached):
+                try:
+                    cached = await asyncio.to_thread(attach_minimums, cached)
+                except (OSError, ValueError, KeyError):
+                    cached = []
+            if {m["coin"] for m in cached} == set(coins):
+                markets = cached
+            else:
+                found = await asyncio.to_thread(discover, coins)
+                by_coin = {m["coin"]: m for m in cached}
+                by_coin.update({m["coin"]: m for m in found})
+                markets = list(by_coin.values())
             if not markets:
                 raise ValueError("No eligible markets discovered")
             for m in markets:
@@ -113,6 +126,7 @@ async def stream(store, interval=2, coins=COINS):
                             if not m["start"] <= now < m["end"]:
                                 continue
                             row = {k: m[k] for k in ("market", "coin", "start", "end", "fee_rate")}
+                            row.update(min_up=m["min_up"], min_down=m["min_down"])
                             row.update(ts=now, up=books.export(a), down=books.export(b))
                             Snapshot.parse(row)
                             store.snapshot(row)

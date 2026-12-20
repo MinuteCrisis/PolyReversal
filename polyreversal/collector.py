@@ -37,6 +37,17 @@ def array(value):
     return json.loads(value) if isinstance(value, str) else value
 
 
+def attach_minimums(markets):
+    ids = [m[k] for m in markets for k in ("up_id", "down_id")]
+    books = request(CLOB+"/books", [{"token_id": x} for x in ids], attempts=1)
+    minimums = {str(b["asset_id"]): float(b["min_order_size"]) for b in books}
+    for m in markets:
+        m["min_up"], m["min_down"] = minimums[m["up_id"]], minimums[m["down_id"]]
+        if min(m["min_up"], m["min_down"]) <= 0:
+            raise ValueError("Invalid minimum order size")
+    return markets
+
+
 def discover(coins=COINS, now=None):
     """Resolve current interval slugs through Gamma and validate outcome identities."""
     now = time.time() if now is None else now
@@ -74,6 +85,12 @@ def discover(coins=COINS, now=None):
                 result.extend(f.result())
             except Exception as e:
                 log.warning("Discovery failed: %s", e)
+    if result:
+        try:
+            attach_minimums(result)
+        except (OSError, ValueError, KeyError, TypeError):
+            log.warning("Cannot verify order minimums; skipping discovered markets")
+            return []
     return result
 
 
@@ -96,6 +113,7 @@ def collect_once(markets, store, max_skew=5):
             if abs(stamps[0]-stamps[1]) > max_skew or max(now-t for t in stamps) > max_skew:
                 continue
             row = {k: m[k] for k in ("market", "coin", "start", "end", "fee_rate")}
+            row.update(min_up=m["min_up"], min_down=m["min_down"])
             row.update(ts=now, up={k: up[k] for k in ("asks", "bids")},
                        down={k: down[k] for k in ("asks", "bids")})
             Snapshot.parse(row)
@@ -125,6 +143,18 @@ def resolve_market(m, attempts=1):
         tokens = request(url, attempts=attempts)["data"]
         tokens = [t for t in tokens if t.get("condition_id") == m["market"]]
         expected = {m["up_id"]: "UP", m["down_id"]: "DOWN"}
+        identities_match = (len(tokens) == 2 and {t["token_id"] for t in tokens} == set(expected)
+                            and all(str(t.get("outcome", "")).upper() == expected[t["token_id"]]
+                                    for t in tokens))
+        if identities_match and {t.get("outcome_index") for t in tokens} == {0, 1}:
+            resolution = request("https://data-api.polymarket.com/v2/resolutions?" +
+                                 urllib.parse.urlencode({"condition": m["market"]}), attempts=attempts)
+            for row in resolution.get("data", []):
+                payouts = row.get("payouts") or []
+                if (row.get("condition_id") == m["market"] and row.get("status") == "resolved"
+                        and row.get("market_type") == "BINARY" and sorted(payouts) == [0, 1000000]):
+                    winner = next(t for t in tokens if t["outcome_index"] == payouts.index(1000000))
+                    return m["market"], expected[winner["token_id"]]
         if (len(tokens) == 2 and {t["token_id"] for t in tokens} == set(expected)
                 and all(t.get("resolved") is True and t.get("closed") is True
                         and str(t.get("outcome", "")).upper() == expected[t["token_id"]]

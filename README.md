@@ -41,6 +41,7 @@ Binance spot is supplemental and is labeled as such. The Chainlink command uses 
 ```powershell
 .\.venv\Scripts\python.exe -m polyreversal backtest --config config.example.json --output reports/backtest.json
 .\.venv\Scripts\python.exe -m polyreversal analyse --output reports/reversals.json
+.\.venv\Scripts\python.exe -m polyreversal evaluate-scores --output reports/score-evaluation.json
 .\.venv\Scripts\python.exe -m polyreversal optimize --output reports/optimization.json
 # Larger search across exit policies, wait times and score thresholds:
 .\.venv\Scripts\python.exe -m polyreversal optimize --extended --output reports/extended.json
@@ -57,6 +58,12 @@ Run a time-limited public-feed experiment with simulated orders and no wallet cr
 ```
 
 The run records its own SQLite database and writes a JSON report. Outcomes are reconciled using labeled final token payouts, with Gamma as a fallback. Unresolved positions remain open at cost in the report. Short runs test the integration and execution model; they cannot establish a trading advantage. Use the longer validation period described in the development plan for that assessment.
+
+For a 30-day local collection campaign, run `python -m polyreversal.campaign`. Use `--status` to inspect progress and `--stop` to stop it. After a restart, use `--resume` with the same database. The deadline is persisted and downtime is recorded. The computer must remain online for collection. The campaign records public books for later paper replay and submits no orders.
+
+The campaign also advances independent paper portfolios for the baseline, 0.60 and 0.75 score gates, and a 0.60 gate with drawdown control. Inspect `--status` for current results and `--audit` for reference coverage and internal snapshot gaps. These portfolios are exploratory until evaluated on independent periods.
+
+Add `--reference binance` for supplemental spot prices sampled at most once per second. Use `--reference chainlink` with the authenticated environment variables described above for the Chainlink TWAP feed. Check the source against each market's rules.
 
 ## Paper operation
 
@@ -108,7 +115,7 @@ Use real timestamped depth and actual resolved outcomes for research. Optional s
 - The simulator reserves capital for the second leg and enforces position, exposure and realized daily loss limits. Completed pairs are assumed immediately redeemable without a merge charge. Unhedged positions use actual outcomes after a configurable settlement delay. This is an optimistic operational assumption.
 - The rule score uses trailing indicators, opening crossings, book imbalance, time, liquidity and a smoothed historical completion rate. It is a heuristic score, not a calibrated probability. OHLC ATR and ADX approximations are available in the feature module; score inputs depend on reference availability.
 - Exit policies compare holding, selling available first-leg bids and buying a controlled-loss hedge. Risk exits can fail to fill. Drawdown is measured on settled equity with open positions carried at cost. The bootstrap uses active-day results and ignores intraday ruin and changing regimes.
-- The paper process replays the stored history of its run periodically. Long runs may require incremental processing for performance. It does not send orders or hold wallet keys.
+- Paper portfolios advance incrementally from persisted checkpoints. A full replay can independently verify their results. It does not send orders or hold wallet keys.
 - No production execution, wallet integration or full commercial dashboard is included. Those remain gated on credible out-of-sample results and at least 30 days of paper validation. Geographic and account eligibility must be verified by an operator before any future live integration.
 
 ## References

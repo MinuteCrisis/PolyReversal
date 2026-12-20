@@ -24,7 +24,7 @@ def main():
     parser = argparse.ArgumentParser(description="PolyReversal local research and paper trading")
     parser.add_argument("--db", default="data/polyreversal.sqlite")
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("backtest", "optimize", "demo", "analyse"):
+    for name in ("backtest", "optimize", "demo", "analyse", "evaluate-scores"):
         p = sub.add_parser(name)
         p.add_argument("--config", help="JSON strategy configuration")
         p.add_argument("--output")
@@ -58,7 +58,14 @@ def main():
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     config = Config(**json.loads(Path(args.config).read_text(encoding="utf-8"))) if getattr(args, "config", None) else Config()
-    if args.command in ("backtest", "optimize", "demo", "analyse"):
+    if args.command == "evaluate-scores":
+        from .analyser import evaluate_store_scores
+        store = Store(args.db)
+        try:
+            output(evaluate_store_scores(store, config), args.output)
+        finally:
+            store.close()
+    elif args.command in ("backtest", "optimize", "demo", "analyse"):
         if args.command == "demo":
             rows, outcomes = demo()
         else:

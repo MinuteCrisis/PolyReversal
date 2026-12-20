@@ -1,11 +1,12 @@
 from dataclasses import dataclass, field, asdict
 from collections import defaultdict
 from datetime import datetime, timezone
-from math import isfinite
-from .models import fee, opposite
+from math import isfinite, floor
+from .models import fee, opposite, Snapshot, max_buy_price
 from .features import score
 from .sizing import limits
 from .controller import drawdown_scale
+from .liquidity import LiquidityLedger
 
 
 @dataclass(frozen=True)
@@ -86,15 +87,26 @@ class Simulator:
     def __init__(self, config=Config()):
         self.c = config
 
-    def run(self, snapshots, outcomes, as_of=None, resolution_times=None):
+    def run(self, snapshots, outcomes, as_of=None, resolution_times=None, checkpoint=None, save_checkpoint=False):
         c = self.c
-        cash = c.balance
-        positions, seen, history, trades, equity = {}, set(), defaultdict(list), [], []
+        previous = checkpoint or {}
+        watermark = previous.get("watermark", float("-inf"))
+        cash = previous.get("cash", c.balance)
+        positions = {k: Position(**v) for k, v in previous.get("positions", {}).items()}
+        seen = set(previous.get("seen", []))
+        history = defaultdict(list, {k: [Snapshot.parse(v) for v in values]
+                                      for k, values in previous.get("history", {}).items()})
+        trades, equity = previous.get("trades", []), previous.get("equity", [])
         daily = defaultdict(float)
-        day_open = {}
-        peak_equity = c.balance
+        daily.update(previous.get("daily", {}))
+        liquidity = LiquidityLedger()
+        liquidity.used = {(x["market"], x["side"], x["buy"]): {float(p): q for p,q in x["levels"]}
+                          for x in previous.get("liquidity", [])}
+        day_open = previous.get("day_open", {}).copy()
+        peak_equity = previous.get("peak_equity", c.balance)
         scale = 1.0
         prior = defaultdict(lambda: [0, 0])
+        prior.update(previous.get("prior", {}))
 
         def equity_value():
             # Keep unsold shares at acquisition cost and account for partial exits.
@@ -103,10 +115,13 @@ class Simulator:
         # Settlement is processed at expiry, after all pre-expiry snapshots.
         events = [(s.ts, 1, i, s) for i, s in enumerate(snapshots)]
         ends = {s.market: s.end for s in snapshots}
+        ends.update({k: p.end for k, p in positions.items()})
         resolution_times = resolution_times or {}
-        events += [(max(end+c.settlement_delay, resolution_times.get(market, 0)), 0, i, market)
+        events += [(max(end+c.settlement_delay, resolution_times.get(market, 0),
+                        watermark + 0.000001 if market in positions else watermark), 0, i, market)
                    for i, (market, end) in enumerate(ends.items())]
         events.sort(key=lambda e: e[:3])
+        events = [e for e in events if e[0] > watermark]
         if as_of is not None:
             events = [e for e in events if e[0] <= as_of and (e[1] != 0 or e[3] in outcomes)]
 
@@ -120,6 +135,7 @@ class Simulator:
                            "pnl": pnl, "reason": reason, "completed_pair": p.hedged >= p.qty-1e-8,
                            "entry_equity": p.entry_equity, "initial_budget_limit": p.entry_budget,
                            "exposure_limit": p.exposure_limit, "first_leg_cost": p.cost, "risk_scale": p.risk_scale,
+                           "first_leg_shares": p.original_qty, "hedge_cost": p.hedge_cost,
                            "timeline": p.timeline})
             prior[p.coin][0] += int(p.hedged >= p.qty-1e-8)
             prior[p.coin][1] += 1
@@ -130,7 +146,10 @@ class Simulator:
             nonlocal cash
             side = opposite(p.side) if hedge else p.side
             wanted = p.qty-p.hedged if hedge else p.requested
-            q, value = s.book(side).fill(wanted, limit if limit is not None else p.limit)
+            if wanted + 1e-9 < s.minimum(side):
+                return 0
+            q, value, fills = liquidity.quote(s.market, side, s.book(side), wanted,
+                                               limit if limit is not None else p.limit)
             charge = fee(q, value, s.fee_rate)
             # Do not spend cash reserved for other positions or the minimum reserve.
             day = datetime.fromtimestamp(s.ts, timezone.utc).date().isoformat()
@@ -141,6 +160,7 @@ class Simulator:
             if value + charge > available + 1e-9:
                 return 0
             cash -= value + charge
+            liquidity.commit(s.market, side, fills)
             if hedge:
                 p.hedged += q
                 p.hedge_cost += value + charge
@@ -173,6 +193,8 @@ class Simulator:
                 finish(p, ts, payout, "pair" if p.hedged >= p.qty-1e-8 else "settlement")
                 continue
             s = item
+            liquidity.observe(s.market, "UP", s.up)
+            liquidity.observe(s.market, "DOWN", s.down)
             h = history[s.market]
             h.append(s)
             p = positions.get(s.market)
@@ -196,8 +218,11 @@ class Simulator:
                         finish(p, ts, p.qty, "pair")
                         continue
                 elif p.state == "EXIT_PENDING" and ts >= p.due:
-                    q, value = s.book(p.side).fill(p.qty-p.hedged, 0, buy=False)
+                    q, value, fills = (liquidity.quote(s.market, p.side, s.book(p.side),
+                                                      p.qty-p.hedged, 0, buy=False)
+                        if p.qty-p.hedged+1e-9 >= s.minimum(p.side) else (0, 0, []))
                     if q:
+                        liquidity.commit(s.market, p.side, fills, buy=False)
                         cash += value-fee(q, value, s.fee_rate)
                         p.proceeds += value-fee(q, value, s.fee_rate)
                         p.qty -= q
@@ -206,7 +231,7 @@ class Simulator:
                         continue
                     p.transition("WAITING_FOR_REVERSAL", ts)
                 if p.state == "WAITING_FOR_REVERSAL":
-                    target = c.pair_target - p.cost/p.qty
+                    target = max_buy_price(c.pair_target - p.cost/p.qty, s.fee_rate)
                     opp = s.book(opposite(p.side))
                     if opp.asks and opp.asks[0].price <= target and target > 0:
                         p.limit = target
@@ -218,7 +243,7 @@ class Simulator:
                             p.due = ts+c.latency
                             p.transition("EXIT_PENDING", ts)
                         elif c.exit_policy == "hedge" and opp.asks:
-                            p.limit = min(1, 1+c.max_pair_loss-p.cost/p.qty-s.fee_rate/4)
+                            p.limit = max_buy_price(1+c.max_pair_loss-p.cost/p.qty, s.fee_rate)
                             if p.limit <= 0:
                                 continue
                             p.due = ts+c.latency
@@ -238,6 +263,9 @@ class Simulator:
                 continue
             unit = price + fee(1, price, s.fee_rate)
             qty = min(risk.initial/unit, risk.exposure/(c.pair_target+s.fee_rate/2))
+            qty = floor(qty*100 + 1e-9)/100
+            if qty < max(s.minimum(side), s.minimum(opposite(side))):
+                continue
             budget = qty*unit
             # Reserve the worst-case complementary purchase including a fee buffer.
             reserve = qty * (1-price + s.fee_rate/4)
@@ -261,6 +289,24 @@ class Simulator:
         result["controller"] = {"mode": c.controller, "scale": scale, "peak_equity": peak_equity}
         result["current_limits"] = vars(limits(c, equity_value(), day_open.get(day, equity_value()), scale)) if events else vars(limits(c, equity_value(), equity_value(), scale))
         result["open_positions"] = [asdict(p) for p in positions.values()]
+        if save_checkpoint:
+            if as_of is None:
+                raise ValueError("Checkpoint requires an as_of watermark")
+            active = {k for k, h in history.items() if h and h[-1].end > as_of} | set(positions)
+            def feature_row(s):
+                return {"market": s.market, "coin": s.coin, "ts": s.ts, "start": s.start, "end": s.end,
+                        "fee_rate": s.fee_rate, "underlying": s.underlying, "opening": s.opening,
+                        "reference_source": s.reference_source, "volume": s.volume,
+                        "min_up": s.min_up, "min_down": s.min_down,
+                        "up": {"asks": [], "bids": []}, "down": {"asks": [], "bids": []}}
+            result["checkpoint"] = {
+                "watermark": as_of, "cash": cash, "positions": {k: asdict(p) for k,p in positions.items()},
+                "seen": sorted(seen & active),
+                "history": {k: [feature_row(s) for s in history[k]] for k in active if k in history},
+                "liquidity": [{"market": k[0], "side": k[1], "buy": k[2], "levels": list(v.items())}
+                              for k,v in liquidity.used.items() if k[0] in active],
+                "day_open": day_open, "daily": dict(daily), "prior": dict(prior),
+                "trades": trades, "equity": equity, "peak_equity": peak_equity}
         return result
 
 

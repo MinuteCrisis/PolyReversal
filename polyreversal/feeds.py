@@ -2,9 +2,36 @@ import asyncio
 import json
 import logging
 import os
+import time
 from datetime import datetime
 
 log = logging.getLogger(__name__)
+
+
+async def binance_openings(store, coins):
+    """Capture the current Binance spot candle open when it becomes available."""
+    from .collector import request
+    captured = set()
+    previous_start = None
+    while True:
+        start = int(time.time())//900*900
+        if start != previous_start:
+            captured.clear()
+            previous_start = start
+        semaphore = asyncio.Semaphore(3)
+        async def one(coin):
+            async with semaphore:
+                try:
+                    url = ("https://api.binance.com/api/v3/klines?symbol="+coin+
+                           "USDT&interval=1m&startTime="+str(start*1000)+"&limit=1")
+                    candles = await asyncio.to_thread(request, url, None, 1)
+                    if candles and int(candles[0][0]) == start*1000:
+                        store.reference_opening(coin, "binance_spot", start, time.time(), float(candles[0][1]))
+                        captured.add(coin)
+                except (OSError, ValueError, IndexError):
+                    log.warning("Binance opening unavailable for %s", coin)
+        await asyncio.gather(*(one(c) for c in coins if c not in captured))
+        await asyncio.sleep(15 if len(captured) < len(coins) else max(1, start+900-time.time()))
 
 
 async def feed(store, provider, coins):
@@ -18,6 +45,7 @@ async def feed(store, provider, coins):
                 raise ValueError(f"Set {key} in the environment for PolyBolt access")
         url = "wss://ws-live-v2.polymarket.com/ws"
     delay = 1
+    last_sample = {}
     while True:
         try:
             async with websockets.connect(url, open_timeout=20) as ws:
@@ -38,7 +66,10 @@ async def feed(store, provider, coins):
                         x = data.get("data", {})
                         if x.get("e") == "trade":
                             coin = x["s"].removesuffix("USDT")
-                            store.reference_price(coin, "binance_spot", x["T"]/1000, float(x["p"]))
+                            ts = x["T"]/1000
+                            if ts-last_sample.get(coin, 0) >= 1:
+                                store.reference_price(coin, "binance_spot", ts, float(x["p"]))
+                                last_sample[coin] = ts
                     elif data.get("channel") == "price.crypto.twap" and not data.get("snapshot"):
                         x = data["payload"]
                         stamp = x["timestamp"]

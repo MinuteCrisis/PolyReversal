@@ -54,23 +54,30 @@ class Snapshot:
     opening: float | None = None
     reference_source: str | None = None
     volume: float | None = None
+    min_up: float = 5
+    min_down: float = 5
 
     @classmethod
     def parse(cls, row):
         s = cls(str(row["market"]), str(row["coin"]), float(row["ts"]), float(row["start"]),
                 float(row["end"]), Book.parse(row["up"]), Book.parse(row["down"]),
                 float(row["fee_rate"]), row.get("underlying"), row.get("opening"), row.get("reference_source"),
-                row.get("volume"))
+                row.get("volume"), float(row.get("min_up", 5)), float(row.get("min_down", 5)))
         if not all(isfinite(x) for x in (s.ts, s.start, s.end, s.fee_rate)) or not s.start <= s.ts < s.end or not 0 <= s.fee_rate <= 1:
             raise ValueError("Invalid snapshot times or fee rate")
         if any(x is not None and (not isfinite(x) or x <= 0) for x in (s.underlying, s.opening)):
             raise ValueError("Invalid reference price")
         if s.volume is not None and (not isfinite(s.volume) or s.volume < 0):
             raise ValueError("Invalid interval volume")
+        if not all(isfinite(x) and x > 0 for x in (s.min_up, s.min_down)):
+            raise ValueError("Invalid minimum order size")
         return s
 
     def book(self, side):
         return self.up if side == "UP" else self.down
+
+    def minimum(self, side):
+        return self.min_up if side == "UP" else self.min_down
 
 
 def fee(quantity, notional, rate):
@@ -79,6 +86,20 @@ def fee(quantity, notional, rate):
         return 0.0
     price = notional / quantity
     return quantity * rate * price * (1 - price)
+
+
+def max_buy_price(all_in, rate):
+    """Highest price whose taker fee fits the per-share budget."""
+    if all_in <= 0:
+        return 0.0
+    lo, hi = 0.0, min(1.0, all_in)
+    for _ in range(40):
+        mid = (lo+hi)/2
+        if mid + rate*mid*(1-mid) <= all_in:
+            lo = mid
+        else:
+            hi = mid
+    return lo
 
 
 def opposite(side):

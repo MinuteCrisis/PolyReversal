@@ -1,4 +1,5 @@
 import unittest
+import json
 from dataclasses import replace
 from polyreversal.models import Snapshot
 from polyreversal.simulator import Config, Simulator
@@ -16,6 +17,23 @@ def market(name, start, hedge):
 
 
 class SizingTests(unittest.TestCase):
+    def test_checkpoint_matches_continuous_replay(self):
+        rows = market("a", 0, True) + market("b", 900, False)
+        outcomes = {"a":"UP", "b":"DOWN"}
+        times = {"a": 960, "b": 1860}
+        sim = Simulator(replace(Config(), controller="drawdown"))
+        expected = sim.run(rows, outcomes, as_of=2000, resolution_times=times)
+        checkpoint = None
+        previous = -1
+        for cutoff in (10, 12, 20, 22, 950, 960, 1000, 1860, 2000):
+            result = sim.run([s for s in rows if previous < s.ts <= cutoff], outcomes,
+                             as_of=cutoff, resolution_times=times, checkpoint=checkpoint, save_checkpoint=True)
+            checkpoint = json.loads(json.dumps(result.pop("checkpoint")))
+            previous = cutoff
+        for key in ("ending", "cash", "net_profit", "trades", "trade_details", "controller",
+                    "hedge_completion_rate", "max_drawdown_settled"):
+            self.assertEqual(result[key], expected[key], key)
+
     def test_limits_scale_and_reserve_floor(self):
         c = Config()
         self.assertEqual(limits(c, 25, 25).initial, 2)
@@ -56,7 +74,7 @@ class SizingTests(unittest.TestCase):
         self.assertAlmostEqual(drawdown_scale(90, 100, .2, .25), .5)
         self.assertEqual(drawdown_scale(50, 100, .2, .25), .25)
         rows = market("a", 0, False) + market("b", 1800, True)
-        r = Simulator(replace(Config(), controller="drawdown", daily_loss_fraction=1)).run(
+        r = Simulator(replace(Config(), balance=100, controller="drawdown", daily_loss_fraction=1)).run(
             rows, {"a":"DOWN", "b":"UP"})
         a,b = r["trade_details"]
         self.assertEqual(a["risk_scale"], 1)
