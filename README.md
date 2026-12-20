@@ -69,7 +69,7 @@ Use `python -m polyreversal import records.jsonl`. Each line is a JSON object wi
 {"type":"outcome","market":"example","outcome":"DOWN"}
 ```
 
-Use real timestamped depth and actual resolved outcomes for research. Optional snapshot fields are `underlying`, `opening` and `reference_source`. Prices are in dollars per share, sizes in shares, times in Unix seconds and fee rates as fractions. The sample above illustrates the format only.
+Use real timestamped depth and actual resolved outcomes for research. Optional snapshot fields are `underlying`, `opening`, `reference_source` and `volume`. Volume represents non-overlapping underlying volume since the previous observation. Prices are in dollars per share, sizes in shares, times in Unix seconds and fee rates as fractions. The sample above illustrates the format only.
 
 ## Model and limitations
 
