@@ -51,6 +51,18 @@ class SizingTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 replace(Config(), initial_fraction=value)
 
+    def test_drawdown_controller_reduces_new_risk(self):
+        from polyreversal.controller import drawdown_scale
+        self.assertAlmostEqual(drawdown_scale(90, 100, .2, .25), .5)
+        self.assertEqual(drawdown_scale(50, 100, .2, .25), .25)
+        rows = market("a", 0, False) + market("b", 1800, True)
+        r = Simulator(replace(Config(), controller="drawdown", daily_loss_fraction=1)).run(
+            rows, {"a":"DOWN", "b":"UP"})
+        a,b = r["trade_details"]
+        self.assertEqual(a["risk_scale"], 1)
+        self.assertLess(b["risk_scale"], 1)
+        self.assertLess(b["initial_budget_limit"], b["entry_equity"]*.08)
+
 
 if __name__ == "__main__":
     unittest.main()

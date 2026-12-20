@@ -17,5 +17,8 @@
   "initial_fraction": 0.08,
   "exposure_fraction": 0.20,
   "reserve_fraction": 0.40,
-  "daily_loss_fraction": 0.08
+  "daily_loss_fraction": 0.08,
+  "controller": "none",
+  "controller_drawdown": 0.20,
+  "controller_min_scale": 0.25
 }

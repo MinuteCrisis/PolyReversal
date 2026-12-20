@@ -5,6 +5,7 @@ from math import isfinite
 from .models import fee, opposite
 from .features import score
 from .sizing import limits
+from .controller import drawdown_scale
 
 
 @dataclass(frozen=True)
@@ -31,6 +32,9 @@ class Config:
     exposure_fraction: float = .20
     reserve_fraction: float = .40
     daily_loss_fraction: float = .08
+    controller: str = "none"
+    controller_drawdown: float = .20
+    controller_min_scale: float = .25
 
     def __post_init__(self):
         if not (all(isfinite(v) for v in vars(self).values() if isinstance(v, (int, float))) and
@@ -42,7 +46,9 @@ class Config:
                 self.max_age > 0 and self.settlement_delay >= 0 and 0 <= self.stop_bid < 1 and 0 <= self.max_pair_loss < 1 and
                 self.sizing_mode in ("equity", "fixed") and
                 all(isfinite(x) and 0 < x <= 1 for x in (self.initial_fraction, self.exposure_fraction,
-                    self.reserve_fraction, self.daily_loss_fraction)) and self.initial_fraction <= self.exposure_fraction):
+                    self.reserve_fraction, self.daily_loss_fraction, self.controller_drawdown,
+                    self.controller_min_scale)) and self.initial_fraction <= self.exposure_fraction and
+                self.controller in ("none", "drawdown")):
             raise ValueError("Invalid strategy configuration")
 
 
@@ -62,6 +68,7 @@ class Position:
     exposure_limit: float = 0
     entry_equity: float = 0
     entry_budget: float = 0
+    risk_scale: float = 1
     cost: float = 0
     hedged: float = 0
     hedge_cost: float = 0
@@ -85,6 +92,8 @@ class Simulator:
         positions, seen, history, trades, equity = {}, set(), defaultdict(list), [], []
         daily = defaultdict(float)
         day_open = {}
+        peak_equity = c.balance
+        scale = 1.0
         prior = defaultdict(lambda: [0, 0])
 
         def equity_value():
@@ -110,7 +119,7 @@ class Simulator:
             trades.append({"market": p.market, "coin": p.coin, "side": p.side,
                            "pnl": pnl, "reason": reason, "completed_pair": p.hedged >= p.qty-1e-8,
                            "entry_equity": p.entry_equity, "initial_budget_limit": p.entry_budget,
-                           "exposure_limit": p.exposure_limit, "first_leg_cost": p.cost,
+                           "exposure_limit": p.exposure_limit, "first_leg_cost": p.cost, "risk_scale": p.risk_scale,
                            "timeline": p.timeline})
             prior[p.coin][0] += int(p.hedged >= p.qty-1e-8)
             prior[p.coin][1] += 1
@@ -144,6 +153,9 @@ class Simulator:
             return q
 
         for ts, kind, _, item in events:
+            peak_equity = max(peak_equity, equity_value())
+            scale = (drawdown_scale(equity_value(), peak_equity, c.controller_drawdown, c.controller_min_scale)
+                     if c.controller == "drawdown" else 1.0)
             day = datetime.fromtimestamp(ts, timezone.utc).date().isoformat()
             if day not in day_open:
                 day_open[day] = equity_value()
@@ -212,7 +224,7 @@ class Simulator:
                             p.due = ts+c.latency
                             p.transition("HEDGE_ORDER_PENDING", ts)
                 continue
-            risk = limits(c, equity_value(), day_open[day])
+            risk = limits(c, equity_value(), day_open[day], scale)
             if (s.market in seen or s.end-ts < c.min_remaining or len(positions) >= c.max_positions
                     or risk.initial <= 0 or risk.exposure <= 0 or daily[day] <= -risk.daily_loss):
                 continue
@@ -234,7 +246,7 @@ class Simulator:
                 continue
             p = Position(s.market, s.coin, side, s.end, due=ts+c.latency,
                          requested=qty, limit=price, reserved=reserve+budget, exposure_limit=risk.exposure,
-                         entry_equity=equity_value(), entry_budget=risk.initial)
+                         entry_equity=equity_value(), entry_budget=risk.initial, risk_scale=scale)
             p.transition("FIRST_ORDER_PENDING", ts)
             positions[s.market] = p
             seen.add(s.market)
@@ -243,7 +255,11 @@ class Simulator:
         result = report(trades, equity, c.balance, equity_value(), daily)
         result["cash"] = cash
         result["sizing_mode"] = c.sizing_mode
-        result["current_limits"] = vars(limits(c, equity_value(), day_open.get(day, equity_value()))) if events else vars(limits(c, equity_value(), equity_value()))
+        peak_equity = max(peak_equity, equity_value())
+        scale = (drawdown_scale(equity_value(), peak_equity, c.controller_drawdown, c.controller_min_scale)
+                 if c.controller == "drawdown" else 1.0)
+        result["controller"] = {"mode": c.controller, "scale": scale, "peak_equity": peak_equity}
+        result["current_limits"] = vars(limits(c, equity_value(), day_open.get(day, equity_value()), scale)) if events else vars(limits(c, equity_value(), equity_value(), scale))
         result["open_positions"] = [asdict(p) for p in positions.values()]
         return result
 

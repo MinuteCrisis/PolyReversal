@@ -11,8 +11,8 @@ def paper(path, config=Config(), interval=10):
     store = Store(path)
     try:
         saved = store.setting("paper_config")
-        if saved is not None and "sizing_mode" not in saved:
-            saved = asdict(Config(**{**saved, "sizing_mode": "fixed"}))
+        if saved is not None:
+            saved = asdict(Config(**{"sizing_mode": "fixed", **saved}))
         if saved is not None and saved != asdict(config):
             raise ValueError("Paper configuration differs from the persisted run. Use a separate database for a new run.")
         if saved is None:

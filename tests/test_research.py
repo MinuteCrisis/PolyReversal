@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from dataclasses import replace
 from pathlib import Path
 from polyreversal.models import Book, Snapshot, fee
@@ -115,6 +116,38 @@ class ResearchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             books.apply({"event_type":"price_change","price_changes":[
                 {"asset_id":"a","side":"SELL","price":".2","size":"1","epoch":"e","seq":4}]})
+
+    def test_stream_batched_sequences(self):
+        books = LocalBooks()
+        books.apply({"event_type":"book","asset_id":"a","bids":[],"asks":[],"epoch":"e","seq":1})
+        books.apply({"event_type":"price_change","price_changes":[
+            {"asset_id":"a","side":"SELL","price":".2","size":"3","epoch":"e","seq":2},
+            {"asset_id":"a","side":"SELL","price":".3","size":"4","epoch":"e","seq":3},
+            {"asset_id":"a","side":"BUY","price":".1","size":"5","epoch":"e","seq":3}]})
+        self.assertEqual(len(books.export("a")["asks"]), 2)
+        self.assertEqual(len(books.export("a")["bids"]), 1)
+        self.assertEqual(books.books["a"]["seq"], 3)
+
+    def test_resolution_uses_labeled_token_identity(self):
+        from polyreversal.collector import resolve_market
+        market = {"market":"m", "slug":"s", "up_id":"u", "down_id":"d"}
+        tokens = [{"condition_id":"m", "token_id":"d", "outcome":"Down", "resolved":True,
+                   "closed":True, "final_price":1},
+                  {"condition_id":"m", "token_id":"u", "outcome":"Up", "resolved":True,
+                   "closed":True, "final_price":0}]
+        with patch("polyreversal.collector.request", return_value={"data":tokens}):
+            self.assertEqual(resolve_market(market), ("m", "DOWN"))
+
+    def test_resolution_rejects_unconfirmed_tokens(self):
+        from polyreversal.collector import resolve_market
+        market = {"market":"m", "slug":"s", "up_id":"u", "down_id":"d"}
+        tokens = [{"condition_id":"m", "token_id":"u", "outcome":"Up", "resolved":False,
+                   "closed":True, "final_price":1},
+                  {"condition_id":"m", "token_id":"d", "outcome":"Down", "resolved":True,
+                   "closed":True, "final_price":0}]
+        with patch("polyreversal.collector.request", return_value={"data":tokens}), \
+             patch("polyreversal.collector.resolve", return_value=None):
+            self.assertIsNone(resolve_market(market))
 
     def test_ruin_is_deterministic(self):
         self.assertEqual(ruin_estimate({"a":-5}), 1)

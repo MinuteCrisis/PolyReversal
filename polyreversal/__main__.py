@@ -2,6 +2,7 @@ import argparse
 import json
 import logging
 import sys
+from dataclasses import replace
 from pathlib import Path
 from .store import Store
 from .simulator import Config, Simulator
@@ -48,6 +49,10 @@ def main():
     p = sub.add_parser("sizing")
     p.add_argument("--config")
     p.add_argument("--balances", default="15,25,50,100")
+    p = sub.add_parser("compare-controller")
+    p.add_argument("--config")
+    p.add_argument("--as-of", type=float, help="Unix timestamp cutoff")
+    p.add_argument("--output")
     p = sub.add_parser("import")
     p.add_argument("file", help="JSONL records with type market, snapshot or outcome")
     args = parser.parse_args()
@@ -107,6 +112,24 @@ def main():
     elif args.command == "serve":
         from .local import serve
         serve(args.db, args.port)
+    elif args.command == "compare-controller":
+        import time
+        store = Store(args.db)
+        rows, outcomes = store.load_all()
+        times = store.resolution_times()
+        store.close()
+        cutoff = args.as_of if args.as_of is not None else time.time()
+        rows = [s for s in rows if s.ts <= cutoff]
+        if not rows:
+            parser.error("No snapshots available for comparison")
+        result = {}
+        for mode in ("none", "drawdown"):
+            r = Simulator(replace(config, controller=mode)).run(rows, outcomes, as_of=cutoff, resolution_times=times)
+            result[mode] = {k: r[k] for k in ("ending", "cash", "net_profit", "trades",
+                "max_drawdown_settled", "hedge_completion_rate", "controller")}
+            result[mode]["open_positions"] = len(r["open_positions"])
+        result["warning"] = "Open positions are carried at cost. Compare across unseen periods before choosing a policy."
+        output(result, args.output)
     elif args.command == "sizing":
         from dataclasses import asdict
         from .sizing import limits

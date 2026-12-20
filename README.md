@@ -48,6 +48,16 @@ Binance spot is supplemental and is labeled as such. The Chainlink command uses 
 
 Optimization splits by interval start into chronological 60% training, 20% validation and 20% test groups. Training ranks candidates, validation selects from the top ten, and the test set is evaluated once. Repeatedly tuning against the test set invalidates its holdout role. Reports include per-coin P&L, completion rate, average wins and failures, settled drawdown, profit factor, daily P&L, losing streak and an illustrative daily-bootstrap ruin estimate.
 
+## Live-data shadow validation
+
+Run a time-limited public-feed experiment with simulated orders and no wallet credentials.
+
+```powershell
+.\.venv\Scripts\python.exe -m polyreversal.live_validation --seconds 1200 --settle-wait 120
+```
+
+The run records its own SQLite database and writes a JSON report. Outcomes are reconciled using labeled final token payouts, with Gamma as a fallback. Unresolved positions remain open at cost in the report. Short runs test the integration and execution model; they cannot establish a trading advantage. Use the longer validation period described in the development plan for that assessment.
+
 ## Paper operation
 
 ### Capital sizing
@@ -67,6 +77,8 @@ Configure `initial_fraction`, `exposure_fraction`, `reserve_fraction` and `daily
 Trade reports include entry equity, budget limit, exposure limit and first-leg cost. Use those fields to inspect sizing across assets and outcomes.
 
 Preview the limits for other balances with `python -m polyreversal sizing --balances 15,25,50,100`. Add `--config config.example.json` to preview a custom configuration.
+
+An optional proportional drawdown controller reduces new position budgets as cost-basis equity falls from its high-water mark. Set `controller` to `drawdown` to enable it. At the default 20% drawdown scale, a 10% drawdown halves new budgets, subject to the 25% minimum scale. Existing positions and reserve requirements are unchanged. The controller does not predict reversals. Compare it with the baseline using `python -m polyreversal compare-controller` on the same recorded data. Evaluate on unseen periods before selecting it.
 
 With a collector running, start these commands in separate terminals.
 

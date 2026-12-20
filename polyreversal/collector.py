@@ -106,8 +106,8 @@ def collect_once(markets, store, max_skew=5):
     return count
 
 
-def resolve(slug):
-    events = request(GAMMA+"/events?"+urllib.parse.urlencode({"slug": slug}))
+def resolve(slug, attempts=4):
+    events = request(GAMMA+"/events?"+urllib.parse.urlencode({"slug": slug}), attempts=attempts)
     for event in events:
         for m in event.get("markets", []):
             if m.get("slug") != slug or not m.get("closed"):
@@ -116,6 +116,25 @@ def resolve(slug):
             if len(labels) == len(prices) == 2 and sorted(float(p) for p in prices) == [0, 1]:
                 return m["conditionId"], str(labels[[float(p) for p in prices].index(1)]).upper()
     return None
+
+
+def resolve_market(m, attempts=1):
+    """Read final payouts by labeled token identity, then fall back to Gamma."""
+    try:
+        url = "https://data-api.polymarket.com/v2/tokens?" + urllib.parse.urlencode({"condition": m["market"]})
+        tokens = request(url, attempts=attempts)["data"]
+        tokens = [t for t in tokens if t.get("condition_id") == m["market"]]
+        expected = {m["up_id"]: "UP", m["down_id"]: "DOWN"}
+        if (len(tokens) == 2 and {t["token_id"] for t in tokens} == set(expected)
+                and all(t.get("resolved") is True and t.get("closed") is True
+                        and str(t.get("outcome", "")).upper() == expected[t["token_id"]]
+                        and t.get("final_price") in (0, 1) for t in tokens)
+                and sorted(t["final_price"] for t in tokens) == [0, 1]):
+            winner = next(t for t in tokens if t["final_price"] == 1)
+            return m["market"], expected[winner["token_id"]]
+    except (OSError, ValueError, KeyError, TypeError):
+        log.warning("Data API resolution unavailable for %s", m["slug"])
+    return resolve(m["slug"], attempts)
 
 
 def collect(store, interval=2, coins=COINS):
@@ -135,7 +154,7 @@ def collect(store, interval=2, coins=COINS):
                 next_resolution = time.time()+30
             for m in pending:
                 try:
-                    result = resolve(m["slug"])
+                    result = resolve_market(m)
                     if result and result[1] in ("UP", "DOWN"):
                         store.outcome(*result)
                 except (OSError, ValueError):

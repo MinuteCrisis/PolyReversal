@@ -2,7 +2,8 @@ import asyncio
 import json
 import logging
 import time
-from .collector import discover, resolve, COINS
+from itertools import groupby
+from .collector import discover, resolve_market, COINS
 from .models import Snapshot
 
 log = logging.getLogger(__name__)
@@ -33,24 +34,39 @@ class LocalBooks:
                 b = self.books.get(asset)
                 if b is None:
                     continue
-                seq, epoch = changes[0].get("seq"), changes[0].get("epoch")
-                if b["seq"] is not None and (seq is None or epoch != b["epoch"] or seq > b["seq"]+1):
-                    raise ValueError("Book sequence gap; reconnect for fresh snapshots")
-                if seq is not None and b["seq"] is not None and seq <= b["seq"]:
-                    continue
-                for x in changes:
-                    levels = b[x["side"]]
-                    price, size = float(x["price"]), float(x["size"])
-                    if size:
-                        levels[price] = size
-                    else:
-                        levels.pop(price, None)
-                b.update(seq=seq, epoch=epoch, received=time.time())
+                # One message can contain several consecutive sequences per asset.
+                for (epoch, seq), group in groupby(changes, key=lambda x: (x.get("epoch"), x.get("seq"))):
+                    if b["seq"] is not None and (seq is None or epoch != b["epoch"] or seq > b["seq"]+1):
+                        raise ValueError("Book sequence gap; reconnect for fresh snapshots")
+                    if seq is not None and b["seq"] is not None and seq <= b["seq"]:
+                        continue
+                    for x in group:
+                        levels = b[x["side"]]
+                        price, size = float(x["price"]), float(x["size"])
+                        if size:
+                            levels[price] = size
+                        else:
+                            levels.pop(price, None)
+                    b.update(seq=seq, epoch=epoch, received=time.time())
 
     def export(self, asset):
         b = self.books[asset]
         return {"bids": [{"price": p, "size": q} for p, q in b["BUY"].items() if 0 < p < 1 and q > 0],
                 "asks": [{"price": p, "size": q} for p, q in b["SELL"].items() if 0 < p < 1 and q > 0]}
+
+
+async def resolve_pending(store):
+    """Resolve independently of book processing, with bounded network concurrency."""
+    semaphore = asyncio.Semaphore(3)
+    async def one(m):
+        async with semaphore:
+            try:
+                result = await asyncio.to_thread(resolve_market, m, 1)
+                if result and result[1] in ("UP", "DOWN"):
+                    store.outcome(*result)
+            except (OSError, ValueError):
+                log.warning("Resolution lookup failed for %s", m["slug"])
+    await asyncio.gather(*(one(m) for m in store.unresolved()))
 
 
 async def stream(store, interval=2, coins=COINS):
@@ -75,6 +91,7 @@ async def stream(store, interval=2, coins=COINS):
                         await ws.send("PING")
                 task = asyncio.create_task(heartbeat())
                 next_resolution = 0
+                resolution_task = None
                 try:
                     while time.time() < min(m["end"] for m in markets):
                         try:
@@ -102,15 +119,16 @@ async def stream(store, interval=2, coins=COINS):
                             last[a] = now
                         if now >= next_resolution:
                             next_resolution = now+30
-                            for old in store.unresolved()[:10]:
-                                try:
-                                    result = await asyncio.to_thread(resolve, old["slug"])
-                                    if result and result[1] in ("UP", "DOWN"):
-                                        store.outcome(*result)
-                                except (OSError, ValueError):
-                                    log.warning("Resolution lookup failed for %s", old["slug"])
+                            if resolution_task is None or resolution_task.done():
+                                resolution_task = asyncio.create_task(resolve_pending(store))
                 finally:
                     task.cancel()
+                    if resolution_task is not None:
+                        resolution_task.cancel()
+                        try:
+                            await resolution_task
+                        except asyncio.CancelledError:
+                            pass
         except asyncio.CancelledError:
             raise
         except Exception as e:
