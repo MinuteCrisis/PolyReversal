@@ -23,7 +23,7 @@ def main():
     parser = argparse.ArgumentParser(description="PolyReversal local research and paper trading")
     parser.add_argument("--db", default="data/polyreversal.sqlite")
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("backtest", "optimize", "demo"):
+    for name in ("backtest", "optimize", "demo", "analyse"):
         p = sub.add_parser(name)
         p.add_argument("--config", help="JSON strategy configuration")
         p.add_argument("--output")
@@ -50,7 +50,7 @@ def main():
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     config = Config(**json.loads(Path(args.config).read_text(encoding="utf-8"))) if getattr(args, "config", None) else Config()
-    if args.command in ("backtest", "optimize", "demo"):
+    if args.command in ("backtest", "optimize", "demo", "analyse"):
         if args.command == "demo":
             rows, outcomes = demo()
         else:
@@ -59,7 +59,13 @@ def main():
             store.close()
             if not rows:
                 parser.error("No resolved snapshots. Run collect and wait for markets to resolve.")
-        result = optimize(rows, outcomes, config, args.extended) if args.command == "optimize" else Simulator(config).run(rows, outcomes)
+        if args.command == "analyse":
+            from .analyser import analyse
+            result = analyse(rows, outcomes, config)
+        elif args.command == "optimize":
+            result = optimize(rows, outcomes, config, args.extended)
+        else:
+            result = Simulator(config).run(rows, outcomes)
         if args.command == "demo":
             result["dataset"] = "SYNTHETIC DEMONSTRATION ONLY"
         output(result, args.output)

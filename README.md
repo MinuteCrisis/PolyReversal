@@ -40,6 +40,7 @@ Binance spot is supplemental and is labeled as such. The Chainlink command uses 
 
 ```powershell
 .\.venv\Scripts\python.exe -m polyreversal backtest --config config.example.json --output reports/backtest.json
+.\.venv\Scripts\python.exe -m polyreversal analyse --output reports/reversals.json
 .\.venv\Scripts\python.exe -m polyreversal optimize --output reports/optimization.json
 # Larger search across exit policies, wait times and score thresholds:
 .\.venv\Scripts\python.exe -m polyreversal optimize --extended --output reports/extended.json

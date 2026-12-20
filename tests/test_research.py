@@ -79,6 +79,13 @@ class ResearchTests(unittest.TestCase):
         self.assertIn("test", result)
         self.assertIn("risk_of_ruin_30d_iid", result["test"])
 
+    def test_reversal_analysis(self):
+        from polyreversal.analyser import analyse
+        rows, outcomes = demo()
+        result = analyse(rows, outcomes)
+        self.assertGreater(result["overall"]["samples"], 0)
+        self.assertIn("SYNTHETIC", result["by_coin"])
+
     def test_features(self):
         self.assertEqual(indicators([1,2,3])["rsi"], 100)
         self.assertEqual(ohlc_indicators([])["atr"], 0)
