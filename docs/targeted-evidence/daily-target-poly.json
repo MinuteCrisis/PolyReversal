@@ -1,0 +1,78 @@
+{
+  "target": 2.0,
+  "portfolios": {
+    "prearmed/base": {
+      "calendar_days": 5,
+      "net": 4.897415749999999,
+      "mean": 0.9794831499999997,
+      "days_meeting_target": 2,
+      "losing_days": 3,
+      "zero_trade_days": 0,
+      "all_days_meet_target": false
+    },
+    "prearmed/conservative": {
+      "calendar_days": 5,
+      "net": 8.051704649999998,
+      "mean": 1.6103409299999996,
+      "days_meeting_target": 2,
+      "losing_days": 1,
+      "zero_trade_days": 0,
+      "all_days_meet_target": false
+    },
+    "experimental_risk/base": {
+      "calendar_days": 5,
+      "net": 5.674241950000001,
+      "mean": 1.1348483900000002,
+      "days_meeting_target": 2,
+      "losing_days": 3,
+      "zero_trade_days": 0,
+      "all_days_meet_target": false
+    },
+    "experimental_risk/conservative": {
+      "calendar_days": 5,
+      "net": -0.31689950000000056,
+      "mean": -0.06337990000000011,
+      "days_meeting_target": 0,
+      "losing_days": 1,
+      "zero_trade_days": 3,
+      "all_days_meet_target": false
+    },
+    "loss_sized/base": {
+      "calendar_days": 5,
+      "net": 1.26684075,
+      "mean": 0.25336815,
+      "days_meeting_target": 0,
+      "losing_days": 0,
+      "zero_trade_days": 4,
+      "all_days_meet_target": false
+    },
+    "loss_sized/conservative": {
+      "calendar_days": 5,
+      "net": -3.1747796500000005,
+      "mean": -0.6349559300000001,
+      "days_meeting_target": 0,
+      "losing_days": 2,
+      "zero_trade_days": 2,
+      "all_days_meet_target": false
+    },
+    "payoff/base": {
+      "calendar_days": 5,
+      "net": 1.9686890500000005,
+      "mean": 0.3937378100000001,
+      "days_meeting_target": 1,
+      "losing_days": 1,
+      "zero_trade_days": 1,
+      "all_days_meet_target": false
+    },
+    "payoff/conservative": {
+      "calendar_days": 5,
+      "net": -0.8185766000000005,
+      "mean": -0.1637153200000001,
+      "days_meeting_target": 0,
+      "losing_days": 1,
+      "zero_trade_days": 3,
+      "all_days_meet_target": false
+    }
+  },
+  "warning": "Calendar days without observations cannot establish opportunity. Historical paper results do not establish future earnings."
+}

@@ -1,0 +1,42 @@
+{
+  "target": 2.0,
+  "portfolios": {
+    "prearmed/base": {
+      "calendar_days": 72,
+      "net": -0.8397323999999995,
+      "mean": -0.011662949999999993,
+      "days_meeting_target": 0,
+      "losing_days": 1,
+      "zero_trade_days": 71,
+      "all_days_meet_target": false
+    },
+    "prearmed/conservative": {
+      "calendar_days": 72,
+      "net": -0.9924289,
+      "mean": -0.013783734722222222,
+      "days_meeting_target": 0,
+      "losing_days": 1,
+      "zero_trade_days": 71,
+      "all_days_meet_target": false
+    },
+    "experimental_risk/base": {
+      "calendar_days": 72,
+      "net": -0.8397323999999995,
+      "mean": -0.011662949999999993,
+      "days_meeting_target": 0,
+      "losing_days": 1,
+      "zero_trade_days": 71,
+      "all_days_meet_target": false
+    },
+    "experimental_risk/conservative": {
+      "calendar_days": 72,
+      "net": -0.9924289,
+      "mean": -0.013783734722222222,
+      "days_meeting_target": 0,
+      "losing_days": 1,
+      "zero_trade_days": 71,
+      "all_days_meet_target": false
+    }
+  },
+  "warning": "Calendar days without observations cannot establish opportunity. Historical paper results do not establish future earnings."
+}
