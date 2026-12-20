@@ -5,12 +5,20 @@ from dataclasses import asdict, replace
 from pathlib import Path
 
 from polyreversal.payoff_shadow import update
-from polyreversal.payoff_forward_audit import run as audit
+from polyreversal.payoff_forward_audit import run as audit, closed_statistics
 from polyreversal.simulator import Config
 from test_daily_budget_shadow import make_source
 
 
 class PayoffShadowTests(unittest.TestCase):
+    def test_closed_statistics_preserves_unfilled_signal_denominator(self):
+        trades = [{"pnl": p, "timeline": [{"state": "COMPLETED", "ts": i+1}]}
+                  for i, p in enumerate((-1, -2, 4, -3))]
+        result = closed_statistics(trades, 8)
+        self.assertEqual(result["longest_losing_streak"], 2)
+        self.assertEqual(result["largest_loss"], -3)
+        self.assertEqual(result["realized_per_eligible_signal"], -0.25)
+
     def test_audit_reconciles_closed_trades(self):
         with tempfile.TemporaryDirectory() as d:
             source, state, artifact = (Path(d)/name for name in ("source.sqlite", "state.sqlite", "policy.json"))
@@ -24,6 +32,7 @@ class PayoffShadowTests(unittest.TestCase):
             self.assertEqual(result["counts"]["first_signals"], 1)
             self.assertEqual(result["counts"]["estimated_accept"], 1)
             self.assertEqual(result["accounting"]["payoff"]["status"], "passed")
+            self.assertIn("BTC", result["research_by_coin"])
             self.assertIn("payoff", result["signals"][0]["closed_portfolio_trades"])
 
     def test_incremental_and_single_replay_match(self):

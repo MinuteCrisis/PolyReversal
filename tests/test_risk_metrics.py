@@ -1,8 +1,29 @@
 import unittest
-from polyreversal.risk_metrics import utilization, ruin_bootstrap, daily_series, paper_risk
+from polyreversal.risk_metrics import utilization, ruin_bootstrap, daily_series, paper_risk, liquidation_drawdown
+from polyreversal.models import Book, Level, Snapshot
 
 
 class RiskMetricsTests(unittest.TestCase):
+    def test_liquidation_marks_bids_and_fees(self):
+        book = Book((Level(.2, 10),), (Level(.1, 10),))
+        snap = Snapshot("m", "BTC", 10, 0, 900, book, book, .01)
+        trade = {"market": "m", "pnl": -.2, "timeline": [{"state": "COMPLETED", "ts": 20}],
+                 "fills": [{"ts": 10, "action": "buy", "side": "UP", "quantity": 5,
+                            "notional": 1, "fee": 0}]}
+        r = liquidation_drawdown(25, [trade], [], [snap], 20)
+        self.assertEqual(r["status"], "measured_on_recorded_books")
+        self.assertAlmostEqual(r["max_observed_liquidation_drawdown"], .5045)
+        self.assertAlmostEqual(r["last_valid_liquidation_equity"], 24.8)
+
+    def test_missing_depth_is_not_a_valid_mark(self):
+        book = Book((Level(.2, 10),), (Level(.1, 1),))
+        snap = Snapshot("m", "BTC", 10, 0, 900, book, book, .01)
+        position = {"market": "m", "fills": [{"ts": 10, "action": "buy", "side": "UP",
+                    "quantity": 5, "notional": 1, "fee": 0}]}
+        r = liquidation_drawdown(25, [], [position], [snap], 10)
+        self.assertEqual(r["status"], "incomplete")
+        self.assertIn("insufficient_bid_depth", r["limitations"])
+
     def test_paper_report(self):
         report = {"started": 0, "updated": 100, "models": {"baseline": {
             "starting": 25, "trade_details": [{"pnl": -2, "first_leg_cost": 2,

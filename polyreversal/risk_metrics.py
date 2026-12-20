@@ -8,6 +8,89 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
+def liquidation_drawdown(starting, trades, open_positions, snapshots, end, max_age=15):
+    """Mark a recorded paper ledger to displayed bids, with fees and depth.
+
+    Missing or stale books and legacy fills make the full drawdown unverified.
+    The result excludes hypothetical market impact beyond displayed depth.
+    """
+    from .models import fill_fee
+    if starting <= 0 or max_age < 0:
+        raise ValueError("Invalid balance or maximum book age")
+    events, problems = [], set()
+    for trade in list(trades)+list(open_positions):
+        fills = trade.get("fills", [])
+        if not fills:
+            problems.add("missing_fill_details")
+            continue
+        flow = 0.0
+        for f in fills:
+            if f["action"] not in ("buy", "sell"):
+                raise ValueError("Unknown fill action")
+            amount = (-f["notional"] if f["action"] == "buy" else f["notional"])-f["fee"]
+            flow += amount
+            events.append((f["ts"], 1, trade["market"], (f, amount)))
+        if "pnl" in trade:
+            completed = next((x["ts"] for x in reversed(trade.get("timeline", []))
+                              if x["state"] == "COMPLETED"), None)
+            if completed is None or completed < max(f["ts"] for f in fills):
+                problems.add("invalid_completion_time")
+            else:
+                events.append((completed, 2, trade["market"], trade["pnl"]-flow))
+    for s in snapshots:
+        if s.ts <= end:
+            events.append((s.ts, 0, s.market, s))
+    events.append((end, 3, "", None))
+    cash, peak, drawdown, last = starting, starting, 0.0, starting
+    ending = None
+    books, inventory = {}, defaultdict(lambda: defaultdict(float))
+    for ts, kind, market, value in sorted(events, key=lambda e: e[:3]):
+        if ts > end:
+            continue
+        if kind == 0:
+            books[market] = value
+        elif kind == 1:
+            f, amount = value
+            cash += amount
+            inventory[market][f["side"]] += f["quantity"] * (1 if f["action"] == "buy" else -1)
+        elif kind == 2:
+            cash += value
+            inventory.pop(market, None)
+        marked = cash
+        valid = True
+        for m, sides in inventory.items():
+            for side, qty in sides.items():
+                if qty <= 1e-9:
+                    continue
+                book = books.get(m)
+                if book is None or ts-book.ts > max_age:
+                    problems.add("missing_or_stale_book")
+                    valid = False
+                    continue
+                remaining, fills = qty, []
+                for level in book.book(side).bids:
+                    take = min(remaining, level.size)
+                    fills.append((level.price, take))
+                    remaining -= take
+                    if remaining <= 1e-9:
+                        break
+                if remaining > 1e-9:
+                    problems.add("insufficient_bid_depth")
+                    valid = False
+                marked += sum(p*q for p, q in fills)-fill_fee(fills, book.fee_rate)
+        if valid:
+            last = marked
+            peak = max(peak, marked)
+            drawdown = max(drawdown, peak-marked)
+            if kind == 3:
+                ending = marked
+    return {"status": "incomplete" if problems else "measured_on_recorded_books",
+            "max_observed_liquidation_drawdown": drawdown,
+            "last_valid_liquidation_equity": last, "ending_liquidation_equity": ending, "cash": cash,
+            "limitations": sorted(problems),
+            "note": "Displayed bid-depth liquidation, taker fees, no extra slippage or merge credit."}
+
+
 def utilization(intervals, start, end, balance=25):
     """Time-weighted capital at risk; overlapping positions are summed."""
     if end <= start or balance <= 0:
