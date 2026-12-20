@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "errors": [],
+  "portfolios": {
+    "base": {
+      "trades": 20,
+      "net": 4.897415749999999,
+      "minimum_exposure_slack": 0.4499245400000005
+    },
+    "conservative": {
+      "trades": 19,
+      "net": 8.051704649999998,
+      "minimum_exposure_slack": 0.18500340000000026
+    }
+  }
+}

@@ -17,6 +17,12 @@ python -m venv .venv
 
 The workspace installation may also have an ignored `.runtime\python.exe`. Use it in place of the virtual environment interpreter if desired. On macOS/Linux use `.venv/bin/python`.
 
+### Start the local paper system
+
+After setup, run `.\scripts\start-paper.ps1` from the project directory. The dashboard is at [http://127.0.0.1:8765](http://127.0.0.1:8765). Press Ctrl+C to stop the supervised services. Use `-Port`, `-Database` or `-Reference none` to override defaults. The supervisor runs paper execution only and refuses to start against an active database or occupied port.
+
+The targeted follow-up investigation and reproducible commands are in [docs/targeted-validation.md](docs/targeted-validation.md).
+
 ## Collect and research
 
 Run one collector in a terminal. Both commands discover the current interval for BTC, ETH, SOL, XRP, DOGE, HYPE and BNB. Use `--coins BTC,ETH` to restrict the list.

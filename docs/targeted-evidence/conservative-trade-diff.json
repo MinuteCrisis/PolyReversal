@@ -1,0 +1,4599 @@
+{
+  "source": "data/historical-polyorderbooks-15m.sqlite",
+  "portfolios": {
+    "base": {
+      "ending": 29.897415749999997,
+      "cash": 29.897415749999997,
+      "realized": 4.8974157499999995,
+      "open": 0
+    },
+    "conservative": {
+      "ending": 33.05170464999999,
+      "cash": 33.05170464999999,
+      "realized": 8.051704649999998,
+      "open": 0
+    }
+  },
+  "rows": [
+    {
+      "market": "bnb-updown-15m-1787283000",
+      "base": {
+        "trade": {
+          "market": "bnb-updown-15m-1787283000",
+          "coin": "BNB",
+          "side": "DOWN",
+          "pnl": 0.46943999999999964,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 28.7024227,
+          "initial_budget_limit": 2.296193816,
+          "exposure_limit": 5.740484540000001,
+          "first_leg_cost": 1.1980799999999998,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.76,
+          "hedge_cost": 4.09248,
+          "timeline": [
+            {
+              "ts": 1787283207.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787283213.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787283381.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787283213.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 5.76,
+              "notional": 1.152,
+              "fee": 0.046079999999999996,
+              "levels": [
+                [
+                  0.2,
+                  5.76
+                ]
+              ]
+            },
+            {
+              "ts": 1787283381.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "hedge",
+              "quantity": 5.76,
+              "notional": 4.032,
+              "fee": 0.060479999999999985,
+              "levels": [
+                [
+                  0.7,
+                  5.76
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787283207.0,
+            "market": "bnb-updown-15m-1787283000",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 5.76,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787283213.0,
+            "market": "bnb-updown-15m-1787283000",
+            "event": "entry_fill",
+            "quantity": 5.76,
+            "notional": 1.152,
+            "fee": 0.046079999999999996
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787283381.0,
+            "market": "bnb-updown-15m-1787283000",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.7321957431566734
+          },
+          "hedge_fill": {
+            "ts": 1787283381.0,
+            "market": "bnb-updown-15m-1787283000",
+            "event": "hedge_fill",
+            "quantity": 5.76,
+            "notional": 4.032,
+            "fee": 0.060479999999999985
+          },
+          "completed": {
+            "ts": 1787283381.0,
+            "market": "bnb-updown-15m-1787283000",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 5.76,
+            "pnl": 0.46943999999999964,
+            "first_cost": 1.1980799999999998,
+            "hedge_cost": 4.09248,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787283617.0,
+            "market": "bnb-updown-15m-1787283000",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 283.0,
+            "positions": 0,
+            "equity": 29.1718627,
+            "daily": 4.1718627,
+            "daily_limit": 2.0
+          }
+        }
+      },
+      "conservative": {
+        "trade": null,
+        "events": {
+          "entry_requested": {
+            "ts": 1787283207.0,
+            "market": "bnb-updown-15m-1787283000",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 5.35,
+            "limit": 0.2
+          },
+          "entry_unfilled": {
+            "ts": 1787283213.0,
+            "market": "bnb-updown-15m-1787283000",
+            "event": "entry_unfilled"
+          },
+          "diagnostic_gate": {
+            "ts": 1787283218.0,
+            "market": "bnb-updown-15m-1787283000",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 682.0,
+            "positions": 1,
+            "equity": 26.6394028,
+            "daily": 1.6394027999999992,
+            "daily_limit": 2.0
+          }
+        }
+      },
+      "delta": -0.46943999999999964,
+      "category": "base_only"
+    },
+    {
+      "market": "bnb-updown-15m-1787378400",
+      "base": {
+        "trade": {
+          "market": "bnb-updown-15m-1787378400",
+          "coin": "BNB",
+          "side": "UP",
+          "pnl": 0.8508654,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 34.5235077,
+          "initial_budget_limit": 2.7618806160000005,
+          "exposure_limit": 6.904701540000001,
+          "first_leg_cost": 1.1553696,
+          "risk_scale": 1.0,
+          "first_leg_shares": 6.93,
+          "hedge_cost": 4.9237649999999995,
+          "timeline": [
+            {
+              "ts": 1787378718.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787378723.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787378972.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787378723.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "entry",
+              "quantity": 6.93,
+              "notional": 1.1088,
+              "fee": 0.0465696,
+              "levels": [
+                [
+                  0.16,
+                  6.93
+                ]
+              ]
+            },
+            {
+              "ts": 1787378972.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "hedge",
+              "quantity": 6.93,
+              "notional": 4.850999999999999,
+              "fee": 0.07276500000000002,
+              "levels": [
+                [
+                  0.7,
+                  6.93
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787378718.0,
+            "market": "bnb-updown-15m-1787378400",
+            "event": "entry_requested",
+            "side": "UP",
+            "quantity": 6.93,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787378723.0,
+            "market": "bnb-updown-15m-1787378400",
+            "event": "entry_fill",
+            "quantity": 6.93,
+            "notional": 1.1088,
+            "fee": 0.0465696
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787378972.0,
+            "market": "bnb-updown-15m-1787378400",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.7951352405091383
+          },
+          "hedge_fill": {
+            "ts": 1787378972.0,
+            "market": "bnb-updown-15m-1787378400",
+            "event": "hedge_fill",
+            "quantity": 6.93,
+            "notional": 4.850999999999999,
+            "fee": 0.07276500000000002
+          },
+          "completed": {
+            "ts": 1787378972.0,
+            "market": "bnb-updown-15m-1787378400",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 6.93,
+            "pnl": 0.8508654,
+            "first_cost": 1.1553696,
+            "hedge_cost": 4.9237649999999995,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787379034.0,
+            "market": "bnb-updown-15m-1787378400",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 266.0,
+            "positions": 1,
+            "equity": 35.3743731,
+            "daily": 5.5523727,
+            "daily_limit": 2.385760032
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "bnb-updown-15m-1787378400",
+          "coin": "BNB",
+          "side": "UP",
+          "pnl": 0.6230855000000002,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 30.223289800000003,
+          "initial_budget_limit": 2.417863184,
+          "exposure_limit": 6.044657960000001,
+          "first_leg_cost": 1.07472385,
+          "risk_scale": 1.0,
+          "first_leg_shares": 6.07,
+          "hedge_cost": 4.37219065,
+          "timeline": [
+            {
+              "ts": 1787378718.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787378723.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787378972.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787378723.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "entry",
+              "quantity": 6.07,
+              "notional": 1.0319,
+              "fee": 0.042823850000000004,
+              "levels": [
+                [
+                  0.17,
+                  6.07
+                ]
+              ]
+            },
+            {
+              "ts": 1787378972.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "hedge",
+              "quantity": 6.07,
+              "notional": 4.3097,
+              "fee": 0.06249065000000001,
+              "levels": [
+                [
+                  0.71,
+                  6.07
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787378718.0,
+            "market": "bnb-updown-15m-1787378400",
+            "event": "entry_requested",
+            "side": "UP",
+            "quantity": 6.07,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787378723.0,
+            "market": "bnb-updown-15m-1787378400",
+            "event": "entry_fill",
+            "quantity": 6.07,
+            "notional": 1.0319,
+            "fee": 0.042823850000000004
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787378972.0,
+            "market": "bnb-updown-15m-1787378400",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.7844917786039756
+          },
+          "hedge_fill": {
+            "ts": 1787378972.0,
+            "market": "bnb-updown-15m-1787378400",
+            "event": "hedge_fill",
+            "quantity": 6.07,
+            "notional": 4.3097,
+            "fee": 0.06249065000000001
+          },
+          "completed": {
+            "ts": 1787378972.0,
+            "market": "bnb-updown-15m-1787378400",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 6.07,
+            "pnl": 0.6230855000000002,
+            "first_cost": 1.07472385,
+            "hedge_cost": 4.37219065,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787379034.0,
+            "market": "bnb-updown-15m-1787378400",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 266.0,
+            "positions": 1,
+            "equity": 30.846375300000002,
+            "daily": 4.2069725,
+            "daily_limit": 2.131152224
+          }
+        }
+      },
+      "delta": -0.2277798999999998,
+      "category": "both"
+    },
+    {
+      "market": "btc-updown-15m-1787274000",
+      "base": {
+        "trade": {
+          "market": "btc-updown-15m-1787274000",
+          "coin": "BTC",
+          "side": "DOWN",
+          "pnl": 0.5265944999999999,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 25.566989,
+          "initial_budget_limit": 2.04535912,
+          "exposure_limit": 5.1133978,
+          "first_leg_cost": 0.9082921500000001,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.13,
+          "hedge_cost": 3.6951133499999997,
+          "timeline": [
+            {
+              "ts": 1787274228.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787274239.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787274312.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787274239.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 5.13,
+              "notional": 0.8721000000000001,
+              "fee": 0.03619215,
+              "levels": [
+                [
+                  0.17,
+                  5.13
+                ]
+              ]
+            },
+            {
+              "ts": 1787274312.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "hedge",
+              "quantity": 5.13,
+              "notional": 3.6422999999999996,
+              "fee": 0.05281335000000001,
+              "levels": [
+                [
+                  0.71,
+                  5.13
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787274228.0,
+            "market": "btc-updown-15m-1787274000",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 5.13,
+            "limit": 0.18
+          },
+          "entry_fill": {
+            "ts": 1787274239.0,
+            "market": "btc-updown-15m-1787274000",
+            "event": "entry_fill",
+            "quantity": 5.13,
+            "notional": 0.8721000000000001,
+            "fee": 0.03619215
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787274312.0,
+            "market": "btc-updown-15m-1787274000",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.7127072180297445
+          },
+          "hedge_fill": {
+            "ts": 1787274312.0,
+            "market": "btc-updown-15m-1787274000",
+            "event": "hedge_fill",
+            "quantity": 5.13,
+            "notional": 3.6422999999999996,
+            "fee": 0.05281335000000001
+          },
+          "completed": {
+            "ts": 1787274312.0,
+            "market": "btc-updown-15m-1787274000",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 5.13,
+            "pnl": 0.5265944999999999,
+            "first_cost": 0.9082921500000001,
+            "hedge_cost": 3.6951133499999997,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787274332.0,
+            "market": "btc-updown-15m-1787274000",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 568.0,
+            "positions": 0,
+            "equity": 26.093583499999998,
+            "daily": 1.0935835000000003,
+            "daily_limit": 2.0
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "btc-updown-15m-1787274000",
+          "coin": "BTC",
+          "side": "DOWN",
+          "pnl": -0.9406476,
+          "reason": "settlement",
+          "completed_pair": false,
+          "entry_equity": 25,
+          "initial_budget_limit": 2.0,
+          "exposure_limit": 5.0,
+          "first_leg_cost": 0.9406476,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.02,
+          "hedge_cost": 0,
+          "timeline": [
+            {
+              "ts": 1787274228.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787274239.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787274547.0,
+              "state": "HOLD_TO_SETTLEMENT"
+            },
+            {
+              "ts": 1787361300.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787274239.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 5.02,
+              "notional": 0.9036000000000001,
+              "fee": 0.0370476,
+              "levels": [
+                [
+                  0.18000000000000002,
+                  5.02
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787274228.0,
+            "market": "btc-updown-15m-1787274000",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 5.02,
+            "limit": 0.18
+          },
+          "entry_fill": {
+            "ts": 1787274239.0,
+            "market": "btc-updown-15m-1787274000",
+            "event": "entry_fill",
+            "quantity": 5.02,
+            "notional": 0.9036000000000001,
+            "fee": 0.0370476
+          },
+          "completed": {
+            "ts": 1787361300.0,
+            "market": "btc-updown-15m-1787274000",
+            "event": "completed",
+            "reason": "settlement",
+            "payout": 0,
+            "pnl": -0.9406476,
+            "first_cost": 0.9406476,
+            "hedge_cost": 0,
+            "proceeds": 0
+          }
+        }
+      },
+      "delta": -1.4672421,
+      "category": "both"
+    },
+    {
+      "market": "btc-updown-15m-1787362200",
+      "base": {
+        "trade": null,
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787362369.0,
+            "market": "btc-updown-15m-1787362200",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 731.0,
+            "positions": 2,
+            "equity": 29.8220004,
+            "daily": 0.0,
+            "daily_limit": 2.385760032
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "btc-updown-15m-1787362200",
+          "coin": "BTC",
+          "side": "DOWN",
+          "pnl": 0.28733460000000033,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 25.6987552,
+          "initial_budget_limit": 2.055900416,
+          "exposure_limit": 5.13975104,
+          "first_leg_cost": 0.7534632,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.16,
+          "hedge_cost": 4.1192022,
+          "timeline": [
+            {
+              "ts": 1787362369.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787362381.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787362504.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787362381.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 5.16,
+              "notional": 0.7224,
+              "fee": 0.031063200000000006,
+              "levels": [
+                [
+                  0.14,
+                  5.16
+                ]
+              ]
+            },
+            {
+              "ts": 1787362504.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "hedge",
+              "quantity": 5.16,
+              "notional": 4.0764000000000005,
+              "fee": 0.04280219999999999,
+              "levels": [
+                [
+                  0.79,
+                  5.16
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787362369.0,
+            "market": "btc-updown-15m-1787362200",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 5.16,
+            "limit": 0.17
+          },
+          "entry_fill": {
+            "ts": 1787362381.0,
+            "market": "btc-updown-15m-1787362200",
+            "event": "entry_fill",
+            "quantity": 5.16,
+            "notional": 0.7224,
+            "fee": 0.031063200000000006
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787362504.0,
+            "market": "btc-updown-15m-1787362200",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.795856555058216
+          },
+          "hedge_fill": {
+            "ts": 1787362504.0,
+            "market": "btc-updown-15m-1787362200",
+            "event": "hedge_fill",
+            "quantity": 5.16,
+            "notional": 4.0764000000000005,
+            "fee": 0.04280219999999999
+          },
+          "completed": {
+            "ts": 1787362504.0,
+            "market": "btc-updown-15m-1787362200",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 5.16,
+            "pnl": 0.28733460000000033,
+            "first_cost": 0.7534632,
+            "hedge_cost": 4.1192022,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787362565.0,
+            "market": "btc-updown-15m-1787362200",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 535.0,
+            "positions": 1,
+            "equity": 25.986089800000002,
+            "daily": -0.6533129999999997,
+            "daily_limit": 2.131152224
+          }
+        }
+      },
+      "delta": 0.28733460000000033,
+      "category": "conservative_only"
+    },
+    {
+      "market": "btc-updown-15m-1787450400",
+      "base": {
+        "trade": null,
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787450762.0,
+            "market": "btc-updown-15m-1787450400",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 538.0,
+            "positions": 2,
+            "equity": 35.48379045,
+            "daily": 0.0,
+            "daily_limit": 2.838703236
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "btc-updown-15m-1787450400",
+          "coin": "BTC",
+          "side": "UP",
+          "pnl": -1.28336,
+          "reason": "settlement",
+          "completed_pair": false,
+          "entry_equity": 30.727256800000003,
+          "initial_budget_limit": 2.458180544,
+          "exposure_limit": 6.145451360000001,
+          "first_leg_cost": 1.28336,
+          "risk_scale": 1.0,
+          "first_leg_shares": 6.17,
+          "hedge_cost": 0,
+          "timeline": [
+            {
+              "ts": 1787450762.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787450765.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787451065.0,
+              "state": "HOLD_TO_SETTLEMENT"
+            },
+            {
+              "ts": 1787537700.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787450765.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "entry",
+              "quantity": 6.17,
+              "notional": 1.234,
+              "fee": 0.04936000000000001,
+              "levels": [
+                [
+                  0.2,
+                  6.17
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787450762.0,
+            "market": "btc-updown-15m-1787450400",
+            "event": "entry_requested",
+            "side": "UP",
+            "quantity": 6.17,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787450765.0,
+            "market": "btc-updown-15m-1787450400",
+            "event": "entry_fill",
+            "quantity": 6.17,
+            "notional": 1.234,
+            "fee": 0.04936000000000001
+          },
+          "completed": {
+            "ts": 1787537700.0,
+            "market": "btc-updown-15m-1787450400",
+            "event": "completed",
+            "reason": "settlement",
+            "payout": 0,
+            "pnl": -1.28336,
+            "first_cost": 1.28336,
+            "hedge_cost": 0,
+            "proceeds": 0
+          }
+        }
+      },
+      "delta": -1.28336,
+      "category": "conservative_only"
+    },
+    {
+      "market": "btc-updown-15m-1787483700",
+      "base": {
+        "trade": {
+          "market": "btc-updown-15m-1787483700",
+          "coin": "BTC",
+          "side": "DOWN",
+          "pnl": -1.3917728,
+          "reason": "settlement",
+          "completed_pair": false,
+          "entry_equity": 35.027995749999995,
+          "initial_budget_limit": 2.8022396599999997,
+          "exposure_limit": 7.005599149999999,
+          "first_leg_cost": 1.3917728,
+          "risk_scale": 1.0,
+          "first_leg_shares": 7.04,
+          "hedge_cost": 0,
+          "timeline": [
+            {
+              "ts": 1787483948.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787483949.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787484249.0,
+              "state": "HOLD_TO_SETTLEMENT"
+            },
+            {
+              "ts": 1787571000.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787483949.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 7.04,
+              "notional": 1.3376000000000001,
+              "fee": 0.054172800000000014,
+              "levels": [
+                [
+                  0.19,
+                  7.04
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787483948.0,
+            "market": "btc-updown-15m-1787483700",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 7.04,
+            "limit": 0.19
+          },
+          "entry_fill": {
+            "ts": 1787483949.0,
+            "market": "btc-updown-15m-1787483700",
+            "event": "entry_fill",
+            "quantity": 7.04,
+            "notional": 1.3376000000000001,
+            "fee": 0.054172800000000014
+          },
+          "completed": {
+            "ts": 1787571000.0,
+            "market": "btc-updown-15m-1787483700",
+            "event": "completed",
+            "reason": "settlement",
+            "payout": 0,
+            "pnl": -1.3917728,
+            "first_cost": 1.3917728,
+            "hedge_cost": 0,
+            "proceeds": 0
+          }
+        }
+      },
+      "conservative": {
+        "trade": null,
+        "events": {
+          "entry_requested": {
+            "ts": 1787483948.0,
+            "market": "btc-updown-15m-1787483700",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 6.33,
+            "limit": 0.19
+          },
+          "entry_unfilled": {
+            "ts": 1787483951.0,
+            "market": "btc-updown-15m-1787483700",
+            "event": "entry_unfilled"
+          },
+          "diagnostic_gate": {
+            "ts": 1787483984.0,
+            "market": "btc-updown-15m-1787483700",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 616.0,
+            "positions": 1,
+            "equity": 31.518786999999996,
+            "daily": -0.024747300000000694,
+            "daily_limit": 2.5234827440000003
+          }
+        }
+      },
+      "delta": 1.3917728,
+      "category": "base_only"
+    },
+    {
+      "market": "btc-updown-15m-1787484600",
+      "base": {
+        "trade": {
+          "market": "btc-updown-15m-1787484600",
+          "coin": "BTC",
+          "side": "DOWN",
+          "pnl": -1.3917728,
+          "reason": "settlement",
+          "completed_pair": false,
+          "entry_equity": 35.027995749999995,
+          "initial_budget_limit": 2.8022396599999997,
+          "exposure_limit": 7.005599149999999,
+          "first_leg_cost": 1.3917728,
+          "risk_scale": 1.0,
+          "first_leg_shares": 7.04,
+          "hedge_cost": 0,
+          "timeline": [
+            {
+              "ts": 1787484967.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787484968.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787485268.0,
+              "state": "HOLD_TO_SETTLEMENT"
+            },
+            {
+              "ts": 1787571900.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787484968.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 7.04,
+              "notional": 1.3376000000000001,
+              "fee": 0.054172800000000014,
+              "levels": [
+                [
+                  0.19,
+                  7.04
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787484967.0,
+            "market": "btc-updown-15m-1787484600",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 7.04,
+            "limit": 0.19
+          },
+          "entry_fill": {
+            "ts": 1787484968.0,
+            "market": "btc-updown-15m-1787484600",
+            "event": "entry_fill",
+            "quantity": 7.04,
+            "notional": 1.3376000000000001,
+            "fee": 0.054172800000000014
+          },
+          "completed": {
+            "ts": 1787571900.0,
+            "market": "btc-updown-15m-1787484600",
+            "event": "completed",
+            "reason": "settlement",
+            "payout": 0,
+            "pnl": -1.3917728,
+            "first_cost": 1.3917728,
+            "hedge_cost": 0,
+            "proceeds": 0
+          }
+        }
+      },
+      "conservative": {
+        "trade": null,
+        "events": {
+          "entry_requested": {
+            "ts": 1787484967.0,
+            "market": "btc-updown-15m-1787484600",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 6.33,
+            "limit": 0.19
+          },
+          "entry_unfilled": {
+            "ts": 1787484970.0,
+            "market": "btc-updown-15m-1787484600",
+            "event": "entry_unfilled"
+          },
+          "diagnostic_gate": {
+            "ts": 1787484971.0,
+            "market": "btc-updown-15m-1787484600",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 529.0,
+            "positions": 1,
+            "equity": 31.518786999999996,
+            "daily": -0.024747300000000694,
+            "daily_limit": 2.5234827440000003
+          }
+        }
+      },
+      "delta": 1.3917728,
+      "category": "base_only"
+    },
+    {
+      "market": "doge-updown-15m-1787273100",
+      "base": {
+        "trade": {
+          "market": "doge-updown-15m-1787273100",
+          "coin": "DOGE",
+          "side": "DOWN",
+          "pnl": 0.5669890000000004,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 25,
+          "initial_budget_limit": 2.0,
+          "exposure_limit": 5.0,
+          "first_leg_cost": 0.8369343999999999,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.02,
+          "hedge_cost": 3.6160765999999995,
+          "timeline": [
+            {
+              "ts": 1787273524.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787273525.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787273698.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787273525.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 5.02,
+              "notional": 0.8031999999999999,
+              "fee": 0.0337344,
+              "levels": [
+                [
+                  0.16,
+                  5.02
+                ]
+              ]
+            },
+            {
+              "ts": 1787273698.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "hedge",
+              "quantity": 5.02,
+              "notional": 3.5643999999999996,
+              "fee": 0.0516766,
+              "levels": [
+                [
+                  0.71,
+                  5.0
+                ],
+                [
+                  0.72,
+                  0.019999999999999574
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787273524.0,
+            "market": "doge-updown-15m-1787273100",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 5.02,
+            "limit": 0.16
+          },
+          "entry_fill": {
+            "ts": 1787273525.0,
+            "market": "doge-updown-15m-1787273100",
+            "event": "entry_fill",
+            "quantity": 5.02,
+            "notional": 0.8031999999999999,
+            "fee": 0.0337344
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787273698.0,
+            "market": "doge-updown-15m-1787273100",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.7745488536515974
+          },
+          "hedge_fill": {
+            "ts": 1787273698.0,
+            "market": "doge-updown-15m-1787273100",
+            "event": "hedge_fill",
+            "quantity": 5.02,
+            "notional": 3.5643999999999996,
+            "fee": 0.0516766
+          },
+          "completed": {
+            "ts": 1787273698.0,
+            "market": "doge-updown-15m-1787273100",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 5.02,
+            "pnl": 0.5669890000000004,
+            "first_cost": 0.8369343999999999,
+            "hedge_cost": 3.6160765999999995,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787273885.0,
+            "market": "doge-updown-15m-1787273100",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 115.0,
+            "positions": 0,
+            "equity": 25.566989,
+            "daily": 0.5669890000000004,
+            "daily_limit": 2.0
+          }
+        }
+      },
+      "conservative": {
+        "trade": null,
+        "events": {
+          "entry_requested": {
+            "ts": 1787273524.0,
+            "market": "doge-updown-15m-1787273100",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 5.02,
+            "limit": 0.16
+          },
+          "entry_unfilled": {
+            "ts": 1787273527.0,
+            "market": "doge-updown-15m-1787273100",
+            "event": "entry_unfilled"
+          },
+          "diagnostic_gate": {
+            "ts": 1787273529.0,
+            "market": "doge-updown-15m-1787273100",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 471.0,
+            "positions": 0,
+            "equity": 25,
+            "daily": 0.0,
+            "daily_limit": 2.0
+          }
+        }
+      },
+      "delta": -0.5669890000000004,
+      "category": "base_only"
+    },
+    {
+      "market": "doge-updown-15m-1787274900",
+      "base": {
+        "trade": {
+          "market": "doge-updown-15m-1787274900",
+          "coin": "DOGE",
+          "side": "DOWN",
+          "pnl": 0.6492360000000001,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 26.093583499999998,
+          "initial_budget_limit": 2.08748668,
+          "exposure_limit": 5.2187167,
+          "first_leg_cost": 0.7651448000000002,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.24,
+          "hedge_cost": 3.8256192,
+          "timeline": [
+            {
+              "ts": 1787275089.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787275105.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787275184.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787275105.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 5.24,
+              "notional": 0.7336000000000001,
+              "fee": 0.031544800000000005,
+              "levels": [
+                [
+                  0.14,
+                  5.24
+                ]
+              ]
+            },
+            {
+              "ts": 1787275184.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "hedge",
+              "quantity": 5.24,
+              "notional": 3.7728,
+              "fee": 0.052819200000000004,
+              "levels": [
+                [
+                  0.72,
+                  5.24
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787275089.0,
+            "market": "doge-updown-15m-1787274900",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 5.24,
+            "limit": 0.19
+          },
+          "entry_fill": {
+            "ts": 1787275105.0,
+            "market": "doge-updown-15m-1787274900",
+            "event": "entry_fill",
+            "quantity": 5.24,
+            "notional": 0.7336000000000001,
+            "fee": 0.031544800000000005
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787275184.0,
+            "market": "doge-updown-15m-1787274900",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.7444682359181314
+          },
+          "hedge_fill": {
+            "ts": 1787275184.0,
+            "market": "doge-updown-15m-1787274900",
+            "event": "hedge_fill",
+            "quantity": 5.24,
+            "notional": 3.7728,
+            "fee": 0.052819200000000004
+          },
+          "completed": {
+            "ts": 1787275184.0,
+            "market": "doge-updown-15m-1787274900",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 5.24,
+            "pnl": 0.6492360000000001,
+            "first_cost": 0.7651448000000002,
+            "hedge_cost": 3.8256192,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787275635.0,
+            "market": "doge-updown-15m-1787274900",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 165.0,
+            "positions": 0,
+            "equity": 27.4917727,
+            "daily": 2.491772700000001,
+            "daily_limit": 2.0
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "doge-updown-15m-1787274900",
+          "coin": "DOGE",
+          "side": "DOWN",
+          "pnl": 0.5209253999999999,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 25.0,
+          "initial_budget_limit": 2.0,
+          "exposure_limit": 5.0,
+          "first_leg_cost": 0.7850025,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.02,
+          "hedge_cost": 3.7140720999999997,
+          "timeline": [
+            {
+              "ts": 1787275089.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787275105.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787275184.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787275105.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 5.02,
+              "notional": 0.753,
+              "fee": 0.0320025,
+              "levels": [
+                [
+                  0.15000000000000002,
+                  5.02
+                ]
+              ]
+            },
+            {
+              "ts": 1787275184.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "hedge",
+              "quantity": 5.02,
+              "notional": 3.6645999999999996,
+              "fee": 0.049472100000000005,
+              "levels": [
+                [
+                  0.73,
+                  5.02
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787275089.0,
+            "market": "doge-updown-15m-1787274900",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 5.02,
+            "limit": 0.19
+          },
+          "entry_fill": {
+            "ts": 1787275105.0,
+            "market": "doge-updown-15m-1787274900",
+            "event": "entry_fill",
+            "quantity": 5.02,
+            "notional": 0.753,
+            "fee": 0.0320025
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787275184.0,
+            "market": "doge-updown-15m-1787274900",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.7338595136050987
+          },
+          "hedge_fill": {
+            "ts": 1787275184.0,
+            "market": "doge-updown-15m-1787274900",
+            "event": "hedge_fill",
+            "quantity": 5.02,
+            "notional": 3.6645999999999996,
+            "fee": 0.049472100000000005
+          },
+          "completed": {
+            "ts": 1787275184.0,
+            "market": "doge-updown-15m-1787274900",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 5.02,
+            "pnl": 0.5209253999999999,
+            "first_cost": 0.7850025,
+            "hedge_cost": 3.7140720999999997,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787275635.0,
+            "market": "doge-updown-15m-1787274900",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 165.0,
+            "positions": 1,
+            "equity": 25.520925400000003,
+            "daily": 0.5209253999999999,
+            "daily_limit": 2.0
+          }
+        }
+      },
+      "delta": -0.12831060000000027,
+      "category": "both"
+    },
+    {
+      "market": "doge-updown-15m-1787363100",
+      "base": {
+        "trade": null,
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787363375.0,
+            "market": "doge-updown-15m-1787363100",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 625.0,
+            "positions": 2,
+            "equity": 29.8220004,
+            "daily": 0.0,
+            "daily_limit": 2.385760032
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "doge-updown-15m-1787363100",
+          "coin": "DOGE",
+          "side": "UP",
+          "pnl": -0.8162775,
+          "reason": "settlement",
+          "completed_pair": false,
+          "entry_equity": 25.986089800000002,
+          "initial_budget_limit": 2.078887184,
+          "exposure_limit": 5.197217960000001,
+          "first_leg_cost": 0.8162775,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.22,
+          "hedge_cost": 0,
+          "timeline": [
+            {
+              "ts": 1787363375.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787363384.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787363688.0,
+              "state": "HOLD_TO_SETTLEMENT"
+            },
+            {
+              "ts": 1787450400.0000007,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787363384.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "entry",
+              "quantity": 5.22,
+              "notional": 0.783,
+              "fee": 0.0332775,
+              "levels": [
+                [
+                  0.15000000000000002,
+                  5.22
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787363375.0,
+            "market": "doge-updown-15m-1787363100",
+            "event": "entry_requested",
+            "side": "UP",
+            "quantity": 5.22,
+            "limit": 0.15
+          },
+          "entry_fill": {
+            "ts": 1787363384.0,
+            "market": "doge-updown-15m-1787363100",
+            "event": "entry_fill",
+            "quantity": 5.22,
+            "notional": 0.783,
+            "fee": 0.0332775
+          },
+          "completed": {
+            "ts": 1787450400.0000007,
+            "market": "doge-updown-15m-1787363100",
+            "event": "completed",
+            "reason": "settlement",
+            "payout": 0,
+            "pnl": -0.8162775,
+            "first_cost": 0.8162775,
+            "hedge_cost": 0,
+            "proceeds": 0
+          }
+        }
+      },
+      "delta": -0.8162775,
+      "category": "conservative_only"
+    },
+    {
+      "market": "doge-updown-15m-1787502600",
+      "base": {
+        "trade": null,
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787502744.0,
+            "market": "doge-updown-15m-1787502600",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 756.0,
+            "positions": 2,
+            "equity": 35.02799575,
+            "daily": -0.4557947000000009,
+            "daily_limit": 2.838703236
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "doge-updown-15m-1787502600",
+          "coin": "DOGE",
+          "side": "DOWN",
+          "pnl": -1.40816,
+          "reason": "settlement",
+          "completed_pair": false,
+          "entry_equity": 33.726546,
+          "initial_budget_limit": 2.69812368,
+          "exposure_limit": 6.7453092,
+          "first_leg_cost": 1.40816,
+          "risk_scale": 1.0,
+          "first_leg_shares": 6.77,
+          "hedge_cost": 0,
+          "timeline": [
+            {
+              "ts": 1787502744.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787502747.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787503047.0,
+              "state": "HOLD_TO_SETTLEMENT"
+            },
+            {
+              "ts": 1787589900.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787502747.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 6.77,
+              "notional": 1.354,
+              "fee": 0.054160000000000014,
+              "levels": [
+                [
+                  0.2,
+                  6.77
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787502744.0,
+            "market": "doge-updown-15m-1787502600",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 6.77,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787502747.0,
+            "market": "doge-updown-15m-1787502600",
+            "event": "entry_fill",
+            "quantity": 6.77,
+            "notional": 1.354,
+            "fee": 0.054160000000000014
+          },
+          "completed": {
+            "ts": 1787589900.0,
+            "market": "doge-updown-15m-1787502600",
+            "event": "completed",
+            "reason": "settlement",
+            "payout": 0,
+            "pnl": -1.40816,
+            "first_cost": 1.40816,
+            "hedge_cost": 0,
+            "proceeds": 0
+          }
+        }
+      },
+      "delta": -1.40816,
+      "category": "conservative_only"
+    },
+    {
+      "market": "doge-updown-15m-1787538600",
+      "base": {
+        "trade": null,
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787538810.0,
+            "market": "doge-updown-15m-1787538600",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 690.0,
+            "positions": 2,
+            "equity": 35.02799575,
+            "daily": 0.0,
+            "daily_limit": 2.80223966
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "doge-updown-15m-1787538600",
+          "coin": "DOGE",
+          "side": "DOWN",
+          "pnl": 0.2163662000000004,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 32.443186,
+          "initial_budget_limit": 2.5954548799999997,
+          "exposure_limit": 6.488637199999999,
+          "first_leg_cost": 1.2889713999999999,
+          "risk_scale": 1.0,
+          "first_leg_shares": 6.52,
+          "hedge_cost": 5.0146624,
+          "timeline": [
+            {
+              "ts": 1787538810.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787538813.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787539090.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787538813.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 6.52,
+              "notional": 1.2388,
+              "fee": 0.050171400000000005,
+              "levels": [
+                [
+                  0.19,
+                  6.52
+                ]
+              ]
+            },
+            {
+              "ts": 1787539090.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "hedge",
+              "quantity": 6.52,
+              "notional": 4.9552,
+              "fee": 0.0594624,
+              "levels": [
+                [
+                  0.76,
+                  6.52
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787538810.0,
+            "market": "doge-updown-15m-1787538600",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 6.52,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787538813.0,
+            "market": "doge-updown-15m-1787538600",
+            "event": "entry_fill",
+            "quantity": 6.52,
+            "notional": 1.2388,
+            "fee": 0.050171400000000005
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787539090.0,
+            "market": "doge-updown-15m-1787538600",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.7632705696413371
+          },
+          "hedge_fill": {
+            "ts": 1787539090.0,
+            "market": "doge-updown-15m-1787538600",
+            "event": "hedge_fill",
+            "quantity": 6.52,
+            "notional": 4.9552,
+            "fee": 0.0594624
+          },
+          "completed": {
+            "ts": 1787539090.0,
+            "market": "doge-updown-15m-1787538600",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 6.52,
+            "pnl": 0.2163662000000004,
+            "first_cost": 1.2889713999999999,
+            "hedge_cost": 5.0146624,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787539229.0,
+            "market": "doge-updown-15m-1787538600",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 271.0,
+            "positions": 1,
+            "equity": 32.6595522,
+            "daily": -1.0669937999999997,
+            "daily_limit": 2.69812368
+          }
+        }
+      },
+      "delta": 0.2163662000000004,
+      "category": "conservative_only"
+    },
+    {
+      "market": "doge-updown-15m-1787541300",
+      "base": {
+        "trade": null,
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787541414.0,
+            "market": "doge-updown-15m-1787541300",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 786.0,
+            "positions": 2,
+            "equity": 35.02799575,
+            "daily": 0.0,
+            "daily_limit": 2.80223966
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "doge-updown-15m-1787541300",
+          "coin": "DOGE",
+          "side": "UP",
+          "pnl": 0.6665615999999996,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 32.6595522,
+          "initial_budget_limit": 2.612764176,
+          "exposure_limit": 6.531910440000001,
+          "first_leg_cost": 1.2968792,
+          "risk_scale": 1.0,
+          "first_leg_shares": 6.56,
+          "hedge_cost": 4.5965592,
+          "timeline": [
+            {
+              "ts": 1787541414.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787541419.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787541501.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787541419.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "entry",
+              "quantity": 6.56,
+              "notional": 1.2464,
+              "fee": 0.0504792,
+              "levels": [
+                [
+                  0.19,
+                  6.56
+                ]
+              ]
+            },
+            {
+              "ts": 1787541501.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "hedge",
+              "quantity": 6.56,
+              "notional": 4.5264,
+              "fee": 0.07015919999999999,
+              "levels": [
+                [
+                  0.6900000000000001,
+                  6.56
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787541414.0,
+            "market": "doge-updown-15m-1787541300",
+            "event": "entry_requested",
+            "side": "UP",
+            "quantity": 6.56,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787541419.0,
+            "market": "doge-updown-15m-1787541300",
+            "event": "entry_fill",
+            "quantity": 6.56,
+            "notional": 1.2464,
+            "fee": 0.0504792
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787541501.0,
+            "market": "doge-updown-15m-1787541300",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.6916413197718256
+          },
+          "hedge_fill": {
+            "ts": 1787541501.0,
+            "market": "doge-updown-15m-1787541300",
+            "event": "hedge_fill",
+            "quantity": 6.56,
+            "notional": 4.5264,
+            "fee": 0.07015919999999999
+          },
+          "completed": {
+            "ts": 1787541501.0,
+            "market": "doge-updown-15m-1787541300",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 6.56,
+            "pnl": 0.6665615999999996,
+            "first_cost": 1.2968792,
+            "hedge_cost": 4.5965592,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787541662.0,
+            "market": "doge-updown-15m-1787541300",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 538.0,
+            "positions": 1,
+            "equity": 33.326113799999995,
+            "daily": -0.4004322,
+            "daily_limit": 2.69812368
+          }
+        }
+      },
+      "delta": 0.6665615999999996,
+      "category": "conservative_only"
+    },
+    {
+      "market": "hype-updown-15m-1787275800",
+      "base": {
+        "trade": {
+          "market": "hype-updown-15m-1787275800",
+          "coin": "HYPE",
+          "side": "UP",
+          "pnl": 0.6150659999999997,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 27.4917727,
+          "initial_budget_limit": 2.199341816,
+          "exposure_limit": 5.49835454,
+          "first_leg_cost": 1.0912764,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.52,
+          "hedge_cost": 3.8136576,
+          "timeline": [
+            {
+              "ts": 1787276302.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787276309.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787276422.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787276309.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "entry",
+              "quantity": 5.52,
+              "notional": 1.0488,
+              "fee": 0.0424764,
+              "levels": [
+                [
+                  0.19,
+                  5.52
+                ]
+              ]
+            },
+            {
+              "ts": 1787276422.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "hedge",
+              "quantity": 5.52,
+              "notional": 3.7536,
+              "fee": 0.06005759999999999,
+              "levels": [
+                [
+                  0.68,
+                  5.52
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787276302.0,
+            "market": "hype-updown-15m-1787275800",
+            "event": "entry_requested",
+            "side": "UP",
+            "quantity": 5.52,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787276309.0,
+            "market": "hype-updown-15m-1787275800",
+            "event": "entry_fill",
+            "quantity": 5.52,
+            "notional": 1.0488,
+            "fee": 0.0424764
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787276422.0,
+            "market": "hype-updown-15m-1787275800",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.6916413197718256
+          },
+          "hedge_fill": {
+            "ts": 1787276422.0,
+            "market": "hype-updown-15m-1787275800",
+            "event": "hedge_fill",
+            "quantity": 5.52,
+            "notional": 3.7536,
+            "fee": 0.06005759999999999
+          },
+          "completed": {
+            "ts": 1787276422.0,
+            "market": "hype-updown-15m-1787275800",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 5.52,
+            "pnl": 0.6150659999999997,
+            "first_cost": 1.0912764,
+            "hedge_cost": 3.8136576,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787276441.0,
+            "market": "hype-updown-15m-1787275800",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 259.0,
+            "positions": 0,
+            "equity": 28.1068387,
+            "daily": 3.106838700000001,
+            "daily_limit": 2.0
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "hype-updown-15m-1787275800",
+          "coin": "HYPE",
+          "side": "UP",
+          "pnl": 0.6687999999999996,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 25.520925400000003,
+          "initial_budget_limit": 2.0416740320000004,
+          "exposure_limit": 5.104185080000001,
+          "first_leg_cost": 1.0649600000000001,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.12,
+          "hedge_cost": 3.3862400000000004,
+          "timeline": [
+            {
+              "ts": 1787276302.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787276309.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787276429.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787276309.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "entry",
+              "quantity": 5.12,
+              "notional": 1.024,
+              "fee": 0.04096,
+              "levels": [
+                [
+                  0.2,
+                  5.12
+                ]
+              ]
+            },
+            {
+              "ts": 1787276429.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "hedge",
+              "quantity": 5.12,
+              "notional": 3.3280000000000003,
+              "fee": 0.05824,
+              "levels": [
+                [
+                  0.65,
+                  5.12
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787276302.0,
+            "market": "hype-updown-15m-1787275800",
+            "event": "entry_requested",
+            "side": "UP",
+            "quantity": 5.12,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787276309.0,
+            "market": "hype-updown-15m-1787275800",
+            "event": "entry_fill",
+            "quantity": 5.12,
+            "notional": 1.024,
+            "fee": 0.04096
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787276429.0,
+            "market": "hype-updown-15m-1787275800",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.6811405957712013
+          },
+          "hedge_fill": {
+            "ts": 1787276429.0,
+            "market": "hype-updown-15m-1787275800",
+            "event": "hedge_fill",
+            "quantity": 5.12,
+            "notional": 3.3280000000000003,
+            "fee": 0.05824
+          },
+          "completed": {
+            "ts": 1787276429.0,
+            "market": "hype-updown-15m-1787275800",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 5.12,
+            "pnl": 0.6687999999999996,
+            "first_cost": 1.0649600000000001,
+            "hedge_cost": 3.3862400000000004,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787276441.0,
+            "market": "hype-updown-15m-1787275800",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 259.0,
+            "positions": 1,
+            "equity": 26.1897254,
+            "daily": 1.1897253999999995,
+            "daily_limit": 2.0
+          }
+        }
+      },
+      "delta": 0.05373399999999995,
+      "category": "both"
+    },
+    {
+      "market": "hype-updown-15m-1787276700",
+      "base": {
+        "trade": {
+          "market": "hype-updown-15m-1787276700",
+          "coin": "HYPE",
+          "side": "DOWN",
+          "pnl": 0.5955839999999997,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 28.1068387,
+          "initial_budget_limit": 2.2485470960000002,
+          "exposure_limit": 5.62136774,
+          "first_leg_cost": 0.7065792,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.64,
+          "hedge_cost": 4.3378368,
+          "timeline": [
+            {
+              "ts": 1787276847.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787276854.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787276937.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787276854.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 5.64,
+              "notional": 0.6768,
+              "fee": 0.029779199999999995,
+              "levels": [
+                [
+                  0.12,
+                  5.64
+                ]
+              ]
+            },
+            {
+              "ts": 1787276937.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "hedge",
+              "quantity": 5.64,
+              "notional": 4.2863999999999995,
+              "fee": 0.05143679999999999,
+              "levels": [
+                [
+                  0.76,
+                  5.64
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787276847.0,
+            "market": "hype-updown-15m-1787276700",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 5.64,
+            "limit": 0.19
+          },
+          "entry_fill": {
+            "ts": 1787276854.0,
+            "market": "hype-updown-15m-1787276700",
+            "event": "entry_fill",
+            "quantity": 5.64,
+            "notional": 0.6768,
+            "fee": 0.029779199999999995
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787276937.0,
+            "market": "hype-updown-15m-1787276700",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.7657511846056195
+          },
+          "hedge_fill": {
+            "ts": 1787276937.0,
+            "market": "hype-updown-15m-1787276700",
+            "event": "hedge_fill",
+            "quantity": 5.64,
+            "notional": 4.2863999999999995,
+            "fee": 0.05143679999999999
+          },
+          "completed": {
+            "ts": 1787276937.0,
+            "market": "hype-updown-15m-1787276700",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 5.64,
+            "pnl": 0.5955839999999997,
+            "first_cost": 0.7065792,
+            "hedge_cost": 4.3378368,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787276949.0,
+            "market": "hype-updown-15m-1787276700",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 651.0,
+            "positions": 0,
+            "equity": 28.7024227,
+            "daily": 3.7024227000000005,
+            "daily_limit": 2.0
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "hype-updown-15m-1787276700",
+          "coin": "HYPE",
+          "side": "DOWN",
+          "pnl": 0.44967739999999967,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 26.1897254,
+          "initial_budget_limit": 2.095178032,
+          "exposure_limit": 5.23794508,
+          "first_leg_cost": 0.7135452999999999,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.26,
+          "hedge_cost": 4.0967773,
+          "timeline": [
+            {
+              "ts": 1787276847.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787276854.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787276978.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787276854.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 5.26,
+              "notional": 0.6838,
+              "fee": 0.029745300000000006,
+              "levels": [
+                [
+                  0.13,
+                  5.26
+                ]
+              ]
+            },
+            {
+              "ts": 1787276978.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "hedge",
+              "quantity": 5.26,
+              "notional": 4.0502,
+              "fee": 0.04657729999999999,
+              "levels": [
+                [
+                  0.77,
+                  5.26
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787276847.0,
+            "market": "hype-updown-15m-1787276700",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 5.26,
+            "limit": 0.19
+          },
+          "entry_fill": {
+            "ts": 1787276854.0,
+            "market": "hype-updown-15m-1787276700",
+            "event": "entry_fill",
+            "quantity": 5.26,
+            "notional": 0.6838,
+            "fee": 0.029745300000000006
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787276978.0,
+            "market": "hype-updown-15m-1787276700",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.8065434441574184
+          },
+          "hedge_fill": {
+            "ts": 1787276978.0,
+            "market": "hype-updown-15m-1787276700",
+            "event": "hedge_fill",
+            "quantity": 5.26,
+            "notional": 4.0502,
+            "fee": 0.04657729999999999
+          },
+          "completed": {
+            "ts": 1787276978.0,
+            "market": "hype-updown-15m-1787276700",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 5.26,
+            "pnl": 0.44967739999999967,
+            "first_cost": 0.7135452999999999,
+            "hedge_cost": 4.0967773,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787277107.0,
+            "market": "hype-updown-15m-1787276700",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 493.0,
+            "positions": 1,
+            "equity": 26.6394028,
+            "daily": 1.6394027999999992,
+            "daily_limit": 2.0
+          }
+        }
+      },
+      "delta": -0.1459066,
+      "category": "both"
+    },
+    {
+      "market": "hype-updown-15m-1787289300",
+      "base": {
+        "trade": {
+          "market": "hype-updown-15m-1787289300",
+          "coin": "HYPE",
+          "side": "DOWN",
+          "pnl": 4.7015073,
+          "reason": "settlement",
+          "completed_pair": false,
+          "entry_equity": 29.1718627,
+          "initial_budget_limit": 2.333749016,
+          "exposure_limit": 5.83437254,
+          "first_leg_cost": 1.1584927000000003,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.86,
+          "hedge_cost": 0,
+          "timeline": [
+            {
+              "ts": 1787289505.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787289520.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787289823.0,
+              "state": "HOLD_TO_SETTLEMENT"
+            },
+            {
+              "ts": 1787376600.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787289520.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 5.86,
+              "notional": 1.1134000000000002,
+              "fee": 0.04509270000000001,
+              "levels": [
+                [
+                  0.19,
+                  5.86
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787289505.0,
+            "market": "hype-updown-15m-1787289300",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 5.86,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787289520.0,
+            "market": "hype-updown-15m-1787289300",
+            "event": "entry_fill",
+            "quantity": 5.86,
+            "notional": 1.1134000000000002,
+            "fee": 0.04509270000000001
+          },
+          "completed": {
+            "ts": 1787376600.0,
+            "market": "hype-updown-15m-1787289300",
+            "event": "completed",
+            "reason": "settlement",
+            "payout": 5.86,
+            "pnl": 4.7015073,
+            "first_cost": 1.1584927000000003,
+            "hedge_cost": 0,
+            "proceeds": 0
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "hype-updown-15m-1787289300",
+          "coin": "HYPE",
+          "side": "DOWN",
+          "pnl": 4.2372,
+          "reason": "settlement",
+          "completed_pair": false,
+          "entry_equity": 26.6394028,
+          "initial_budget_limit": 2.131152224,
+          "exposure_limit": 5.3278805600000005,
+          "first_leg_cost": 1.1128,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.35,
+          "hedge_cost": 0,
+          "timeline": [
+            {
+              "ts": 1787289505.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787289520.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787289823.0,
+              "state": "HOLD_TO_SETTLEMENT"
+            },
+            {
+              "ts": 1787376600.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787289520.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 5.35,
+              "notional": 1.07,
+              "fee": 0.042800000000000005,
+              "levels": [
+                [
+                  0.2,
+                  5.35
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787289505.0,
+            "market": "hype-updown-15m-1787289300",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 5.35,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787289520.0,
+            "market": "hype-updown-15m-1787289300",
+            "event": "entry_fill",
+            "quantity": 5.35,
+            "notional": 1.07,
+            "fee": 0.042800000000000005
+          },
+          "completed": {
+            "ts": 1787376600.0,
+            "market": "hype-updown-15m-1787289300",
+            "event": "completed",
+            "reason": "settlement",
+            "payout": 5.35,
+            "pnl": 4.2372,
+            "first_cost": 1.1128,
+            "hedge_cost": 0,
+            "proceeds": 0
+          }
+        }
+      },
+      "delta": -0.46430730000000064,
+      "category": "both"
+    },
+    {
+      "market": "hype-updown-15m-1787293800",
+      "base": {
+        "trade": {
+          "market": "hype-updown-15m-1787293800",
+          "coin": "HYPE",
+          "side": "UP",
+          "pnl": 0.6501376999999993,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 29.1718627,
+          "initial_budget_limit": 2.333749016,
+          "exposure_limit": 5.83437254,
+          "first_leg_cost": 1.2188800000000002,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.86,
+          "hedge_cost": 3.9909823000000006,
+          "timeline": [
+            {
+              "ts": 1787294254.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787294256.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787294341.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787294256.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "entry",
+              "quantity": 5.86,
+              "notional": 1.1720000000000002,
+              "fee": 0.04688000000000001,
+              "levels": [
+                [
+                  0.2,
+                  5.86
+                ]
+              ]
+            },
+            {
+              "ts": 1787294341.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "hedge",
+              "quantity": 5.86,
+              "notional": 3.9262000000000006,
+              "fee": 0.0647823,
+              "levels": [
+                [
+                  0.67,
+                  5.86
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787294254.0,
+            "market": "hype-updown-15m-1787293800",
+            "event": "entry_requested",
+            "side": "UP",
+            "quantity": 5.86,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787294256.0,
+            "market": "hype-updown-15m-1787293800",
+            "event": "entry_fill",
+            "quantity": 5.86,
+            "notional": 1.1720000000000002,
+            "fee": 0.04688000000000001
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787294341.0,
+            "market": "hype-updown-15m-1787293800",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.6811405957712013
+          },
+          "hedge_fill": {
+            "ts": 1787294341.0,
+            "market": "hype-updown-15m-1787293800",
+            "event": "hedge_fill",
+            "quantity": 5.86,
+            "notional": 3.9262000000000006,
+            "fee": 0.0647823
+          },
+          "completed": {
+            "ts": 1787294341.0,
+            "market": "hype-updown-15m-1787293800",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 5.86,
+            "pnl": 0.6501376999999993,
+            "first_cost": 1.2188800000000002,
+            "hedge_cost": 3.9909823000000006,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787294540.0,
+            "market": "hype-updown-15m-1787293800",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 160.0,
+            "positions": 1,
+            "equity": 29.822000399999997,
+            "daily": 4.822000399999999,
+            "daily_limit": 2.0
+          }
+        }
+      },
+      "conservative": {
+        "trade": null,
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787294254.0,
+            "market": "hype-updown-15m-1787293800",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 446.0,
+            "positions": 2,
+            "equity": 26.6394028,
+            "daily": 1.6394027999999992,
+            "daily_limit": 2.0
+          }
+        }
+      },
+      "delta": -0.6501376999999993,
+      "category": "base_only"
+    },
+    {
+      "market": "hype-updown-15m-1787479200",
+      "base": {
+        "trade": {
+          "market": "hype-updown-15m-1787479200",
+          "coin": "HYPE",
+          "side": "DOWN",
+          "pnl": 0.5990788999999994,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 35.911956849999996,
+          "initial_budget_limit": 2.872956548,
+          "exposure_limit": 7.1823913699999995,
+          "first_leg_cost": 1.27656655,
+          "risk_scale": 1.0,
+          "first_leg_shares": 7.21,
+          "hedge_cost": 5.3343545500000005,
+          "timeline": [
+            {
+              "ts": 1787479564.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787479565.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787479688.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787479565.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 7.21,
+              "notional": 1.2257,
+              "fee": 0.05086655000000001,
+              "levels": [
+                [
+                  0.17,
+                  7.21
+                ]
+              ]
+            },
+            {
+              "ts": 1787479688.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "hedge",
+              "quantity": 7.21,
+              "notional": 5.2633,
+              "fee": 0.07105455000000001,
+              "levels": [
+                [
+                  0.73,
+                  7.21
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787479530.0,
+            "market": "hype-updown-15m-1787479200",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 570.0,
+            "positions": 2,
+            "equity": 35.911956849999996,
+            "daily": 0.42816639999999984,
+            "daily_limit": 2.838703236
+          },
+          "entry_requested": {
+            "ts": 1787479564.0,
+            "market": "hype-updown-15m-1787479200",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 7.21,
+            "limit": 0.19
+          },
+          "entry_fill": {
+            "ts": 1787479565.0,
+            "market": "hype-updown-15m-1787479200",
+            "event": "entry_fill",
+            "quantity": 7.21,
+            "notional": 1.2257,
+            "fee": 0.05086655000000001
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787479688.0,
+            "market": "hype-updown-15m-1787479200",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.7639278967336094
+          },
+          "hedge_fill": {
+            "ts": 1787479688.0,
+            "market": "hype-updown-15m-1787479200",
+            "event": "hedge_fill",
+            "quantity": 7.21,
+            "notional": 5.2633,
+            "fee": 0.07105455000000001
+          },
+          "completed": {
+            "ts": 1787479688.0,
+            "market": "hype-updown-15m-1787479200",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 7.21,
+            "pnl": 0.5990788999999994,
+            "first_cost": 1.27656655,
+            "hedge_cost": 5.3343545500000005,
+            "proceeds": 0
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "hype-updown-15m-1787479200",
+          "coin": "HYPE",
+          "side": "DOWN",
+          "pnl": 0.5742614999999995,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 30.944525499999997,
+          "initial_budget_limit": 2.47556204,
+          "exposure_limit": 6.1889050999999995,
+          "first_leg_cost": 1.1655036,
+          "risk_scale": 1.0,
+          "first_leg_shares": 6.22,
+          "hedge_cost": 4.4802349,
+          "timeline": [
+            {
+              "ts": 1787479564.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787479567.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787479690.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787479567.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 6.22,
+              "notional": 1.1196000000000002,
+              "fee": 0.0459036,
+              "levels": [
+                [
+                  0.18000000000000002,
+                  6.22
+                ]
+              ]
+            },
+            {
+              "ts": 1787479690.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "hedge",
+              "quantity": 6.22,
+              "notional": 4.4162,
+              "fee": 0.0640349,
+              "levels": [
+                [
+                  0.71,
+                  6.22
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787479530.0,
+            "market": "hype-updown-15m-1787479200",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 570.0,
+            "positions": 2,
+            "equity": 30.944525499999997,
+            "daily": -0.5990088000000002,
+            "daily_limit": 2.5234827440000003
+          },
+          "entry_requested": {
+            "ts": 1787479564.0,
+            "market": "hype-updown-15m-1787479200",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 6.22,
+            "limit": 0.19
+          },
+          "entry_fill": {
+            "ts": 1787479567.0,
+            "market": "hype-updown-15m-1787479200",
+            "event": "entry_fill",
+            "quantity": 6.22,
+            "notional": 1.1196000000000002,
+            "fee": 0.0459036
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787479690.0,
+            "market": "hype-updown-15m-1787479200",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.7533287733705589
+          },
+          "hedge_fill": {
+            "ts": 1787479690.0,
+            "market": "hype-updown-15m-1787479200",
+            "event": "hedge_fill",
+            "quantity": 6.22,
+            "notional": 4.4162,
+            "fee": 0.0640349
+          },
+          "completed": {
+            "ts": 1787479690.0,
+            "market": "hype-updown-15m-1787479200",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 6.22,
+            "pnl": 0.5742614999999995,
+            "first_cost": 1.1655036,
+            "hedge_cost": 4.4802349,
+            "proceeds": 0
+          }
+        }
+      },
+      "delta": -0.02481739999999988,
+      "category": "both"
+    },
+    {
+      "market": "sol-updown-15m-1787386500",
+      "base": {
+        "trade": {
+          "market": "sol-updown-15m-1787386500",
+          "coin": "SOL",
+          "side": "UP",
+          "pnl": -1.0411226,
+          "reason": "settlement",
+          "completed_pair": false,
+          "entry_equity": 35.48379045,
+          "initial_budget_limit": 2.838703236,
+          "exposure_limit": 7.096758090000001,
+          "first_leg_cost": 1.0411226,
+          "risk_scale": 1.0,
+          "first_leg_shares": 7.13,
+          "hedge_cost": 0,
+          "timeline": [
+            {
+              "ts": 1787386805.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787386821.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787387159.0,
+              "state": "HOLD_TO_SETTLEMENT"
+            },
+            {
+              "ts": 1787473800.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787386821.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "entry",
+              "quantity": 7.13,
+              "notional": 0.9982000000000001,
+              "fee": 0.042922600000000005,
+              "levels": [
+                [
+                  0.14,
+                  7.13
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787386805.0,
+            "market": "sol-updown-15m-1787386500",
+            "event": "entry_requested",
+            "side": "UP",
+            "quantity": 7.13,
+            "limit": 0.16
+          },
+          "entry_fill": {
+            "ts": 1787386821.0,
+            "market": "sol-updown-15m-1787386500",
+            "event": "entry_fill",
+            "quantity": 7.13,
+            "notional": 0.9982000000000001,
+            "fee": 0.042922600000000005
+          },
+          "completed": {
+            "ts": 1787473800.0,
+            "market": "sol-updown-15m-1787386500",
+            "event": "completed",
+            "reason": "settlement",
+            "payout": 0,
+            "pnl": -1.0411226,
+            "first_cost": 1.0411226,
+            "hedge_cost": 0,
+            "proceeds": 0
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "sol-updown-15m-1787386500",
+          "coin": "SOL",
+          "side": "UP",
+          "pnl": -0.9914175000000001,
+          "reason": "settlement",
+          "completed_pair": false,
+          "entry_equity": 31.5435343,
+          "initial_budget_limit": 2.5234827440000003,
+          "exposure_limit": 6.308706860000001,
+          "first_leg_cost": 0.9914175000000001,
+          "risk_scale": 1.0,
+          "first_leg_shares": 6.34,
+          "hedge_cost": 0,
+          "timeline": [
+            {
+              "ts": 1787386805.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787386821.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787387159.0,
+              "state": "HOLD_TO_SETTLEMENT"
+            },
+            {
+              "ts": 1787473800.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787386821.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "entry",
+              "quantity": 6.34,
+              "notional": 0.9510000000000001,
+              "fee": 0.04041750000000001,
+              "levels": [
+                [
+                  0.15000000000000002,
+                  6.34
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787386805.0,
+            "market": "sol-updown-15m-1787386500",
+            "event": "entry_requested",
+            "side": "UP",
+            "quantity": 6.34,
+            "limit": 0.16
+          },
+          "entry_fill": {
+            "ts": 1787386821.0,
+            "market": "sol-updown-15m-1787386500",
+            "event": "entry_fill",
+            "quantity": 6.34,
+            "notional": 0.9510000000000001,
+            "fee": 0.04041750000000001
+          },
+          "completed": {
+            "ts": 1787473800.0,
+            "market": "sol-updown-15m-1787386500",
+            "event": "completed",
+            "reason": "settlement",
+            "payout": 0,
+            "pnl": -0.9914175000000001,
+            "first_cost": 0.9914175000000001,
+            "hedge_cost": 0,
+            "proceeds": 0
+          }
+        }
+      },
+      "delta": 0.04970509999999995,
+      "category": "both"
+    },
+    {
+      "market": "sol-updown-15m-1787547600",
+      "base": {
+        "trade": null,
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787548019.0,
+            "market": "sol-updown-15m-1787547600",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 481.0,
+            "positions": 2,
+            "equity": 35.02799575,
+            "daily": 0.0,
+            "daily_limit": 2.80223966
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "sol-updown-15m-1787547600",
+          "coin": "SOL",
+          "side": "UP",
+          "pnl": 1.1337508499999993,
+          "reason": "settlement",
+          "completed_pair": false,
+          "entry_equity": 33.326113799999995,
+          "initial_budget_limit": 2.6660891039999997,
+          "exposure_limit": 6.665222759999999,
+          "first_leg_cost": 1.39152,
+          "risk_scale": 1.0,
+          "first_leg_shares": 6.69,
+          "hedge_cost": 4.164729150000001,
+          "timeline": [
+            {
+              "ts": 1787548019.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787548022.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787548330.0,
+              "state": "HOLD_TO_SETTLEMENT"
+            },
+            {
+              "ts": 1787634900.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787548022.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "entry",
+              "quantity": 6.69,
+              "notional": 1.338,
+              "fee": 0.053520000000000005,
+              "levels": [
+                [
+                  0.2,
+                  6.69
+                ]
+              ]
+            },
+            {
+              "ts": 1787548087.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "hedge",
+              "quantity": 6.03,
+              "notional": 4.099100000000001,
+              "fee": 0.06562915,
+              "levels": [
+                [
+                  0.67,
+                  0.13
+                ],
+                [
+                  0.68,
+                  5.9
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787548019.0,
+            "market": "sol-updown-15m-1787547600",
+            "event": "entry_requested",
+            "side": "UP",
+            "quantity": 6.69,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787548022.0,
+            "market": "sol-updown-15m-1787547600",
+            "event": "entry_fill",
+            "quantity": 6.69,
+            "notional": 1.338,
+            "fee": 0.053520000000000005
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787548321.0,
+            "market": "sol-updown-15m-1787547600",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.752692679513957
+          },
+          "hedge_fill": {
+            "ts": 1787548087.0,
+            "market": "sol-updown-15m-1787547600",
+            "event": "hedge_fill",
+            "quantity": 6.03,
+            "notional": 4.099100000000001,
+            "fee": 0.06562915
+          },
+          "completed": {
+            "ts": 1787634900.0,
+            "market": "sol-updown-15m-1787547600",
+            "event": "completed",
+            "reason": "settlement",
+            "payout": 6.69,
+            "pnl": 1.1337508499999993,
+            "first_cost": 1.39152,
+            "hedge_cost": 4.164729150000001,
+            "proceeds": 0
+          }
+        }
+      },
+      "delta": 1.1337508499999993,
+      "category": "conservative_only"
+    },
+    {
+      "market": "sol-updown-15m-1787571900",
+      "base": {
+        "trade": {
+          "market": "sol-updown-15m-1787571900",
+          "coin": "SOL",
+          "side": "UP",
+          "pnl": -1.0803456000000002,
+          "reason": "settlement",
+          "completed_pair": false,
+          "entry_equity": 32.24445015,
+          "initial_budget_limit": 2.579556012,
+          "exposure_limit": 6.44889003,
+          "first_leg_cost": 1.0803456000000002,
+          "risk_scale": 1.0,
+          "first_leg_shares": 6.48,
+          "hedge_cost": 0,
+          "timeline": [
+            {
+              "ts": 1787572057.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787572061.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787572362.0,
+              "state": "HOLD_TO_SETTLEMENT"
+            },
+            {
+              "ts": 1787659200.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787572061.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "entry",
+              "quantity": 6.48,
+              "notional": 1.0368000000000002,
+              "fee": 0.04354560000000001,
+              "levels": [
+                [
+                  0.16,
+                  6.48
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787572057.0,
+            "market": "sol-updown-15m-1787571900",
+            "event": "entry_requested",
+            "side": "UP",
+            "quantity": 6.48,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787572061.0,
+            "market": "sol-updown-15m-1787571900",
+            "event": "entry_fill",
+            "quantity": 6.48,
+            "notional": 1.0368000000000002,
+            "fee": 0.04354560000000001
+          },
+          "completed": {
+            "ts": 1787659200.0,
+            "market": "sol-updown-15m-1787571900",
+            "event": "completed",
+            "reason": "settlement",
+            "payout": 0,
+            "pnl": -1.0803456000000002,
+            "first_cost": 1.0803456000000002,
+            "hedge_cost": 0,
+            "proceeds": 0
+          }
+        }
+      },
+      "conservative": {
+        "trade": null,
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787572057.0,
+            "market": "sol-updown-15m-1787571900",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 743.0,
+            "positions": 2,
+            "equity": 33.326113799999995,
+            "daily": -0.4004322,
+            "daily_limit": 2.69812368
+          }
+        }
+      },
+      "delta": 1.0803456000000002,
+      "category": "base_only"
+    },
+    {
+      "market": "xrp-updown-15m-1787274900",
+      "base": {
+        "trade": {
+          "market": "xrp-updown-15m-1787274900",
+          "coin": "XRP",
+          "side": "DOWN",
+          "pnl": 0.7489532000000008,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 26.093583499999998,
+          "initial_budget_limit": 2.08748668,
+          "exposure_limit": 5.2187167,
+          "first_leg_cost": 0.819405,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.24,
+          "hedge_cost": 3.6716417999999997,
+          "timeline": [
+            {
+              "ts": 1787275105.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787275113.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787275301.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787275113.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 5.24,
+              "notional": 0.786,
+              "fee": 0.033405,
+              "levels": [
+                [
+                  0.15,
+                  5.24
+                ]
+              ]
+            },
+            {
+              "ts": 1787275301.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "hedge",
+              "quantity": 5.24,
+              "notional": 3.6155999999999997,
+              "fee": 0.05604180000000001,
+              "levels": [
+                [
+                  0.69,
+                  5.24
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787275105.0,
+            "market": "xrp-updown-15m-1787274900",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 5.24,
+            "limit": 0.16
+          },
+          "entry_fill": {
+            "ts": 1787275113.0,
+            "market": "xrp-updown-15m-1787274900",
+            "event": "entry_fill",
+            "quantity": 5.24,
+            "notional": 0.786,
+            "fee": 0.033405
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787275301.0,
+            "market": "xrp-updown-15m-1787274900",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.8058007035134142
+          },
+          "hedge_fill": {
+            "ts": 1787275301.0,
+            "market": "xrp-updown-15m-1787274900",
+            "event": "hedge_fill",
+            "quantity": 5.24,
+            "notional": 3.6155999999999997,
+            "fee": 0.05604180000000001
+          },
+          "completed": {
+            "ts": 1787275301.0,
+            "market": "xrp-updown-15m-1787274900",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 5.24,
+            "pnl": 0.7489532000000008,
+            "first_cost": 0.819405,
+            "hedge_cost": 3.6716417999999997,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787275474.0,
+            "market": "xrp-updown-15m-1787274900",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 326.0,
+            "positions": 0,
+            "equity": 27.4917727,
+            "daily": 2.491772700000001,
+            "daily_limit": 2.0
+          }
+        }
+      },
+      "conservative": {
+        "trade": null,
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787275105.0,
+            "market": "xrp-updown-15m-1787274900",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 695.0,
+            "positions": 2,
+            "equity": 25.0,
+            "daily": 0.0,
+            "daily_limit": 2.0
+          },
+          "entry_requested": {
+            "ts": 1787275184.0,
+            "market": "xrp-updown-15m-1787274900",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 5.12,
+            "limit": 0.11
+          },
+          "entry_unfilled": {
+            "ts": 1787275202.0,
+            "market": "xrp-updown-15m-1787274900",
+            "event": "entry_unfilled"
+          }
+        }
+      },
+      "delta": -0.7489532000000008,
+      "category": "base_only"
+    },
+    {
+      "market": "xrp-updown-15m-1787379300",
+      "base": {
+        "trade": {
+          "market": "xrp-updown-15m-1787379300",
+          "coin": "XRP",
+          "side": "DOWN",
+          "pnl": 0.9219908000000006,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 35.3743731,
+          "initial_budget_limit": 2.829949848,
+          "exposure_limit": 7.07487462,
+          "first_leg_cost": 1.1853792,
+          "risk_scale": 1.0,
+          "first_leg_shares": 7.11,
+          "hedge_cost": 5.00263,
+          "timeline": [
+            {
+              "ts": 1787379430.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787379435.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787379497.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787379435.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 7.11,
+              "notional": 1.1376000000000002,
+              "fee": 0.0477792,
+              "levels": [
+                [
+                  0.16,
+                  7.11
+                ]
+              ]
+            },
+            {
+              "ts": 1787379497.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "hedge",
+              "quantity": 7.11,
+              "notional": 4.927,
+              "fee": 0.07563,
+              "levels": [
+                [
+                  0.69,
+                  5.0
+                ],
+                [
+                  0.7,
+                  2.1100000000000003
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787379430.0,
+            "market": "xrp-updown-15m-1787379300",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 7.11,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787379435.0,
+            "market": "xrp-updown-15m-1787379300",
+            "event": "entry_fill",
+            "quantity": 7.11,
+            "notional": 1.1376000000000002,
+            "fee": 0.0477792
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787379497.0,
+            "market": "xrp-updown-15m-1787379300",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.7232725311582282
+          },
+          "hedge_fill": {
+            "ts": 1787379497.0,
+            "market": "xrp-updown-15m-1787379300",
+            "event": "hedge_fill",
+            "quantity": 7.11,
+            "notional": 4.927,
+            "fee": 0.07563
+          },
+          "completed": {
+            "ts": 1787379497.0,
+            "market": "xrp-updown-15m-1787379300",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 7.11,
+            "pnl": 0.9219908000000006,
+            "first_cost": 1.1853792,
+            "hedge_cost": 5.00263,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787379610.0,
+            "market": "xrp-updown-15m-1787379300",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 590.0,
+            "positions": 1,
+            "equity": 36.2963639,
+            "daily": 6.474363500000001,
+            "daily_limit": 2.385760032
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "xrp-updown-15m-1787379300",
+          "coin": "XRP",
+          "side": "DOWN",
+          "pnl": 0.6971590000000001,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 30.846375300000002,
+          "initial_budget_limit": 2.467710024,
+          "exposure_limit": 6.16927506,
+          "first_leg_cost": 1.097741,
+          "risk_scale": 1.0,
+          "first_leg_shares": 6.2,
+          "hedge_cost": 4.4051,
+          "timeline": [
+            {
+              "ts": 1787379430.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787379435.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787379502.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787379435.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 6.2,
+              "notional": 1.054,
+              "fee": 0.04374100000000001,
+              "levels": [
+                [
+                  0.17,
+                  6.2
+                ]
+              ]
+            },
+            {
+              "ts": 1787379502.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "hedge",
+              "quantity": 6.2,
+              "notional": 4.34,
+              "fee": 0.06510000000000002,
+              "levels": [
+                [
+                  0.7,
+                  6.2
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787379430.0,
+            "market": "xrp-updown-15m-1787379300",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 6.2,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787379435.0,
+            "market": "xrp-updown-15m-1787379300",
+            "event": "entry_fill",
+            "quantity": 6.2,
+            "notional": 1.054,
+            "fee": 0.04374100000000001
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787379502.0,
+            "market": "xrp-updown-15m-1787379300",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.7127072180297445
+          },
+          "hedge_fill": {
+            "ts": 1787379502.0,
+            "market": "xrp-updown-15m-1787379300",
+            "event": "hedge_fill",
+            "quantity": 6.2,
+            "notional": 4.34,
+            "fee": 0.06510000000000002
+          },
+          "completed": {
+            "ts": 1787379502.0,
+            "market": "xrp-updown-15m-1787379300",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 6.2,
+            "pnl": 0.6971590000000001,
+            "first_cost": 1.097741,
+            "hedge_cost": 4.4051,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787379610.0,
+            "market": "xrp-updown-15m-1787379300",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 590.0,
+            "positions": 1,
+            "equity": 31.5435343,
+            "daily": 4.9041315,
+            "daily_limit": 2.131152224
+          }
+        }
+      },
+      "delta": -0.22483180000000047,
+      "category": "both"
+    },
+    {
+      "market": "xrp-updown-15m-1787394600",
+      "base": {
+        "trade": {
+          "market": "xrp-updown-15m-1787394600",
+          "coin": "XRP",
+          "side": "DOWN",
+          "pnl": -1.4830400000000001,
+          "reason": "settlement",
+          "completed_pair": false,
+          "entry_equity": 35.48379045,
+          "initial_budget_limit": 2.838703236,
+          "exposure_limit": 7.096758090000001,
+          "first_leg_cost": 1.4830400000000001,
+          "risk_scale": 1.0,
+          "first_leg_shares": 7.13,
+          "hedge_cost": 0,
+          "timeline": [
+            {
+              "ts": 1787394862.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787394867.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787395170.0,
+              "state": "HOLD_TO_SETTLEMENT"
+            },
+            {
+              "ts": 1787481900.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787394867.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 7.13,
+              "notional": 1.4260000000000002,
+              "fee": 0.057040000000000014,
+              "levels": [
+                [
+                  0.2,
+                  7.13
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787394862.0,
+            "market": "xrp-updown-15m-1787394600",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 7.13,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787394867.0,
+            "market": "xrp-updown-15m-1787394600",
+            "event": "entry_fill",
+            "quantity": 7.13,
+            "notional": 1.4260000000000002,
+            "fee": 0.057040000000000014
+          },
+          "completed": {
+            "ts": 1787481900.0,
+            "market": "xrp-updown-15m-1787394600",
+            "event": "completed",
+            "reason": "settlement",
+            "payout": 0,
+            "pnl": -1.4830400000000001,
+            "first_cost": 1.4830400000000001,
+            "hedge_cost": 0,
+            "proceeds": 0
+          }
+        }
+      },
+      "conservative": {
+        "trade": null,
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787394862.0,
+            "market": "xrp-updown-15m-1787394600",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 638.0,
+            "positions": 2,
+            "equity": 31.5435343,
+            "daily": 4.9041315,
+            "daily_limit": 2.131152224
+          }
+        }
+      },
+      "delta": 1.4830400000000001,
+      "category": "base_only"
+    },
+    {
+      "market": "xrp-updown-15m-1787473800",
+      "base": {
+        "trade": {
+          "market": "xrp-updown-15m-1787473800",
+          "coin": "XRP",
+          "side": "DOWN",
+          "pnl": 1.4692889999999998,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 34.44266785,
+          "initial_budget_limit": 2.755413428,
+          "exposure_limit": 6.88853357,
+          "first_leg_cost": 1.0104584,
+          "risk_scale": 1.0,
+          "first_leg_shares": 6.92,
+          "hedge_cost": 4.4402526,
+          "timeline": [
+            {
+              "ts": 1787474373.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787474374.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787474420.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787474374.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 6.92,
+              "notional": 0.9688000000000001,
+              "fee": 0.04165840000000001,
+              "levels": [
+                [
+                  0.14,
+                  6.92
+                ]
+              ]
+            },
+            {
+              "ts": 1787474420.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "hedge",
+              "quantity": 6.92,
+              "notional": 4.3596,
+              "fee": 0.0806526,
+              "levels": [
+                [
+                  0.63,
+                  6.92
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787474373.0,
+            "market": "xrp-updown-15m-1787473800",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 6.92,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787474374.0,
+            "market": "xrp-updown-15m-1787473800",
+            "event": "entry_fill",
+            "quantity": 6.92,
+            "notional": 0.9688000000000001,
+            "fee": 0.04165840000000001
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787474420.0,
+            "market": "xrp-updown-15m-1787473800",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.642495244738152
+          },
+          "hedge_fill": {
+            "ts": 1787474420.0,
+            "market": "xrp-updown-15m-1787473800",
+            "event": "hedge_fill",
+            "quantity": 6.92,
+            "notional": 4.3596,
+            "fee": 0.0806526
+          },
+          "completed": {
+            "ts": 1787474420.0,
+            "market": "xrp-updown-15m-1787473800",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 6.92,
+            "pnl": 1.4692889999999998,
+            "first_cost": 1.0104584,
+            "hedge_cost": 4.4402526,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787474475.0,
+            "market": "xrp-updown-15m-1787473800",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 225.0,
+            "positions": 1,
+            "equity": 35.911956849999996,
+            "daily": 0.42816639999999984,
+            "daily_limit": 2.838703236
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "xrp-updown-15m-1787473800",
+          "coin": "XRP",
+          "side": "DOWN",
+          "pnl": 1.2086861999999998,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 29.735839300000002,
+          "initial_budget_limit": 2.3788671440000004,
+          "exposure_limit": 5.94716786,
+          "first_leg_cost": 0.8717394,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.97,
+          "hedge_cost": 3.8895744,
+          "timeline": [
+            {
+              "ts": 1787474373.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787474376.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787474420.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787474376.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 5.97,
+              "notional": 0.8358000000000001,
+              "fee": 0.0359394,
+              "levels": [
+                [
+                  0.14,
+                  5.97
+                ]
+              ]
+            },
+            {
+              "ts": 1787474420.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "hedge",
+              "quantity": 5.97,
+              "notional": 3.8207999999999998,
+              "fee": 0.0687744,
+              "levels": [
+                [
+                  0.64,
+                  5.97
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787474373.0,
+            "market": "xrp-updown-15m-1787473800",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 5.97,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787474376.0,
+            "market": "xrp-updown-15m-1787473800",
+            "event": "entry_fill",
+            "quantity": 5.97,
+            "notional": 0.8358000000000001,
+            "fee": 0.0359394
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787474420.0,
+            "market": "xrp-updown-15m-1787473800",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.642495244738152
+          },
+          "hedge_fill": {
+            "ts": 1787474420.0,
+            "market": "xrp-updown-15m-1787473800",
+            "event": "hedge_fill",
+            "quantity": 5.97,
+            "notional": 3.8207999999999998,
+            "fee": 0.0687744
+          },
+          "completed": {
+            "ts": 1787474420.0,
+            "market": "xrp-updown-15m-1787473800",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 5.97,
+            "pnl": 1.2086861999999998,
+            "first_cost": 0.8717394,
+            "hedge_cost": 3.8895744,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787474475.0,
+            "market": "xrp-updown-15m-1787473800",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 225.0,
+            "positions": 1,
+            "equity": 30.944525499999997,
+            "daily": -0.5990088000000002,
+            "daily_limit": 2.5234827440000003
+          }
+        }
+      },
+      "delta": -0.2606028,
+      "category": "both"
+    },
+    {
+      "market": "xrp-updown-15m-1787493600",
+      "base": {
+        "trade": null,
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787493916.0,
+            "market": "xrp-updown-15m-1787493600",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 584.0,
+            "positions": 2,
+            "equity": 35.02799575,
+            "daily": -0.4557947000000009,
+            "daily_limit": 2.838703236
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "xrp-updown-15m-1787493600",
+          "coin": "XRP",
+          "side": "DOWN",
+          "pnl": 1.5261630000000008,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 31.518786999999996,
+          "initial_budget_limit": 2.52150296,
+          "exposure_limit": 6.303757399999999,
+          "first_leg_cost": 1.0553375999999999,
+          "risk_scale": 1.0,
+          "first_leg_shares": 6.33,
+          "hedge_cost": 3.7484993999999996,
+          "timeline": [
+            {
+              "ts": 1787493916.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787493919.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787493976.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787493919.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 6.33,
+              "notional": 1.0128,
+              "fee": 0.042537599999999995,
+              "levels": [
+                [
+                  0.16,
+                  6.33
+                ]
+              ]
+            },
+            {
+              "ts": 1787493976.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "hedge",
+              "quantity": 6.33,
+              "notional": 3.6713999999999998,
+              "fee": 0.0770994,
+              "levels": [
+                [
+                  0.58,
+                  6.33
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787493916.0,
+            "market": "xrp-updown-15m-1787493600",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 6.33,
+            "limit": 0.2
+          },
+          "entry_fill": {
+            "ts": 1787493919.0,
+            "market": "xrp-updown-15m-1787493600",
+            "event": "entry_fill",
+            "quantity": 6.33,
+            "notional": 1.0128,
+            "fee": 0.042537599999999995
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787493976.0,
+            "market": "xrp-updown-15m-1787493600",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.6215183352901432
+          },
+          "hedge_fill": {
+            "ts": 1787493976.0,
+            "market": "xrp-updown-15m-1787493600",
+            "event": "hedge_fill",
+            "quantity": 6.33,
+            "notional": 3.6713999999999998,
+            "fee": 0.0770994
+          },
+          "completed": {
+            "ts": 1787493976.0,
+            "market": "xrp-updown-15m-1787493600",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 6.33,
+            "pnl": 1.5261630000000008,
+            "first_cost": 1.0553375999999999,
+            "hedge_cost": 3.7484993999999996,
+            "proceeds": 0
+          },
+          "diagnostic_gate": {
+            "ts": 1787494159.0,
+            "market": "xrp-updown-15m-1787493600",
+            "event": "diagnostic_gate",
+            "seen": true,
+            "remaining": 341.0,
+            "positions": 1,
+            "equity": 33.04495,
+            "daily": 1.5014157000000001,
+            "daily_limit": 2.5234827440000003
+          }
+        }
+      },
+      "delta": 1.5261630000000008,
+      "category": "conservative_only"
+    },
+    {
+      "market": "xrp-updown-15m-1787498100",
+      "base": {
+        "trade": null,
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787498363.0,
+            "market": "xrp-updown-15m-1787498100",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 637.0,
+            "positions": 2,
+            "equity": 35.02799575,
+            "daily": -0.4557947000000009,
+            "daily_limit": 2.838703236
+          }
+        }
+      },
+      "conservative": {
+        "trade": {
+          "market": "xrp-updown-15m-1787498100",
+          "coin": "XRP",
+          "side": "UP",
+          "pnl": 0.6815959999999999,
+          "reason": "pair",
+          "completed_pair": true,
+          "entry_equity": 33.04495,
+          "initial_budget_limit": 2.643596,
+          "exposure_limit": 6.60899,
+          "first_leg_cost": 1.1756452,
+          "risk_scale": 1.0,
+          "first_leg_shares": 6.64,
+          "hedge_cost": 4.7827588,
+          "timeline": [
+            {
+              "ts": 1787498366.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787498370.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787498435.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787498370.0,
+              "action": "buy",
+              "side": "UP",
+              "leg": "entry",
+              "quantity": 6.64,
+              "notional": 1.1288,
+              "fee": 0.046845200000000004,
+              "levels": [
+                [
+                  0.17,
+                  6.64
+                ]
+              ]
+            },
+            {
+              "ts": 1787498435.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "hedge",
+              "quantity": 6.64,
+              "notional": 4.7143999999999995,
+              "fee": 0.06835880000000001,
+              "levels": [
+                [
+                  0.71,
+                  6.64
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787498363.0,
+            "market": "xrp-updown-15m-1787498100",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 637.0,
+            "positions": 2,
+            "equity": 33.04495,
+            "daily": 1.5014157000000001,
+            "daily_limit": 2.5234827440000003
+          },
+          "entry_requested": {
+            "ts": 1787498366.0,
+            "market": "xrp-updown-15m-1787498100",
+            "event": "entry_requested",
+            "side": "UP",
+            "quantity": 6.64,
+            "limit": 0.17
+          },
+          "entry_fill": {
+            "ts": 1787498370.0,
+            "market": "xrp-updown-15m-1787498100",
+            "event": "entry_fill",
+            "quantity": 6.64,
+            "notional": 1.1288,
+            "fee": 0.046845200000000004
+          },
+          "prearmed_hedge_cross": {
+            "ts": 1787498435.0,
+            "market": "xrp-updown-15m-1787498100",
+            "event": "prearmed_hedge_cross",
+            "limit": 0.7127072180297445
+          },
+          "hedge_fill": {
+            "ts": 1787498435.0,
+            "market": "xrp-updown-15m-1787498100",
+            "event": "hedge_fill",
+            "quantity": 6.64,
+            "notional": 4.7143999999999995,
+            "fee": 0.06835880000000001
+          },
+          "completed": {
+            "ts": 1787498435.0,
+            "market": "xrp-updown-15m-1787498100",
+            "event": "completed",
+            "reason": "pair",
+            "payout": 6.64,
+            "pnl": 0.6815959999999999,
+            "first_cost": 1.1756452,
+            "hedge_cost": 4.7827588,
+            "proceeds": 0
+          }
+        }
+      },
+      "delta": 0.6815959999999999,
+      "category": "conservative_only"
+    },
+    {
+      "market": "zec-updown-15m-1787295600",
+      "base": {
+        "trade": {
+          "market": "zec-updown-15m-1787295600",
+          "coin": "ZEC",
+          "side": "DOWN",
+          "pnl": -0.81257345,
+          "reason": "settlement",
+          "completed_pair": false,
+          "entry_equity": 29.822000399999997,
+          "initial_budget_limit": 2.385760032,
+          "exposure_limit": 5.96440008,
+          "first_leg_cost": 0.81257345,
+          "risk_scale": 1.0,
+          "first_leg_shares": 5.99,
+          "hedge_cost": 0,
+          "timeline": [
+            {
+              "ts": 1787296092.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787296099.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787296403.0,
+              "state": "HOLD_TO_SETTLEMENT"
+            },
+            {
+              "ts": 1787382900.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787296099.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 5.99,
+              "notional": 0.7787000000000001,
+              "fee": 0.033873450000000006,
+              "levels": [
+                [
+                  0.13,
+                  5.99
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787296092.0,
+            "market": "zec-updown-15m-1787295600",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 5.99,
+            "limit": 0.13
+          },
+          "entry_fill": {
+            "ts": 1787296099.0,
+            "market": "zec-updown-15m-1787295600",
+            "event": "entry_fill",
+            "quantity": 5.99,
+            "notional": 0.7787000000000001,
+            "fee": 0.033873450000000006
+          },
+          "completed": {
+            "ts": 1787382900.0,
+            "market": "zec-updown-15m-1787295600",
+            "event": "completed",
+            "reason": "settlement",
+            "payout": 0,
+            "pnl": -0.81257345,
+            "first_cost": 0.81257345,
+            "hedge_cost": 0,
+            "proceeds": 0
+          }
+        }
+      },
+      "conservative": {
+        "trade": null,
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787296092.0,
+            "market": "zec-updown-15m-1787295600",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 408.0,
+            "positions": 2,
+            "equity": 26.6394028,
+            "daily": 1.6394027999999992,
+            "daily_limit": 2.0
+          }
+        }
+      },
+      "delta": 0.81257345,
+      "category": "base_only"
+    },
+    {
+      "market": "zec-updown-15m-1787571000",
+      "base": {
+        "trade": {
+          "market": "zec-updown-15m-1787571000",
+          "coin": "ZEC",
+          "side": "DOWN",
+          "pnl": -1.2666887999999998,
+          "reason": "settlement",
+          "completed_pair": false,
+          "entry_equity": 33.63622295,
+          "initial_budget_limit": 2.690897836,
+          "exposure_limit": 6.72724459,
+          "first_leg_cost": 1.2666887999999998,
+          "risk_scale": 1.0,
+          "first_leg_shares": 6.76,
+          "hedge_cost": 0,
+          "timeline": [
+            {
+              "ts": 1787571127.0,
+              "state": "FIRST_ORDER_PENDING"
+            },
+            {
+              "ts": 1787571130.0,
+              "state": "WAITING_FOR_REVERSAL"
+            },
+            {
+              "ts": 1787658300.0,
+              "state": "COMPLETED"
+            }
+          ],
+          "fills": [
+            {
+              "ts": 1787571130.0,
+              "action": "buy",
+              "side": "DOWN",
+              "leg": "entry",
+              "quantity": 6.76,
+              "notional": 1.2167999999999999,
+              "fee": 0.04988880000000001,
+              "levels": [
+                [
+                  0.18,
+                  6.76
+                ]
+              ]
+            }
+          ]
+        },
+        "events": {
+          "entry_requested": {
+            "ts": 1787571127.0,
+            "market": "zec-updown-15m-1787571000",
+            "event": "entry_requested",
+            "side": "DOWN",
+            "quantity": 6.76,
+            "limit": 0.18
+          },
+          "entry_fill": {
+            "ts": 1787571130.0,
+            "market": "zec-updown-15m-1787571000",
+            "event": "entry_fill",
+            "quantity": 6.76,
+            "notional": 1.2167999999999999,
+            "fee": 0.04988880000000001
+          },
+          "completed": {
+            "ts": 1787658300.0,
+            "market": "zec-updown-15m-1787571000",
+            "event": "completed",
+            "reason": "settlement",
+            "payout": 0,
+            "pnl": -1.2666887999999998,
+            "first_cost": 1.2666887999999998,
+            "hedge_cost": 0,
+            "proceeds": 0
+          }
+        }
+      },
+      "conservative": {
+        "trade": null,
+        "events": {
+          "diagnostic_gate": {
+            "ts": 1787571127.0,
+            "market": "zec-updown-15m-1787571000",
+            "event": "diagnostic_gate",
+            "seen": false,
+            "remaining": 773.0,
+            "positions": 2,
+            "equity": 33.326113799999995,
+            "daily": -0.4004322,
+            "daily_limit": 2.69812368
+          }
+        }
+      },
+      "delta": 1.2666887999999998,
+      "category": "base_only"
+    }
+  ],
+  "category_delta": {
+    "both": -2.8403594000000014,
+    "base_only": 4.99067355,
+    "conservative_only": 1.0039747500000002
+  },
+  "note": "Absent trades contribute zero realized P&L. Diagnostic gate events may include later rejections after a trade. Compare fills and timelines for allocation and execution differences."
+}

@@ -1,0 +1,57 @@
+{
+  "configurations": {
+    "base": {},
+    "latency_only": {
+      "latency": 3
+    },
+    "depth_only": {
+      "execution_depth": 0.5
+    },
+    "slippage_only": {
+      "execution_slippage": 0.01
+    },
+    "conservative": {
+      "latency": 3,
+      "execution_depth": 0.5,
+      "execution_slippage": 0.01
+    }
+  },
+  "results": {
+    "base": {
+      "ending": 29.897415749999997,
+      "cash": 29.897415749999997,
+      "realized": 4.8974157499999995,
+      "trades": 20,
+      "open": 0
+    },
+    "latency_only": {
+      "ending": 30.568634199999984,
+      "cash": 30.568634199999984,
+      "realized": 5.568634200000002,
+      "trades": 18,
+      "open": 0
+    },
+    "depth_only": {
+      "ending": 29.289790150000005,
+      "cash": 29.289790150000005,
+      "realized": 4.289790150000001,
+      "trades": 19,
+      "open": 0
+    },
+    "slippage_only": {
+      "ending": 34.122737400000005,
+      "cash": 34.122737400000005,
+      "realized": 9.122737399999997,
+      "trades": 22,
+      "open": 0
+    },
+    "conservative": {
+      "ending": 33.05170464999999,
+      "cash": 33.05170464999999,
+      "realized": 8.051704649999998,
+      "trades": 19,
+      "open": 0
+    }
+  },
+  "note": "Single-factor changes from baseline are conditional effects and need not add to the joint effect."
+}

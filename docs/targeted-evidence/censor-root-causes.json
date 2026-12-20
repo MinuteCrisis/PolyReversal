@@ -1,0 +1,6078 @@
+{
+  "signals": 147,
+  "totals": {
+    "no_source_capture_gaps": 386,
+    "signals:no_source_capture": 84,
+    "locations:internal": 132,
+    "source_invalid_pairs_gaps": 87,
+    "signals:source_invalid_pairs": 31,
+    "locations:tail": 4,
+    "signals:no_source_capture+source_invalid_pairs": 32,
+    "locations:internal+tail": 11
+  },
+  "paths": [
+    {
+      "market": "bnb-updown-15m-1787283000",
+      "coin": "BNB",
+      "signal_ts": 1787283207.0,
+      "end": 1787283900.0,
+      "gaps": [
+        {
+          "from": 1787283295.0,
+          "to": 1787283311.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787283449.0,
+          "to": 1787283465.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "bnb-updown-15m-1787296500",
+      "coin": "BNB",
+      "signal_ts": 1787296594.0,
+      "end": 1787297400.0,
+      "gaps": [
+        {
+          "from": 1787296608.0,
+          "to": 1787296628.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296657.0,
+          "to": 1787296674.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296737.0,
+          "to": 1787296757.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296757.0,
+          "to": 1787296774.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296876.0,
+          "to": 1787296894.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787297031.0,
+          "to": 1787297048.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787297274.0,
+          "to": 1787297290.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "bnb-updown-15m-1787304600",
+      "coin": "BNB",
+      "signal_ts": 1787304846.0,
+      "end": 1787305500.0,
+      "gaps": [
+        {
+          "from": 1787304892.0,
+          "to": 1787304909.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "bnb-updown-15m-1787318100",
+      "coin": "BNB",
+      "signal_ts": 1787318326.0,
+      "end": 1787319000.0,
+      "gaps": [
+        {
+          "from": 1787318386.0,
+          "to": 1787318407.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787318407.0,
+          "to": 1787318430.0,
+          "seconds": 23.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787318430.0,
+          "to": 1787318458.0,
+          "seconds": 28.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "bnb-updown-15m-1787319900",
+      "coin": "BNB",
+      "signal_ts": 1787320278.0,
+      "end": 1787320800.0,
+      "gaps": [
+        {
+          "from": 1787320441.0,
+          "to": 1787320465.0,
+          "seconds": 24.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 2
+          }
+        },
+        {
+          "from": 1787320509.0,
+          "to": 1787320564.0,
+          "seconds": 55.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 7
+          }
+        },
+        {
+          "from": 1787320612.0,
+          "to": 1787320764.0,
+          "seconds": 152.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 19
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "bnb-updown-15m-1787335200",
+      "coin": "BNB",
+      "signal_ts": 1787335396.0,
+      "end": 1787336100.0,
+      "gaps": [
+        {
+          "from": 1787335661.0,
+          "to": 1787335677.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787335993.0,
+          "to": 1787336011.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787336011.0,
+          "to": 1787336070.0,
+          "seconds": 59.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "bnb-updown-15m-1787337000",
+      "coin": "BNB",
+      "signal_ts": 1787337338.0,
+      "end": 1787337900.0,
+      "gaps": [
+        {
+          "from": 1787337350.0,
+          "to": 1787337367.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787337429.0,
+          "to": 1787337445.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787337601.0,
+          "to": 1787337617.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787337811.0,
+          "to": 1787337841.0,
+          "seconds": 30.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "bnb-updown-15m-1787356800",
+      "coin": "BNB",
+      "signal_ts": 1787357160.0,
+      "end": 1787357700.0,
+      "gaps": [
+        {
+          "from": 1787357650.0,
+          "to": 1787357667.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "bnb-updown-15m-1787378400",
+      "coin": "BNB",
+      "signal_ts": 1787378718.0,
+      "end": 1787379300.0,
+      "gaps": [
+        {
+          "from": 1787378893.0,
+          "to": 1787378910.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787378910.0,
+          "to": 1787378972.0,
+          "seconds": 62.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "bnb-updown-15m-1787397300",
+      "coin": "BNB",
+      "signal_ts": 1787397730.0,
+      "end": 1787398200.0,
+      "gaps": [
+        {
+          "from": 1787397892.0,
+          "to": 1787397912.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787397958.0,
+          "to": 1787397982.0,
+          "seconds": 24.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787397982.0,
+          "to": 1787398002.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787398002.0,
+          "to": 1787398027.0,
+          "seconds": 25.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787398038.0,
+          "to": 1787398069.0,
+          "seconds": 31.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "bnb-updown-15m-1787447700",
+      "coin": "BNB",
+      "signal_ts": 1787448133.0,
+      "end": 1787448600.0,
+      "gaps": [
+        {
+          "from": 1787448534.0,
+          "to": 1787448557.0,
+          "seconds": 23.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 22
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "bnb-updown-15m-1787492700",
+      "coin": "BNB",
+      "signal_ts": 1787493188.0,
+      "end": 1787493600.0,
+      "gaps": [
+        {
+          "from": 1787493204.0,
+          "to": 1787493224.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "bnb-updown-15m-1787498100",
+      "coin": "BNB",
+      "signal_ts": 1787498363.0,
+      "end": 1787499000.0,
+      "gaps": [
+        {
+          "from": 1787498937.0,
+          "to": 1787498972.0,
+          "seconds": 35.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 32
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "bnb-updown-15m-1787511600",
+      "coin": "BNB",
+      "signal_ts": 1787512004.0,
+      "end": 1787512500.0,
+      "gaps": [
+        {
+          "from": 1787512182.0,
+          "to": 1787512198.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 15
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "bnb-updown-15m-1787526000",
+      "coin": "BNB",
+      "signal_ts": 1787526134.0,
+      "end": 1787526900.0,
+      "gaps": [
+        {
+          "from": 1787526420.0,
+          "to": 1787526438.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787526438.0,
+          "to": 1787526500.0,
+          "seconds": 62.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787526500.0,
+          "to": 1787526561.0,
+          "seconds": 61.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787526561.0,
+          "to": 1787526623.0,
+          "seconds": 62.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "bnb-updown-15m-1787526900",
+      "coin": "BNB",
+      "signal_ts": 1787527001.0,
+      "end": 1787527800.0,
+      "gaps": [
+        {
+          "from": 1787527783.0,
+          "to": 1787527800.0,
+          "seconds": 17.0,
+          "location": "tail",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "tail"
+      ]
+    },
+    {
+      "market": "bnb-updown-15m-1787557500",
+      "coin": "BNB",
+      "signal_ts": 1787557630.0,
+      "end": 1787558400.0,
+      "gaps": [
+        {
+          "from": 1787557708.0,
+          "to": 1787557763.0,
+          "seconds": 55.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 51
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "btc-updown-15m-1787274000",
+      "coin": "BTC",
+      "signal_ts": 1787274228.0,
+      "end": 1787274900.0,
+      "gaps": [
+        {
+          "from": 1787274433.0,
+          "to": 1787274449.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        },
+        {
+          "from": 1787274547.0,
+          "to": 1787274572.0,
+          "seconds": 25.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 3
+          }
+        },
+        {
+          "from": 1787274657.0,
+          "to": 1787274673.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "btc-updown-15m-1787290200",
+      "coin": "BTC",
+      "signal_ts": 1787290801.0,
+      "end": 1787291100.0,
+      "gaps": [
+        {
+          "from": 1787290847.0,
+          "to": 1787290871.0,
+          "seconds": 24.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 2
+          }
+        },
+        {
+          "from": 1787290885.0,
+          "to": 1787290959.0,
+          "seconds": 74.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 29
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "btc-updown-15m-1787296500",
+      "coin": "BTC",
+      "signal_ts": 1787296543.0,
+      "end": 1787297400.0,
+      "gaps": [
+        {
+          "from": 1787296608.0,
+          "to": 1787296628.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296657.0,
+          "to": 1787296674.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296737.0,
+          "to": 1787296757.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296757.0,
+          "to": 1787296774.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296876.0,
+          "to": 1787296894.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787297031.0,
+          "to": 1787297048.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787297124.0,
+          "to": 1787297350.0,
+          "seconds": 226.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "btc-updown-15m-1787300100",
+      "coin": "BTC",
+      "signal_ts": 1787300353.0,
+      "end": 1787301000.0,
+      "gaps": [
+        {
+          "from": 1787300353.0,
+          "to": 1787300369.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787300369.0,
+          "to": 1787300385.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787300541.0,
+          "to": 1787300558.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 2
+          }
+        },
+        {
+          "from": 1787300640.0,
+          "to": 1787300657.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787300815.0,
+          "to": 1787300835.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        },
+        {
+          "from": 1787300877.0,
+          "to": 1787300898.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "btc-updown-15m-1787307300",
+      "coin": "BTC",
+      "signal_ts": 1787307916.0,
+      "end": 1787308200.0,
+      "gaps": [
+        {
+          "from": 1787307916.0,
+          "to": 1787307932.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787307967.0,
+          "to": 1787307988.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 2
+          }
+        },
+        {
+          "from": 1787307993.0,
+          "to": 1787308016.0,
+          "seconds": 23.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 2
+          }
+        },
+        {
+          "from": 1787308027.0,
+          "to": 1787308043.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787308043.0,
+          "to": 1787308059.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787308073.0,
+          "to": 1787308090.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "btc-updown-15m-1787311800",
+      "coin": "BTC",
+      "signal_ts": 1787312073.0,
+      "end": 1787312700.0,
+      "gaps": [
+        {
+          "from": 1787312492.0,
+          "to": 1787312670.0,
+          "seconds": 178.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 42
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "btc-updown-15m-1787365800",
+      "coin": "BTC",
+      "signal_ts": 1787366059.0,
+      "end": 1787366700.0,
+      "gaps": [
+        {
+          "from": 1787366149.0,
+          "to": 1787366167.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "btc-updown-15m-1787369400",
+      "coin": "BTC",
+      "signal_ts": 1787370008.0,
+      "end": 1787370300.0,
+      "gaps": [
+        {
+          "from": 1787370243.0,
+          "to": 1787370259.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "btc-updown-15m-1787381100",
+      "coin": "BTC",
+      "signal_ts": 1787381498.0,
+      "end": 1787382000.0,
+      "gaps": [
+        {
+          "from": 1787381520.0,
+          "to": 1787381536.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "btc-updown-15m-1787479200",
+      "coin": "BTC",
+      "signal_ts": 1787479525.0,
+      "end": 1787480100.0,
+      "gaps": [
+        {
+          "from": 1787479525.0,
+          "to": 1787479564.0,
+          "seconds": 39.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 30
+          }
+        },
+        {
+          "from": 1787479860.0,
+          "to": 1787479895.0,
+          "seconds": 35.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 34
+          }
+        },
+        {
+          "from": 1787479910.0,
+          "to": 1787479957.0,
+          "seconds": 47.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 44
+          }
+        },
+        {
+          "from": 1787480033.0,
+          "to": 1787480079.0,
+          "seconds": 46.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 44
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "btc-updown-15m-1787520600",
+      "coin": "BTC",
+      "signal_ts": 1787520906.0,
+      "end": 1787521500.0,
+      "gaps": [
+        {
+          "from": 1787520909.0,
+          "to": 1787520931.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 17
+          }
+        },
+        {
+          "from": 1787520952.0,
+          "to": 1787520980.0,
+          "seconds": 28.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 12
+          }
+        },
+        {
+          "from": 1787521002.0,
+          "to": 1787521023.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 10
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "btc-updown-15m-1787546700",
+      "coin": "BTC",
+      "signal_ts": 1787546767.0,
+      "end": 1787547600.0,
+      "gaps": [
+        {
+          "from": 1787547459.0,
+          "to": 1787547520.0,
+          "seconds": 61.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 57
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "btc-updown-15m-1787553000",
+      "coin": "BTC",
+      "signal_ts": 1787553193.0,
+      "end": 1787553900.0,
+      "gaps": [
+        {
+          "from": 1787553476.0,
+          "to": 1787553503.0,
+          "seconds": 27.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787553729.0,
+          "to": 1787553758.0,
+          "seconds": 29.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 15
+          }
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787274900",
+      "coin": "DOGE",
+      "signal_ts": 1787275089.0,
+      "end": 1787275800.0,
+      "gaps": [
+        {
+          "from": 1787275089.0,
+          "to": 1787275105.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787275184.0,
+          "to": 1787275202.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787275202.0,
+          "to": 1787275222.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787275222.0,
+          "to": 1787275238.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787275366.0,
+          "to": 1787275384.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787275384.0,
+          "to": 1787275404.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787275404.0,
+          "to": 1787275420.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787275534.0,
+          "to": 1787275552.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787275669.0,
+          "to": 1787275686.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787279400",
+      "coin": "DOGE",
+      "signal_ts": 1787279623.0,
+      "end": 1787280300.0,
+      "gaps": [
+        {
+          "from": 1787279623.0,
+          "to": 1787279639.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787279639.0,
+          "to": 1787279667.0,
+          "seconds": 28.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787279758.0,
+          "to": 1787279778.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787289300",
+      "coin": "DOGE",
+      "signal_ts": 1787289640.0,
+      "end": 1787290200.0,
+      "gaps": [
+        {
+          "from": 1787289640.0,
+          "to": 1787289664.0,
+          "seconds": 24.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787289844.0,
+          "to": 1787289862.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787289960.0,
+          "to": 1787289977.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787289977.0,
+          "to": 1787289993.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787297400",
+      "coin": "DOGE",
+      "signal_ts": 1787297713.0,
+      "end": 1787298300.0,
+      "gaps": [
+        {
+          "from": 1787297949.0,
+          "to": 1787297970.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 10
+          }
+        },
+        {
+          "from": 1787298047.0,
+          "to": 1787298251.0,
+          "seconds": 204.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787298251.0,
+          "to": 1787298273.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787312700",
+      "coin": "DOGE",
+      "signal_ts": 1787312875.0,
+      "end": 1787313600.0,
+      "gaps": [
+        {
+          "from": 1787313476.0,
+          "to": 1787313492.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787315400",
+      "coin": "DOGE",
+      "signal_ts": 1787315778.0,
+      "end": 1787316300.0,
+      "gaps": [
+        {
+          "from": 1787315778.0,
+          "to": 1787315797.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        },
+        {
+          "from": 1787315797.0,
+          "to": 1787315974.0,
+          "seconds": 177.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 35
+          }
+        },
+        {
+          "from": 1787316212.0,
+          "to": 1787316238.0,
+          "seconds": 26.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787319000",
+      "coin": "DOGE",
+      "signal_ts": 1787319009.0,
+      "end": 1787319900.0,
+      "gaps": [
+        {
+          "from": 1787319033.0,
+          "to": 1787319055.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 6
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787343300",
+      "coin": "DOGE",
+      "signal_ts": 1787343400.0,
+      "end": 1787344200.0,
+      "gaps": [
+        {
+          "from": 1787343408.0,
+          "to": 1787343424.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787343699.0,
+          "to": 1787343720.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787344070.0,
+          "to": 1787344092.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787345100",
+      "coin": "DOGE",
+      "signal_ts": 1787345623.0,
+      "end": 1787346000.0,
+      "gaps": [
+        {
+          "from": 1787345717.0,
+          "to": 1787345739.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787345739.0,
+          "to": 1787345757.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787345757.0,
+          "to": 1787345776.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787345850.0,
+          "to": 1787345970.0,
+          "seconds": 120.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787359500",
+      "coin": "DOGE",
+      "signal_ts": 1787359965.0,
+      "end": 1787360400.0,
+      "gaps": [
+        {
+          "from": 1787360228.0,
+          "to": 1787360372.0,
+          "seconds": 144.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787369400",
+      "coin": "DOGE",
+      "signal_ts": 1787369661.0,
+      "end": 1787370300.0,
+      "gaps": [
+        {
+          "from": 1787369836.0,
+          "to": 1787369852.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787369954.0,
+          "to": 1787370008.0,
+          "seconds": 54.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787370132.0,
+          "to": 1787370153.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787370223.0,
+          "to": 1787370243.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787370243.0,
+          "to": 1787370259.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787374800",
+      "coin": "DOGE",
+      "signal_ts": 1787374963.0,
+      "end": 1787375700.0,
+      "gaps": [
+        {
+          "from": 1787375242.0,
+          "to": 1787375279.0,
+          "seconds": 37.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787375279.0,
+          "to": 1787375382.0,
+          "seconds": 103.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 2
+          }
+        },
+        {
+          "from": 1787375382.0,
+          "to": 1787375402.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787375402.0,
+          "to": 1787375421.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787375421.0,
+          "to": 1787375450.0,
+          "seconds": 29.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787375450.0,
+          "to": 1787375471.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787375485.0,
+          "to": 1787375505.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787375576.0,
+          "to": 1787375600.0,
+          "seconds": 24.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787375600.0,
+          "to": 1787375616.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787392800",
+      "coin": "DOGE",
+      "signal_ts": 1787392948.0,
+      "end": 1787393700.0,
+      "gaps": [
+        {
+          "from": 1787393611.0,
+          "to": 1787393645.0,
+          "seconds": 34.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787393645.0,
+          "to": 1787393700.0,
+          "seconds": 55.0,
+          "location": "tail",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal",
+        "tail"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787397300",
+      "coin": "DOGE",
+      "signal_ts": 1787397549.0,
+      "end": 1787398200.0,
+      "gaps": [
+        {
+          "from": 1787397892.0,
+          "to": 1787397912.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787397958.0,
+          "to": 1787397982.0,
+          "seconds": 24.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787397982.0,
+          "to": 1787398002.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787398002.0,
+          "to": 1787398027.0,
+          "seconds": 25.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787398038.0,
+          "to": 1787398069.0,
+          "seconds": 31.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787415300",
+      "coin": "DOGE",
+      "signal_ts": 1787415432.0,
+      "end": 1787416200.0,
+      "gaps": [
+        {
+          "from": 1787416086.0,
+          "to": 1787416113.0,
+          "seconds": 27.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787456700",
+      "coin": "DOGE",
+      "signal_ts": 1787456810.0,
+      "end": 1787457600.0,
+      "gaps": [
+        {
+          "from": 1787457512.0,
+          "to": 1787457530.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787472000",
+      "coin": "DOGE",
+      "signal_ts": 1787472494.0,
+      "end": 1787472900.0,
+      "gaps": [
+        {
+          "from": 1787472817.0,
+          "to": 1787472838.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787487300",
+      "coin": "DOGE",
+      "signal_ts": 1787487727.0,
+      "end": 1787488200.0,
+      "gaps": [
+        {
+          "from": 1787487727.0,
+          "to": 1787487768.0,
+          "seconds": 41.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 31
+          }
+        },
+        {
+          "from": 1787488178.0,
+          "to": 1787488194.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787502600",
+      "coin": "DOGE",
+      "signal_ts": 1787502744.0,
+      "end": 1787503500.0,
+      "gaps": [
+        {
+          "from": 1787503049.0,
+          "to": 1787503087.0,
+          "seconds": 38.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 33
+          }
+        },
+        {
+          "from": 1787503386.0,
+          "to": 1787503414.0,
+          "seconds": 28.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 16
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787509800",
+      "coin": "DOGE",
+      "signal_ts": 1787510041.0,
+      "end": 1787510700.0,
+      "gaps": [
+        {
+          "from": 1787510268.0,
+          "to": 1787510329.0,
+          "seconds": 61.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787510329.0,
+          "to": 1787510391.0,
+          "seconds": 62.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787510391.0,
+          "to": 1787510433.0,
+          "seconds": 42.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787510639.0,
+          "to": 1787510698.0,
+          "seconds": 59.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787515200",
+      "coin": "DOGE",
+      "signal_ts": 1787515365.0,
+      "end": 1787516100.0,
+      "gaps": [
+        {
+          "from": 1787515700.0,
+          "to": 1787515763.0,
+          "seconds": 63.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 4
+          }
+        },
+        {
+          "from": 1787515763.0,
+          "to": 1787515824.0,
+          "seconds": 61.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787518800",
+      "coin": "DOGE",
+      "signal_ts": 1787518903.0,
+      "end": 1787519700.0,
+      "gaps": [
+        {
+          "from": 1787519371.0,
+          "to": 1787519389.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787519398.0,
+          "to": 1787519447.0,
+          "seconds": 49.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 10,
+            "missing_or_duplicate_side": 2
+          }
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787519700",
+      "coin": "DOGE",
+      "signal_ts": 1787519799.0,
+      "end": 1787520600.0,
+      "gaps": [
+        {
+          "from": 1787520514.0,
+          "to": 1787520533.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787541300",
+      "coin": "DOGE",
+      "signal_ts": 1787541414.0,
+      "end": 1787542200.0,
+      "gaps": [
+        {
+          "from": 1787541544.0,
+          "to": 1787541569.0,
+          "seconds": 25.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 24
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787542200",
+      "coin": "DOGE",
+      "signal_ts": 1787542235.0,
+      "end": 1787543100.0,
+      "gaps": [
+        {
+          "from": 1787542348.0,
+          "to": 1787542403.0,
+          "seconds": 55.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 54
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "doge-updown-15m-1787549400",
+      "coin": "DOGE",
+      "signal_ts": 1787549477.0,
+      "end": 1787550300.0,
+      "gaps": [
+        {
+          "from": 1787549939.0,
+          "to": 1787549986.0,
+          "seconds": 47.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787549986.0,
+          "to": 1787550032.0,
+          "seconds": 46.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787297400",
+      "coin": "ETH",
+      "signal_ts": 1787297743.0,
+      "end": 1787298300.0,
+      "gaps": [
+        {
+          "from": 1787298028.0,
+          "to": 1787298070.0,
+          "seconds": 42.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 7
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787307300",
+      "coin": "ETH",
+      "signal_ts": 1787307536.0,
+      "end": 1787308200.0,
+      "gaps": [
+        {
+          "from": 1787307916.0,
+          "to": 1787307932.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787307967.0,
+          "to": 1787307993.0,
+          "seconds": 26.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 3
+          }
+        },
+        {
+          "from": 1787307993.0,
+          "to": 1787308016.0,
+          "seconds": 23.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 2
+          }
+        },
+        {
+          "from": 1787308027.0,
+          "to": 1787308043.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787308043.0,
+          "to": 1787308059.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787308073.0,
+          "to": 1787308090.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787321700",
+      "coin": "ETH",
+      "signal_ts": 1787322039.0,
+      "end": 1787322600.0,
+      "gaps": [
+        {
+          "from": 1787322116.0,
+          "to": 1787322132.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787322210.0,
+          "to": 1787322251.0,
+          "seconds": 41.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 4
+          }
+        },
+        {
+          "from": 1787322251.0,
+          "to": 1787322267.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787324400",
+      "coin": "ETH",
+      "signal_ts": 1787324779.0,
+      "end": 1787325300.0,
+      "gaps": [
+        {
+          "from": 1787324875.0,
+          "to": 1787324891.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787324891.0,
+          "to": 1787324926.0,
+          "seconds": 35.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        },
+        {
+          "from": 1787325122.0,
+          "to": 1787325138.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787325300",
+      "coin": "ETH",
+      "signal_ts": 1787325699.0,
+      "end": 1787326200.0,
+      "gaps": [
+        {
+          "from": 1787325733.0,
+          "to": 1787325759.0,
+          "seconds": 26.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        },
+        {
+          "from": 1787325940.0,
+          "to": 1787325959.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 2
+          }
+        },
+        {
+          "from": 1787325959.0,
+          "to": 1787326024.0,
+          "seconds": 65.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 6
+          }
+        },
+        {
+          "from": 1787326065.0,
+          "to": 1787326083.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 2
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787327100",
+      "coin": "ETH",
+      "signal_ts": 1787327728.0,
+      "end": 1787328000.0,
+      "gaps": [
+        {
+          "from": 1787327788.0,
+          "to": 1787327806.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        },
+        {
+          "from": 1787327806.0,
+          "to": 1787327827.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787341500",
+      "coin": "ETH",
+      "signal_ts": 1787342165.0,
+      "end": 1787342400.0,
+      "gaps": [
+        {
+          "from": 1787342216.0,
+          "to": 1787342232.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787342339.0,
+          "to": 1787342355.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787342400",
+      "coin": "ETH",
+      "signal_ts": 1787342652.0,
+      "end": 1787343300.0,
+      "gaps": [
+        {
+          "from": 1787342698.0,
+          "to": 1787342715.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787342843.0,
+          "to": 1787342873.0,
+          "seconds": 30.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 2
+          }
+        },
+        {
+          "from": 1787342937.0,
+          "to": 1787342969.0,
+          "seconds": 32.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        },
+        {
+          "from": 1787342982.0,
+          "to": 1787343056.0,
+          "seconds": 74.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 6
+          }
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787344200",
+      "coin": "ETH",
+      "signal_ts": 1787344511.0,
+      "end": 1787345100.0,
+      "gaps": [
+        {
+          "from": 1787344789.0,
+          "to": 1787344805.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787344831.0,
+          "to": 1787344850.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 12
+          }
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787345100",
+      "coin": "ETH",
+      "signal_ts": 1787345204.0,
+      "end": 1787346000.0,
+      "gaps": [
+        {
+          "from": 1787345565.0,
+          "to": 1787345582.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787345582.0,
+          "to": 1787345605.0,
+          "seconds": 23.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787345605.0,
+          "to": 1787345623.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787345717.0,
+          "to": 1787345739.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787345739.0,
+          "to": 1787345757.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787345757.0,
+          "to": 1787345776.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787345850.0,
+          "to": 1787345895.0,
+          "seconds": 45.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        },
+        {
+          "from": 1787345895.0,
+          "to": 1787345915.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787352300",
+      "coin": "ETH",
+      "signal_ts": 1787352518.0,
+      "end": 1787353200.0,
+      "gaps": [
+        {
+          "from": 1787352743.0,
+          "to": 1787352766.0,
+          "seconds": 23.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        },
+        {
+          "from": 1787352924.0,
+          "to": 1787352947.0,
+          "seconds": 23.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 3
+          }
+        },
+        {
+          "from": 1787352958.0,
+          "to": 1787352987.0,
+          "seconds": 29.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 4
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787355000",
+      "coin": "ETH",
+      "signal_ts": 1787355432.0,
+      "end": 1787355900.0,
+      "gaps": [
+        {
+          "from": 1787355722.0,
+          "to": 1787355740.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787384700",
+      "coin": "ETH",
+      "signal_ts": 1787385456.0,
+      "end": 1787385600.0,
+      "gaps": [
+        {
+          "from": 1787385538.0,
+          "to": 1787385556.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787385600",
+      "coin": "ETH",
+      "signal_ts": 1787386242.0,
+      "end": 1787386500.0,
+      "gaps": [
+        {
+          "from": 1787386242.0,
+          "to": 1787386265.0,
+          "seconds": 23.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787386265.0,
+          "to": 1787386287.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787386287.0,
+          "to": 1787386312.0,
+          "seconds": 25.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787386312.0,
+          "to": 1787386333.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787386333.0,
+          "to": 1787386350.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787386350.0,
+          "to": 1787386371.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787386371.0,
+          "to": 1787386393.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787386393.0,
+          "to": 1787386413.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787386413.0,
+          "to": 1787386434.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787386434.0,
+          "to": 1787386453.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787386453.0,
+          "to": 1787386477.0,
+          "seconds": 24.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787386477.0,
+          "to": 1787386497.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787438700",
+      "coin": "ETH",
+      "signal_ts": 1787439162.0,
+      "end": 1787439600.0,
+      "gaps": [
+        {
+          "from": 1787439173.0,
+          "to": 1787439215.0,
+          "seconds": 42.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 2
+          }
+        },
+        {
+          "from": 1787439215.0,
+          "to": 1787439374.0,
+          "seconds": 159.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787449500",
+      "coin": "ETH",
+      "signal_ts": 1787449935.0,
+      "end": 1787450400.0,
+      "gaps": [
+        {
+          "from": 1787450078.0,
+          "to": 1787450176.0,
+          "seconds": 98.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787527800",
+      "coin": "ETH",
+      "signal_ts": 1787527831.0,
+      "end": 1787528700.0,
+      "gaps": [
+        {
+          "from": 1787528628.0,
+          "to": 1787528645.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787534100",
+      "coin": "ETH",
+      "signal_ts": 1787534433.0,
+      "end": 1787535000.0,
+      "gaps": [
+        {
+          "from": 1787534703.0,
+          "to": 1787534732.0,
+          "seconds": 29.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 28
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "eth-updown-15m-1787571000",
+      "coin": "ETH",
+      "signal_ts": 1787571130.0,
+      "end": 1787571900.0,
+      "gaps": [
+        {
+          "from": 1787571206.0,
+          "to": 1787571275.0,
+          "seconds": 69.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 25
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787276700",
+      "coin": "HYPE",
+      "signal_ts": 1787276847.0,
+      "end": 1787277600.0,
+      "gaps": [
+        {
+          "from": 1787277554.0,
+          "to": 1787277571.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787289300",
+      "coin": "HYPE",
+      "signal_ts": 1787289505.0,
+      "end": 1787290200.0,
+      "gaps": [
+        {
+          "from": 1787289549.0,
+          "to": 1787289565.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787289640.0,
+          "to": 1787289664.0,
+          "seconds": 24.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787289844.0,
+          "to": 1787289862.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787289960.0,
+          "to": 1787289977.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787289977.0,
+          "to": 1787289993.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787293800",
+      "coin": "HYPE",
+      "signal_ts": 1787294254.0,
+      "end": 1787294700.0,
+      "gaps": [
+        {
+          "from": 1787294614.0,
+          "to": 1787294631.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787302800",
+      "coin": "HYPE",
+      "signal_ts": 1787302874.0,
+      "end": 1787303700.0,
+      "gaps": [
+        {
+          "from": 1787302887.0,
+          "to": 1787302906.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787303007.0,
+          "to": 1787303023.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787303038.0,
+          "to": 1787303057.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787303164.0,
+          "to": 1787303181.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787303328.0,
+          "to": 1787303345.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787303455.0,
+          "to": 1787303471.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787303508.0,
+          "to": 1787303526.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787306400",
+      "coin": "HYPE",
+      "signal_ts": 1787306672.0,
+      "end": 1787307300.0,
+      "gaps": [
+        {
+          "from": 1787306927.0,
+          "to": 1787306979.0,
+          "seconds": 52.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787307250.0,
+          "to": 1787307271.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787319000",
+      "coin": "HYPE",
+      "signal_ts": 1787319096.0,
+      "end": 1787319900.0,
+      "gaps": [
+        {
+          "from": 1787319633.0,
+          "to": 1787319665.0,
+          "seconds": 32.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 3
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787321700",
+      "coin": "HYPE",
+      "signal_ts": 1787322397.0,
+      "end": 1787322600.0,
+      "gaps": [
+        {
+          "from": 1787322514.0,
+          "to": 1787322542.0,
+          "seconds": 28.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787322565.0,
+          "to": 1787322583.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "missing_or_duplicate_side": 1
+          }
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787328900",
+      "coin": "HYPE",
+      "signal_ts": 1787329111.0,
+      "end": 1787329800.0,
+      "gaps": [
+        {
+          "from": 1787329270.0,
+          "to": 1787329367.0,
+          "seconds": 97.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 16
+          }
+        },
+        {
+          "from": 1787329753.0,
+          "to": 1787329772.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787329783.0,
+          "to": 1787329800.0,
+          "seconds": 17.0,
+          "location": "tail",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal",
+        "tail"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787344200",
+      "coin": "HYPE",
+      "signal_ts": 1787344690.0,
+      "end": 1787345100.0,
+      "gaps": [
+        {
+          "from": 1787344789.0,
+          "to": 1787344805.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787373000",
+      "coin": "HYPE",
+      "signal_ts": 1787373717.0,
+      "end": 1787373900.0,
+      "gaps": [
+        {
+          "from": 1787373743.0,
+          "to": 1787373760.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787373872.0,
+          "to": 1787373891.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787411700",
+      "coin": "HYPE",
+      "signal_ts": 1787412092.0,
+      "end": 1787412600.0,
+      "gaps": [
+        {
+          "from": 1787412485.0,
+          "to": 1787412511.0,
+          "seconds": 26.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787412518.0,
+          "to": 1787412535.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787427900",
+      "coin": "HYPE",
+      "signal_ts": 1787428438.0,
+      "end": 1787428800.0,
+      "gaps": [
+        {
+          "from": 1787428710.0,
+          "to": 1787428740.0,
+          "seconds": 30.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787450400",
+      "coin": "HYPE",
+      "signal_ts": 1787450803.0,
+      "end": 1787451300.0,
+      "gaps": [
+        {
+          "from": 1787451191.0,
+          "to": 1787451207.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787459400",
+      "coin": "HYPE",
+      "signal_ts": 1787459616.0,
+      "end": 1787460300.0,
+      "gaps": [
+        {
+          "from": 1787460211.0,
+          "to": 1787460240.0,
+          "seconds": 29.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787484600",
+      "coin": "HYPE",
+      "signal_ts": 1787484921.0,
+      "end": 1787485500.0,
+      "gaps": [
+        {
+          "from": 1787485319.0,
+          "to": 1787485383.0,
+          "seconds": 64.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 26,
+            "missing_or_duplicate_side": 1
+          }
+        },
+        {
+          "from": 1787485425.0,
+          "to": 1787485441.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787492700",
+      "coin": "HYPE",
+      "signal_ts": 1787492961.0,
+      "end": 1787493600.0,
+      "gaps": [
+        {
+          "from": 1787493204.0,
+          "to": 1787493224.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787493241.0,
+          "to": 1787493288.0,
+          "seconds": 47.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787493288.0,
+          "to": 1787493327.0,
+          "seconds": 39.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787493331.0,
+          "to": 1787493350.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 14,
+            "missing_or_duplicate_side": 1
+          }
+        },
+        {
+          "from": 1787493550.0,
+          "to": 1787493570.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787553900",
+      "coin": "HYPE",
+      "signal_ts": 1787554062.0,
+      "end": 1787554800.0,
+      "gaps": [
+        {
+          "from": 1787554646.0,
+          "to": 1787554683.0,
+          "seconds": 37.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787554685.0,
+          "to": 1787554701.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787554710.0,
+          "to": 1787554740.0,
+          "seconds": 30.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "hype-updown-15m-1787573700",
+      "coin": "HYPE",
+      "signal_ts": 1787573777.0,
+      "end": 1787574600.0,
+      "gaps": [
+        {
+          "from": 1787573871.0,
+          "to": 1787573923.0,
+          "seconds": 52.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 22
+          }
+        },
+        {
+          "from": 1787574124.0,
+          "to": 1787574183.0,
+          "seconds": 59.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 54
+          }
+        },
+        {
+          "from": 1787574486.0,
+          "to": 1787574502.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "sol-updown-15m-1787323500",
+      "coin": "SOL",
+      "signal_ts": 1787323818.0,
+      "end": 1787324400.0,
+      "gaps": [
+        {
+          "from": 1787323890.0,
+          "to": 1787323910.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787323910.0,
+          "to": 1787323938.0,
+          "seconds": 28.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787323938.0,
+          "to": 1787323965.0,
+          "seconds": 27.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787323965.0,
+          "to": 1787323983.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787323983.0,
+          "to": 1787323999.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787324062.0,
+          "to": 1787324088.0,
+          "seconds": 26.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787324088.0,
+          "to": 1787324122.0,
+          "seconds": 34.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787324122.0,
+          "to": 1787324142.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787324157.0,
+          "to": 1787324173.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787324266.0,
+          "to": 1787324284.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "sol-updown-15m-1787332500",
+      "coin": "SOL",
+      "signal_ts": 1787332604.0,
+      "end": 1787333400.0,
+      "gaps": [
+        {
+          "from": 1787332703.0,
+          "to": 1787332721.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787332799.0,
+          "to": 1787332815.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787332975.0,
+          "to": 1787332991.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787333009.0,
+          "to": 1787333072.0,
+          "seconds": 63.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 14
+          }
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "sol-updown-15m-1787333400",
+      "coin": "SOL",
+      "signal_ts": 1787333529.0,
+      "end": 1787334300.0,
+      "gaps": [
+        {
+          "from": 1787333638.0,
+          "to": 1787333654.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "sol-updown-15m-1787334300",
+      "coin": "SOL",
+      "signal_ts": 1787334486.0,
+      "end": 1787335200.0,
+      "gaps": [
+        {
+          "from": 1787334597.0,
+          "to": 1787334614.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787334614.0,
+          "to": 1787334630.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787334950.0,
+          "to": 1787334968.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "sol-updown-15m-1787341500",
+      "coin": "SOL",
+      "signal_ts": 1787341778.0,
+      "end": 1787342400.0,
+      "gaps": [
+        {
+          "from": 1787342216.0,
+          "to": 1787342232.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787342339.0,
+          "to": 1787342355.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "sol-updown-15m-1787343300",
+      "coin": "SOL",
+      "signal_ts": 1787343424.0,
+      "end": 1787344200.0,
+      "gaps": [
+        {
+          "from": 1787343546.0,
+          "to": 1787343577.0,
+          "seconds": 31.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 2
+          }
+        },
+        {
+          "from": 1787343699.0,
+          "to": 1787343720.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787344070.0,
+          "to": 1787344092.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "sol-updown-15m-1787349600",
+      "coin": "SOL",
+      "signal_ts": 1787349799.0,
+      "end": 1787350500.0,
+      "gaps": [
+        {
+          "from": 1787349836.0,
+          "to": 1787349852.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "sol-updown-15m-1787351400",
+      "coin": "SOL",
+      "signal_ts": 1787351676.0,
+      "end": 1787352300.0,
+      "gaps": [
+        {
+          "from": 1787352076.0,
+          "to": 1787352155.0,
+          "seconds": 79.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 27
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "sol-updown-15m-1787386500",
+      "coin": "SOL",
+      "signal_ts": 1787386805.0,
+      "end": 1787387400.0,
+      "gaps": [
+        {
+          "from": 1787386805.0,
+          "to": 1787386821.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787386848.0,
+          "to": 1787386866.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787386894.0,
+          "to": 1787386912.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787386912.0,
+          "to": 1787386929.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787387028.0,
+          "to": 1787387045.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787387059.0,
+          "to": 1787387081.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787387081.0,
+          "to": 1787387102.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787387102.0,
+          "to": 1787387159.0,
+          "seconds": 57.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787387196.0,
+          "to": 1787387223.0,
+          "seconds": 27.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787387223.0,
+          "to": 1787387241.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787387293.0,
+          "to": 1787387331.0,
+          "seconds": 38.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "sol-updown-15m-1787388300",
+      "coin": "SOL",
+      "signal_ts": 1787389000.0,
+      "end": 1787389200.0,
+      "gaps": [
+        {
+          "from": 1787389120.0,
+          "to": 1787389137.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "sol-updown-15m-1787397300",
+      "coin": "SOL",
+      "signal_ts": 1787397575.0,
+      "end": 1787398200.0,
+      "gaps": [
+        {
+          "from": 1787397892.0,
+          "to": 1787397912.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787397927.0,
+          "to": 1787397943.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        },
+        {
+          "from": 1787397958.0,
+          "to": 1787397982.0,
+          "seconds": 24.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787397982.0,
+          "to": 1787398002.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787398002.0,
+          "to": 1787398027.0,
+          "seconds": 25.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787398038.0,
+          "to": 1787398069.0,
+          "seconds": 31.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "sol-updown-15m-1787399100",
+      "coin": "SOL",
+      "signal_ts": 1787399411.0,
+      "end": 1787400000.0,
+      "gaps": [
+        {
+          "from": 1787399600.0,
+          "to": 1787399619.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787399726.0,
+          "to": 1787399742.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787399742.0,
+          "to": 1787399764.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "sol-updown-15m-1787414400",
+      "coin": "SOL",
+      "signal_ts": 1787414818.0,
+      "end": 1787415300.0,
+      "gaps": [
+        {
+          "from": 1787414818.0,
+          "to": 1787415089.0,
+          "seconds": 271.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 28
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "sol-updown-15m-1787526000",
+      "coin": "SOL",
+      "signal_ts": 1787526222.0,
+      "end": 1787526900.0,
+      "gaps": [
+        {
+          "from": 1787526419.0,
+          "to": 1787526438.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 18
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "sol-updown-15m-1787551200",
+      "coin": "SOL",
+      "signal_ts": 1787551409.0,
+      "end": 1787552100.0,
+      "gaps": [
+        {
+          "from": 1787551946.0,
+          "to": 1787551971.0,
+          "seconds": 25.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 8
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "sol-updown-15m-1787571900",
+      "coin": "SOL",
+      "signal_ts": 1787572057.0,
+      "end": 1787572800.0,
+      "gaps": [
+        {
+          "from": 1787572714.0,
+          "to": 1787572730.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787271300",
+      "coin": "XRP",
+      "signal_ts": 1787272171.0,
+      "end": 1787272200.0,
+      "gaps": [
+        {
+          "from": 1787272171.0,
+          "to": 1787272189.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787274900",
+      "coin": "XRP",
+      "signal_ts": 1787275105.0,
+      "end": 1787275800.0,
+      "gaps": [
+        {
+          "from": 1787275184.0,
+          "to": 1787275202.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787275202.0,
+          "to": 1787275222.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787275222.0,
+          "to": 1787275238.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787275366.0,
+          "to": 1787275384.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787275384.0,
+          "to": 1787275404.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787275404.0,
+          "to": 1787275420.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787275534.0,
+          "to": 1787275552.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787275669.0,
+          "to": 1787275686.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787279400",
+      "coin": "XRP",
+      "signal_ts": 1787279924.0,
+      "end": 1787280300.0,
+      "gaps": [
+        {
+          "from": 1787280267.0,
+          "to": 1787280291.0,
+          "seconds": 24.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787295600",
+      "coin": "XRP",
+      "signal_ts": 1787295681.0,
+      "end": 1787296500.0,
+      "gaps": [
+        {
+          "from": 1787295770.0,
+          "to": 1787295786.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787295786.0,
+          "to": 1787295803.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787295833.0,
+          "to": 1787295850.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        },
+        {
+          "from": 1787296109.0,
+          "to": 1787296126.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296247.0,
+          "to": 1787296263.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296347.0,
+          "to": 1787296364.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296418.0,
+          "to": 1787296442.0,
+          "seconds": 24.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296442.0,
+          "to": 1787296478.0,
+          "seconds": 36.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787302800",
+      "coin": "XRP",
+      "signal_ts": 1787302887.0,
+      "end": 1787303700.0,
+      "gaps": [
+        {
+          "from": 1787302887.0,
+          "to": 1787302906.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787303007.0,
+          "to": 1787303023.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787303038.0,
+          "to": 1787303057.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787303164.0,
+          "to": 1787303181.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787303328.0,
+          "to": 1787303345.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787303455.0,
+          "to": 1787303471.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787314500",
+      "coin": "XRP",
+      "signal_ts": 1787315204.0,
+      "end": 1787315400.0,
+      "gaps": [
+        {
+          "from": 1787315290.0,
+          "to": 1787315377.0,
+          "seconds": 87.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787321700",
+      "coin": "XRP",
+      "signal_ts": 1787322382.0,
+      "end": 1787322600.0,
+      "gaps": [
+        {
+          "from": 1787322417.0,
+          "to": 1787322436.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787323500",
+      "coin": "XRP",
+      "signal_ts": 1787323818.0,
+      "end": 1787324400.0,
+      "gaps": [
+        {
+          "from": 1787323834.0,
+          "to": 1787323858.0,
+          "seconds": 24.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 2
+          }
+        },
+        {
+          "from": 1787323890.0,
+          "to": 1787323910.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787323910.0,
+          "to": 1787323965.0,
+          "seconds": 55.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 1
+          }
+        },
+        {
+          "from": 1787323965.0,
+          "to": 1787323983.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787323983.0,
+          "to": 1787323999.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787324062.0,
+          "to": 1787324088.0,
+          "seconds": 26.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787324088.0,
+          "to": 1787324122.0,
+          "seconds": 34.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787324122.0,
+          "to": 1787324142.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787324157.0,
+          "to": 1787324173.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787324266.0,
+          "to": 1787324284.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787324347.0,
+          "to": 1787324374.0,
+          "seconds": 27.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787336100",
+      "coin": "XRP",
+      "signal_ts": 1787336777.0,
+      "end": 1787337000.0,
+      "gaps": [
+        {
+          "from": 1787336828.0,
+          "to": 1787336853.0,
+          "seconds": 25.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787336912.0,
+          "to": 1787336994.0,
+          "seconds": 82.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 8
+          }
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787379300",
+      "coin": "XRP",
+      "signal_ts": 1787379430.0,
+      "end": 1787380200.0,
+      "gaps": [
+        {
+          "from": 1787380137.0,
+          "to": 1787380174.0,
+          "seconds": 37.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787383800",
+      "coin": "XRP",
+      "signal_ts": 1787384227.0,
+      "end": 1787384700.0,
+      "gaps": [
+        {
+          "from": 1787384677.0,
+          "to": 1787384700.0,
+          "seconds": 23.0,
+          "location": "tail",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "tail"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787394600",
+      "coin": "XRP",
+      "signal_ts": 1787394862.0,
+      "end": 1787395500.0,
+      "gaps": [
+        {
+          "from": 1787395464.0,
+          "to": 1787395483.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787400000",
+      "coin": "XRP",
+      "signal_ts": 1787400125.0,
+      "end": 1787400900.0,
+      "gaps": [
+        {
+          "from": 1787400324.0,
+          "to": 1787400345.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787400345.0,
+          "to": 1787400647.0,
+          "seconds": 302.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 60
+          }
+        },
+        {
+          "from": 1787400647.0,
+          "to": 1787400666.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787400818.0,
+          "to": 1787400900.0,
+          "seconds": 82.0,
+          "location": "tail",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal",
+        "tail"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787400900",
+      "coin": "XRP",
+      "signal_ts": 1787401159.0,
+      "end": 1787401800.0,
+      "gaps": [
+        {
+          "from": 1787401587.0,
+          "to": 1787401800.0,
+          "seconds": 213.0,
+          "location": "tail",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "tail"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787409000",
+      "coin": "XRP",
+      "signal_ts": 1787409082.0,
+      "end": 1787409900.0,
+      "gaps": [
+        {
+          "from": 1787409199.0,
+          "to": 1787409360.0,
+          "seconds": 161.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787409383.0,
+          "to": 1787409426.0,
+          "seconds": 43.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 40
+          }
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787462100",
+      "coin": "XRP",
+      "signal_ts": 1787462217.0,
+      "end": 1787463000.0,
+      "gaps": [
+        {
+          "from": 1787462521.0,
+          "to": 1787462732.0,
+          "seconds": 211.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787462732.0,
+          "to": 1787462776.0,
+          "seconds": 44.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787493600",
+      "coin": "XRP",
+      "signal_ts": 1787493916.0,
+      "end": 1787494500.0,
+      "gaps": [
+        {
+          "from": 1787494415.0,
+          "to": 1787494441.0,
+          "seconds": 26.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787498100",
+      "coin": "XRP",
+      "signal_ts": 1787498363.0,
+      "end": 1787499000.0,
+      "gaps": [
+        {
+          "from": 1787498482.0,
+          "to": 1787498535.0,
+          "seconds": 53.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 32
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787502600",
+      "coin": "XRP",
+      "signal_ts": 1787502784.0,
+      "end": 1787503500.0,
+      "gaps": [
+        {
+          "from": 1787503045.0,
+          "to": 1787503081.0,
+          "seconds": 36.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "source_crossed_flag": 35
+          }
+        }
+      ],
+      "causes": [
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "xrp-updown-15m-1787528700",
+      "coin": "XRP",
+      "signal_ts": 1787528784.0,
+      "end": 1787529600.0,
+      "gaps": [
+        {
+          "from": 1787528845.0,
+          "to": 1787528907.0,
+          "seconds": 62.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787528907.0,
+          "to": 1787528969.0,
+          "seconds": 62.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787528969.0,
+          "to": 1787529030.0,
+          "seconds": 61.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787284800",
+      "coin": "ZEC",
+      "signal_ts": 1787285003.0,
+      "end": 1787285700.0,
+      "gaps": [
+        {
+          "from": 1787285019.0,
+          "to": 1787285042.0,
+          "seconds": 23.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787285042.0,
+          "to": 1787285119.0,
+          "seconds": 77.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787285134.0,
+          "to": 1787285166.0,
+          "seconds": 32.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787285166.0,
+          "to": 1787285221.0,
+          "seconds": 55.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787285238.0,
+          "to": 1787285257.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787285290.0,
+          "to": 1787285312.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787285358.0,
+          "to": 1787285386.0,
+          "seconds": 28.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787285497.0,
+          "to": 1787285522.0,
+          "seconds": 25.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787285534.0,
+          "to": 1787285582.0,
+          "seconds": 48.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787285607.0,
+          "to": 1787285631.0,
+          "seconds": 24.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787285671.0,
+          "to": 1787285691.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787295600",
+      "coin": "ZEC",
+      "signal_ts": 1787296092.0,
+      "end": 1787296500.0,
+      "gaps": [
+        {
+          "from": 1787296099.0,
+          "to": 1787296137.0,
+          "seconds": 38.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296204.0,
+          "to": 1787296223.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296223.0,
+          "to": 1787296247.0,
+          "seconds": 24.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296247.0,
+          "to": 1787296263.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296263.0,
+          "to": 1787296280.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296295.0,
+          "to": 1787296316.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296347.0,
+          "to": 1787296364.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296387.0,
+          "to": 1787296403.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296403.0,
+          "to": 1787296431.0,
+          "seconds": 28.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787296449.0,
+          "to": 1787296466.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787306400",
+      "coin": "ZEC",
+      "signal_ts": 1787306691.0,
+      "end": 1787307300.0,
+      "gaps": [
+        {
+          "from": 1787306713.0,
+          "to": 1787306750.0,
+          "seconds": 37.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787306776.0,
+          "to": 1787306802.0,
+          "seconds": 26.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787306886.0,
+          "to": 1787306914.0,
+          "seconds": 28.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787306969.0,
+          "to": 1787306989.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787307005.0,
+          "to": 1787307021.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787307063.0,
+          "to": 1787307127.0,
+          "seconds": 64.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787307152.0,
+          "to": 1787307187.0,
+          "seconds": 35.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787307198.0,
+          "to": 1787307229.0,
+          "seconds": 31.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787307237.0,
+          "to": 1787307260.0,
+          "seconds": 23.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787311800",
+      "coin": "ZEC",
+      "signal_ts": 1787311984.0,
+      "end": 1787312700.0,
+      "gaps": [
+        {
+          "from": 1787312008.0,
+          "to": 1787312032.0,
+          "seconds": 24.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787312057.0,
+          "to": 1787312073.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787312111.0,
+          "to": 1787312170.0,
+          "seconds": 59.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787312179.0,
+          "to": 1787312200.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787312210.0,
+          "to": 1787312276.0,
+          "seconds": 66.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787312289.0,
+          "to": 1787312311.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787312331.0,
+          "to": 1787312361.0,
+          "seconds": 30.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787312431.0,
+          "to": 1787312447.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787312589.0,
+          "to": 1787312622.0,
+          "seconds": 33.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787312622.0,
+          "to": 1787312645.0,
+          "seconds": 23.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787312654.0,
+          "to": 1787312691.0,
+          "seconds": 37.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787326200",
+      "coin": "ZEC",
+      "signal_ts": 1787326817.0,
+      "end": 1787327100.0,
+      "gaps": [
+        {
+          "from": 1787326864.0,
+          "to": 1787326899.0,
+          "seconds": 35.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787326899.0,
+          "to": 1787326925.0,
+          "seconds": 26.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787326973.0,
+          "to": 1787326991.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787327015.0,
+          "to": 1787327043.0,
+          "seconds": 28.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787327074.0,
+          "to": 1787327100.0,
+          "seconds": 26.0,
+          "location": "tail",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal",
+        "tail"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787347800",
+      "coin": "ZEC",
+      "signal_ts": 1787347891.0,
+      "end": 1787348700.0,
+      "gaps": [
+        {
+          "from": 1787347974.0,
+          "to": 1787347994.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787348021.0,
+          "to": 1787348074.0,
+          "seconds": 53.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787348074.0,
+          "to": 1787348090.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787348090.0,
+          "to": 1787348113.0,
+          "seconds": 23.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787348118.0,
+          "to": 1787348141.0,
+          "seconds": 23.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787348141.0,
+          "to": 1787348163.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787348163.0,
+          "to": 1787348217.0,
+          "seconds": 54.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787348217.0,
+          "to": 1787348455.0,
+          "seconds": 238.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787348461.0,
+          "to": 1787348562.0,
+          "seconds": 101.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787348562.0,
+          "to": 1787348671.0,
+          "seconds": 109.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787348671.0,
+          "to": 1787348700.0,
+          "seconds": 29.0,
+          "location": "tail",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal",
+        "tail"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787365800",
+      "coin": "ZEC",
+      "signal_ts": 1787366495.0,
+      "end": 1787366700.0,
+      "gaps": [
+        {
+          "from": 1787366528.0,
+          "to": 1787366546.0,
+          "seconds": 18.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787366546.0,
+          "to": 1787366566.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787366608.0,
+          "to": 1787366647.0,
+          "seconds": 39.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787366647.0,
+          "to": 1787366668.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787366668.0,
+          "to": 1787366697.0,
+          "seconds": 29.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787381100",
+      "coin": "ZEC",
+      "signal_ts": 1787381464.0,
+      "end": 1787382000.0,
+      "gaps": [
+        {
+          "from": 1787381493.0,
+          "to": 1787381528.0,
+          "seconds": 35.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787381528.0,
+          "to": 1787381610.0,
+          "seconds": 82.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787381620.0,
+          "to": 1787381639.0,
+          "seconds": 19.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787381745.0,
+          "to": 1787381765.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787381770.0,
+          "to": 1787381816.0,
+          "seconds": 46.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787381855.0,
+          "to": 1787381888.0,
+          "seconds": 33.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787381894.0,
+          "to": 1787381917.0,
+          "seconds": 23.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787381941.0,
+          "to": 1787381962.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787381973.0,
+          "to": 1787381993.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787394600",
+      "coin": "ZEC",
+      "signal_ts": 1787394924.0,
+      "end": 1787395500.0,
+      "gaps": [
+        {
+          "from": 1787394951.0,
+          "to": 1787395149.0,
+          "seconds": 198.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787395149.0,
+          "to": 1787395209.0,
+          "seconds": 60.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787395221.0,
+          "to": 1787395246.0,
+          "seconds": 25.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787395246.0,
+          "to": 1787395326.0,
+          "seconds": 80.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787395333.0,
+          "to": 1787395368.0,
+          "seconds": 35.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787395368.0,
+          "to": 1787395389.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787395389.0,
+          "to": 1787395444.0,
+          "seconds": 55.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787395444.0,
+          "to": 1787395493.0,
+          "seconds": 49.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787427000",
+      "coin": "ZEC",
+      "signal_ts": 1787427301.0,
+      "end": 1787427900.0,
+      "gaps": [
+        {
+          "from": 1787427347.0,
+          "to": 1787427363.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787427531.0,
+          "to": 1787427548.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787427568.0,
+          "to": 1787427585.0,
+          "seconds": 17.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787427636.0,
+          "to": 1787427665.0,
+          "seconds": 29.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787427675.0,
+          "to": 1787427704.0,
+          "seconds": 29.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787427733.0,
+          "to": 1787427755.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787427756.0,
+          "to": 1787427778.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787427783.0,
+          "to": 1787427846.0,
+          "seconds": 63.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787427846.0,
+          "to": 1787427876.0,
+          "seconds": 30.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787430600",
+      "coin": "ZEC",
+      "signal_ts": 1787431322.0,
+      "end": 1787431500.0,
+      "gaps": [
+        {
+          "from": 1787431342.0,
+          "to": 1787431384.0,
+          "seconds": 42.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787431413.0,
+          "to": 1787431500.0,
+          "seconds": 87.0,
+          "location": "tail",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal",
+        "tail"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787435100",
+      "coin": "ZEC",
+      "signal_ts": 1787435531.0,
+      "end": 1787436000.0,
+      "gaps": [
+        {
+          "from": 1787435672.0,
+          "to": 1787435709.0,
+          "seconds": 37.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787435867.0,
+          "to": 1787435883.0,
+          "seconds": 16.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787435940.0,
+          "to": 1787435966.0,
+          "seconds": 26.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787435967.0,
+          "to": 1787435991.0,
+          "seconds": 24.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787437800",
+      "coin": "ZEC",
+      "signal_ts": 1787438491.0,
+      "end": 1787438700.0,
+      "gaps": [
+        {
+          "from": 1787438493.0,
+          "to": 1787438515.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787438528.0,
+          "to": 1787438549.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787438642.0,
+          "to": 1787438700.0,
+          "seconds": 58.0,
+          "location": "tail",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal",
+        "tail"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787463900",
+      "coin": "ZEC",
+      "signal_ts": 1787464693.0,
+      "end": 1787464800.0,
+      "gaps": [
+        {
+          "from": 1787464709.0,
+          "to": 1787464763.0,
+          "seconds": 54.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787464763.0,
+          "to": 1787464800.0,
+          "seconds": 37.0,
+          "location": "tail",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal",
+        "tail"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787468400",
+      "coin": "ZEC",
+      "signal_ts": 1787468754.0,
+      "end": 1787469300.0,
+      "gaps": [
+        {
+          "from": 1787468756.0,
+          "to": 1787469010.0,
+          "seconds": 254.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787469073.0,
+          "to": 1787469141.0,
+          "seconds": 68.0,
+          "location": "internal",
+          "cause": "source_invalid_pairs",
+          "raw_counts": {
+            "missing_or_duplicate_side": 1
+          }
+        },
+        {
+          "from": 1787469163.0,
+          "to": 1787469241.0,
+          "seconds": 78.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787469244.0,
+          "to": 1787469300.0,
+          "seconds": 56.0,
+          "location": "tail",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture",
+        "source_invalid_pairs"
+      ],
+      "locations": [
+        "internal",
+        "tail"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787475600",
+      "coin": "ZEC",
+      "signal_ts": 1787475963.0,
+      "end": 1787476500.0,
+      "gaps": [
+        {
+          "from": 1787475978.0,
+          "to": 1787475998.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787476038.0,
+          "to": 1787476059.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787476282.0,
+          "to": 1787476302.0,
+          "seconds": 20.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787476413.0,
+          "to": 1787476435.0,
+          "seconds": 22.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787476447.0,
+          "to": 1787476500.0,
+          "seconds": 53.0,
+          "location": "tail",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal",
+        "tail"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787569200",
+      "coin": "ZEC",
+      "signal_ts": 1787569288.0,
+      "end": 1787570100.0,
+      "gaps": [
+        {
+          "from": 1787569561.0,
+          "to": 1787570100.0,
+          "seconds": 539.0,
+          "location": "tail",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "tail"
+      ]
+    },
+    {
+      "market": "zec-updown-15m-1787571000",
+      "coin": "ZEC",
+      "signal_ts": 1787571127.0,
+      "end": 1787571900.0,
+      "gaps": [
+        {
+          "from": 1787571138.0,
+          "to": 1787571159.0,
+          "seconds": 21.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787571226.0,
+          "to": 1787571294.0,
+          "seconds": 68.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787571294.0,
+          "to": 1787571361.0,
+          "seconds": 67.0,
+          "location": "internal",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        },
+        {
+          "from": 1787571373.0,
+          "to": 1787571900.0,
+          "seconds": 527.0,
+          "location": "tail",
+          "cause": "no_source_capture",
+          "raw_counts": {}
+        }
+      ],
+      "causes": [
+        "no_source_capture"
+      ],
+      "locations": [
+        "internal",
+        "tail"
+      ]
+    }
+  ],
+  "warning": "Raw valid pairs inside a gap are candidates for importer investigation. Absent capture does not establish why the provider did not capture it."
+}

@@ -1,0 +1,408 @@
+{
+  "counts": {
+    "base_only": 10,
+    "base_only:entry_unfilled": 5,
+    "both": 10,
+    "conservative_only": 9,
+    "conservative_only:position_slots_full": 9,
+    "base_only:position_slots_full": 5
+  },
+  "shared_quantity_effect": -0.9246303483825602,
+  "shared_unit_economics_effect": -1.915729051617441,
+  "rows": [
+    {
+      "market": "bnb-updown-15m-1787283000",
+      "category": "base_only",
+      "delta": -0.46943999999999964,
+      "missing_side_observation": "entry_unfilled",
+      "gate": {
+        "ts": 1787283218.0,
+        "market": "bnb-updown-15m-1787283000",
+        "event": "diagnostic_gate",
+        "seen": true,
+        "remaining": 682.0,
+        "positions": 1,
+        "equity": 26.6394028,
+        "daily": 1.6394027999999992,
+        "daily_limit": 2.0
+      }
+    },
+    {
+      "market": "bnb-updown-15m-1787378400",
+      "category": "both",
+      "delta": -0.2277798999999998,
+      "quantity_effect": -0.10559079999999993,
+      "unit_economics_effect": -0.1221890999999999
+    },
+    {
+      "market": "btc-updown-15m-1787274000",
+      "category": "both",
+      "delta": -1.4672421,
+      "quantity_effect": -0.011291500000000029,
+      "unit_economics_effect": -1.4559506
+    },
+    {
+      "market": "btc-updown-15m-1787362200",
+      "category": "conservative_only",
+      "delta": 0.28733460000000033,
+      "missing_side_observation": "position_slots_full",
+      "gate": {
+        "ts": 1787362369.0,
+        "market": "btc-updown-15m-1787362200",
+        "event": "diagnostic_gate",
+        "seen": false,
+        "remaining": 731.0,
+        "positions": 2,
+        "equity": 29.8220004,
+        "daily": 0.0,
+        "daily_limit": 2.385760032
+      }
+    },
+    {
+      "market": "btc-updown-15m-1787450400",
+      "category": "conservative_only",
+      "delta": -1.28336,
+      "missing_side_observation": "position_slots_full",
+      "gate": {
+        "ts": 1787450762.0,
+        "market": "btc-updown-15m-1787450400",
+        "event": "diagnostic_gate",
+        "seen": false,
+        "remaining": 538.0,
+        "positions": 2,
+        "equity": 35.48379045,
+        "daily": 0.0,
+        "daily_limit": 2.838703236
+      }
+    },
+    {
+      "market": "btc-updown-15m-1787483700",
+      "category": "base_only",
+      "delta": 1.3917728,
+      "missing_side_observation": "entry_unfilled",
+      "gate": {
+        "ts": 1787483984.0,
+        "market": "btc-updown-15m-1787483700",
+        "event": "diagnostic_gate",
+        "seen": true,
+        "remaining": 616.0,
+        "positions": 1,
+        "equity": 31.518786999999996,
+        "daily": -0.024747300000000694,
+        "daily_limit": 2.5234827440000003
+      }
+    },
+    {
+      "market": "btc-updown-15m-1787484600",
+      "category": "base_only",
+      "delta": 1.3917728,
+      "missing_side_observation": "entry_unfilled",
+      "gate": {
+        "ts": 1787484971.0,
+        "market": "btc-updown-15m-1787484600",
+        "event": "diagnostic_gate",
+        "seen": true,
+        "remaining": 529.0,
+        "positions": 1,
+        "equity": 31.518786999999996,
+        "daily": -0.024747300000000694,
+        "daily_limit": 2.5234827440000003
+      }
+    },
+    {
+      "market": "doge-updown-15m-1787273100",
+      "category": "base_only",
+      "delta": -0.5669890000000004,
+      "missing_side_observation": "entry_unfilled",
+      "gate": {
+        "ts": 1787273529.0,
+        "market": "doge-updown-15m-1787273100",
+        "event": "diagnostic_gate",
+        "seen": true,
+        "remaining": 471.0,
+        "positions": 0,
+        "equity": 25,
+        "daily": 0.0,
+        "daily_limit": 2.0
+      }
+    },
+    {
+      "market": "doge-updown-15m-1787274900",
+      "category": "both",
+      "delta": -0.12831060000000027,
+      "quantity_effect": -0.027258000000000084,
+      "unit_economics_effect": -0.10105260000000017
+    },
+    {
+      "market": "doge-updown-15m-1787363100",
+      "category": "conservative_only",
+      "delta": -0.8162775,
+      "missing_side_observation": "position_slots_full",
+      "gate": {
+        "ts": 1787363375.0,
+        "market": "doge-updown-15m-1787363100",
+        "event": "diagnostic_gate",
+        "seen": false,
+        "remaining": 625.0,
+        "positions": 2,
+        "equity": 29.8220004,
+        "daily": 0.0,
+        "daily_limit": 2.385760032
+      }
+    },
+    {
+      "market": "doge-updown-15m-1787502600",
+      "category": "conservative_only",
+      "delta": -1.40816,
+      "missing_side_observation": "position_slots_full",
+      "gate": {
+        "ts": 1787502744.0,
+        "market": "doge-updown-15m-1787502600",
+        "event": "diagnostic_gate",
+        "seen": false,
+        "remaining": 756.0,
+        "positions": 2,
+        "equity": 35.02799575,
+        "daily": -0.4557947000000009,
+        "daily_limit": 2.838703236
+      }
+    },
+    {
+      "market": "doge-updown-15m-1787538600",
+      "category": "conservative_only",
+      "delta": 0.2163662000000004,
+      "missing_side_observation": "position_slots_full",
+      "gate": {
+        "ts": 1787538810.0,
+        "market": "doge-updown-15m-1787538600",
+        "event": "diagnostic_gate",
+        "seen": false,
+        "remaining": 690.0,
+        "positions": 2,
+        "equity": 35.02799575,
+        "daily": 0.0,
+        "daily_limit": 2.80223966
+      }
+    },
+    {
+      "market": "doge-updown-15m-1787541300",
+      "category": "conservative_only",
+      "delta": 0.6665615999999996,
+      "missing_side_observation": "position_slots_full",
+      "gate": {
+        "ts": 1787541414.0,
+        "market": "doge-updown-15m-1787541300",
+        "event": "diagnostic_gate",
+        "seen": false,
+        "remaining": 786.0,
+        "positions": 2,
+        "equity": 35.02799575,
+        "daily": 0.0,
+        "daily_limit": 2.80223966
+      }
+    },
+    {
+      "market": "hype-updown-15m-1787275800",
+      "category": "both",
+      "delta": 0.05373399999999995,
+      "quantity_effect": -0.04456999999999992,
+      "unit_economics_effect": 0.0983039999999999
+    },
+    {
+      "market": "hype-updown-15m-1787276700",
+      "category": "both",
+      "delta": -0.1459066,
+      "quantity_effect": -0.04012799999999997,
+      "unit_economics_effect": -0.10577860000000001
+    },
+    {
+      "market": "hype-updown-15m-1787289300",
+      "category": "both",
+      "delta": -0.46430730000000064,
+      "quantity_effect": -0.4091755500000005,
+      "unit_economics_effect": -0.05513175000000004
+    },
+    {
+      "market": "hype-updown-15m-1787293800",
+      "category": "base_only",
+      "delta": -0.6501376999999993,
+      "missing_side_observation": "position_slots_full",
+      "gate": {
+        "ts": 1787294254.0,
+        "market": "hype-updown-15m-1787293800",
+        "event": "diagnostic_gate",
+        "seen": false,
+        "remaining": 446.0,
+        "positions": 2,
+        "equity": 26.6394028,
+        "daily": 1.6394027999999992,
+        "daily_limit": 2.0
+      }
+    },
+    {
+      "market": "hype-updown-15m-1787479200",
+      "category": "both",
+      "delta": -0.02481739999999988,
+      "quantity_effect": -0.08225909999999995,
+      "unit_economics_effect": 0.05744170000000013
+    },
+    {
+      "market": "sol-updown-15m-1787386500",
+      "category": "both",
+      "delta": 0.04970509999999995,
+      "quantity_effect": 0.1153558,
+      "unit_economics_effect": -0.06565070000000002
+    },
+    {
+      "market": "sol-updown-15m-1787547600",
+      "category": "conservative_only",
+      "delta": 1.1337508499999993,
+      "missing_side_observation": "position_slots_full",
+      "gate": {
+        "ts": 1787548019.0,
+        "market": "sol-updown-15m-1787547600",
+        "event": "diagnostic_gate",
+        "seen": false,
+        "remaining": 481.0,
+        "positions": 2,
+        "equity": 35.02799575,
+        "daily": 0.0,
+        "daily_limit": 2.80223966
+      }
+    },
+    {
+      "market": "sol-updown-15m-1787571900",
+      "category": "base_only",
+      "delta": 1.0803456000000002,
+      "missing_side_observation": "position_slots_full",
+      "gate": {
+        "ts": 1787572057.0,
+        "market": "sol-updown-15m-1787571900",
+        "event": "diagnostic_gate",
+        "seen": false,
+        "remaining": 743.0,
+        "positions": 2,
+        "equity": 33.326113799999995,
+        "daily": -0.4004322,
+        "daily_limit": 2.69812368
+      }
+    },
+    {
+      "market": "xrp-updown-15m-1787274900",
+      "category": "base_only",
+      "delta": -0.7489532000000008,
+      "missing_side_observation": "entry_unfilled",
+      "gate": {
+        "ts": 1787275105.0,
+        "market": "xrp-updown-15m-1787274900",
+        "event": "diagnostic_gate",
+        "seen": false,
+        "remaining": 695.0,
+        "positions": 2,
+        "equity": 25.0,
+        "daily": 0.0,
+        "daily_limit": 2.0
+      }
+    },
+    {
+      "market": "xrp-updown-15m-1787379300",
+      "category": "both",
+      "delta": -0.22483180000000047,
+      "quantity_effect": -0.11800444838255986,
+      "unit_economics_effect": -0.10682735161744054
+    },
+    {
+      "market": "xrp-updown-15m-1787394600",
+      "category": "base_only",
+      "delta": 1.4830400000000001,
+      "missing_side_observation": "position_slots_full",
+      "gate": {
+        "ts": 1787394862.0,
+        "market": "xrp-updown-15m-1787394600",
+        "event": "diagnostic_gate",
+        "seen": false,
+        "remaining": 638.0,
+        "positions": 2,
+        "equity": 31.5435343,
+        "daily": 4.9041315,
+        "daily_limit": 2.131152224
+      }
+    },
+    {
+      "market": "xrp-updown-15m-1787473800",
+      "category": "both",
+      "delta": -0.2606028,
+      "quantity_effect": -0.20170875000000002,
+      "unit_economics_effect": -0.05889405000000007
+    },
+    {
+      "market": "xrp-updown-15m-1787493600",
+      "category": "conservative_only",
+      "delta": 1.5261630000000008,
+      "missing_side_observation": "position_slots_full",
+      "gate": {
+        "ts": 1787493916.0,
+        "market": "xrp-updown-15m-1787493600",
+        "event": "diagnostic_gate",
+        "seen": false,
+        "remaining": 584.0,
+        "positions": 2,
+        "equity": 35.02799575,
+        "daily": -0.4557947000000009,
+        "daily_limit": 2.838703236
+      }
+    },
+    {
+      "market": "xrp-updown-15m-1787498100",
+      "category": "conservative_only",
+      "delta": 0.6815959999999999,
+      "missing_side_observation": "position_slots_full",
+      "gate": {
+        "ts": 1787498363.0,
+        "market": "xrp-updown-15m-1787498100",
+        "event": "diagnostic_gate",
+        "seen": false,
+        "remaining": 637.0,
+        "positions": 2,
+        "equity": 35.02799575,
+        "daily": -0.4557947000000009,
+        "daily_limit": 2.838703236
+      }
+    },
+    {
+      "market": "zec-updown-15m-1787295600",
+      "category": "base_only",
+      "delta": 0.81257345,
+      "missing_side_observation": "position_slots_full",
+      "gate": {
+        "ts": 1787296092.0,
+        "market": "zec-updown-15m-1787295600",
+        "event": "diagnostic_gate",
+        "seen": false,
+        "remaining": 408.0,
+        "positions": 2,
+        "equity": 26.6394028,
+        "daily": 1.6394027999999992,
+        "daily_limit": 2.0
+      }
+    },
+    {
+      "market": "zec-updown-15m-1787571000",
+      "category": "base_only",
+      "delta": 1.2666887999999998,
+      "missing_side_observation": "position_slots_full",
+      "gate": {
+        "ts": 1787571127.0,
+        "market": "zec-updown-15m-1787571000",
+        "event": "diagnostic_gate",
+        "seen": false,
+        "remaining": 773.0,
+        "positions": 2,
+        "equity": 33.326113799999995,
+        "daily": -0.4004322,
+        "daily_limit": 2.69812368
+      }
+    }
+  ],
+  "note": "Quantity effect uses baseline P&L per entry share. Residual includes execution, settlement and hedge changes. Gate observations are not proof of a counterfactual fill."
+}

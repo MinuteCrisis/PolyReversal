@@ -1,0 +1,146 @@
+{
+  "source_paths": [
+    "data\\historical-polyorderbooks-15m.sqlite",
+    "data\\historical-gensx.sqlite",
+    "data\\historical-marketlens.sqlite"
+  ],
+  "frozen_source_sha256": "7bf2f807cb37f806ec687524017fe244340f90b4110918c15a8c459a38efcb3e",
+  "selected_markets": 2679,
+  "unique_minimum_rejected_markets": 2179,
+  "snapshot_rejections": 98413,
+  "examples": [
+    {
+      "ts": 1781483614.0,
+      "market": "0x969ae6a15693b65da463936ac178adac805bda1f152fca410beeec269dbc9443",
+      "event": "diagnostic_minimum_quantity",
+      "quantity": 4.85,
+      "minimum": 5.0,
+      "equity": 24.1602676,
+      "exposure": 4.8320535200000005,
+      "target": 0.97
+    },
+    {
+      "ts": 1781485340.0,
+      "market": "0xa7dd6c5469908e5ae66c7f511c11de54e8b053137da27cb1c74dca2bd30c2177",
+      "event": "diagnostic_minimum_quantity",
+      "quantity": 4.85,
+      "minimum": 5.0,
+      "equity": 24.1602676,
+      "exposure": 4.8320535200000005,
+      "target": 0.97
+    },
+    {
+      "ts": 1781486434.0,
+      "market": "0x2caa95358e99b2236222527b2f4c74423c7f00199025357ac9ab5328d8fb607f",
+      "event": "diagnostic_minimum_quantity",
+      "quantity": 4.85,
+      "minimum": 5.0,
+      "equity": 24.1602676,
+      "exposure": 4.8320535200000005,
+      "target": 0.97
+    },
+    {
+      "ts": 1781487166.0,
+      "market": "0x1c2b2de5f581b2caa5a952f09491fa9c06d1aed29630bfbd921c11348119f925",
+      "event": "diagnostic_minimum_quantity",
+      "quantity": 4.85,
+      "minimum": 5.0,
+      "equity": 24.1602676,
+      "exposure": 4.8320535200000005,
+      "target": 0.97
+    },
+    {
+      "ts": 1781488234.0,
+      "market": "0xb72b0543af38a9e0080c683bfdf100f9867facf6933c8134344f6be3138913cd",
+      "event": "diagnostic_minimum_quantity",
+      "quantity": 4.85,
+      "minimum": 5.0,
+      "equity": 24.1602676,
+      "exposure": 4.8320535200000005,
+      "target": 0.97
+    },
+    {
+      "ts": 1781489128.0,
+      "market": "0x32ee67a6b2cb4b3c17def0f6552a9d2a0d166ab806d65745128eb684034d2b6f",
+      "event": "diagnostic_minimum_quantity",
+      "quantity": 4.85,
+      "minimum": 5.0,
+      "equity": 24.1602676,
+      "exposure": 4.8320535200000005,
+      "target": 0.97
+    },
+    {
+      "ts": 1781489806.0,
+      "market": "0xd14596b92edb8baa055a6d447f2e5d2e14035bd40c1d953bf24a2b73c09fcc2f",
+      "event": "diagnostic_minimum_quantity",
+      "quantity": 4.85,
+      "minimum": 5.0,
+      "equity": 24.1602676,
+      "exposure": 4.8320535200000005,
+      "target": 0.97
+    },
+    {
+      "ts": 1781491674.0,
+      "market": "0xdc6b5b555e5139e3b2a3e08cd2e20bc50b834d5cdc7e675033cd836f54fdb51d",
+      "event": "diagnostic_minimum_quantity",
+      "quantity": 4.85,
+      "minimum": 5.0,
+      "equity": 24.1602676,
+      "exposure": 4.8320535200000005,
+      "target": 0.97
+    },
+    {
+      "ts": 1781492624.0,
+      "market": "0x0ae13caeb06038f07cc85b6759802926bea8def05dd1bf04c1943903fdf5240d",
+      "event": "diagnostic_minimum_quantity",
+      "quantity": 4.85,
+      "minimum": 5.0,
+      "equity": 24.1602676,
+      "exposure": 4.8320535200000005,
+      "target": 0.97
+    },
+    {
+      "ts": 1781493790.0,
+      "market": "0x4b6b48bbf81dd97b5428d87ae637d8f7a370720c39f21cdd11347f5f28427ca6",
+      "event": "diagnostic_minimum_quantity",
+      "quantity": 4.85,
+      "minimum": 5.0,
+      "equity": 24.1602676,
+      "exposure": 4.8320535200000005,
+      "target": 0.97
+    },
+    {
+      "ts": 1781494708.0,
+      "market": "0x340d560c1b86e287f0eff87dcfaf3ba93040de4a42ffd2688496bd3902f120b4",
+      "event": "diagnostic_minimum_quantity",
+      "quantity": 4.85,
+      "minimum": 5.0,
+      "equity": 24.1602676,
+      "exposure": 4.8320535200000005,
+      "target": 0.97
+    },
+    {
+      "ts": 1781496178.0,
+      "market": "0xa0447005cd59dedbf057e292682635c6a23e6a42f879f8b2b5dee69fa550e107",
+      "event": "diagnostic_minimum_quantity",
+      "quantity": 4.85,
+      "minimum": 5.0,
+      "equity": 24.1602676,
+      "exposure": 4.8320535200000005,
+      "target": 0.97
+    }
+  ],
+  "other_events": {
+    "entry_requested": 2,
+    "entry_fill": 2,
+    "prearmed_hedge_cross": 1,
+    "hedge_fill": 1,
+    "completed": 2,
+    "risk_or_time_blocked": 38
+  },
+  "closed_trades": 2,
+  "ending": 24.1602676,
+  "cash": 24.1602676,
+  "realized": -0.8397323999999995,
+  "note": "Diagnostic records every reached minimum-size branch. Earlier gates can prevent reaching it."
+}

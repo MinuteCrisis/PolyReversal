@@ -1,0 +1,46 @@
+[
+  {
+    "cycle": 1,
+    "startup": "wrapper",
+    "exit": 0,
+    "dashboard_http_200": true,
+    "state_after_stop": {
+      "bot_status": "stopped",
+      "predictor_status": "stopped"
+    },
+    "table_counts": {
+      "markets": 7,
+      "snapshots": 98,
+      "transitions": 0,
+      "settings": 16,
+      "reference_prices": 0,
+      "reference_receipts": 0,
+      "reference_openings": 7,
+      "bot_events_v3": 28,
+      "public_trade_prints": 26
+    },
+    "supervisor_log_tail": ""
+  },
+  {
+    "cycle": 2,
+    "startup": "supervisor",
+    "exit": 0,
+    "dashboard_http_200": true,
+    "state_after_stop": {
+      "bot_status": "stopped",
+      "predictor_status": "stopped"
+    },
+    "table_counts": {
+      "markets": 7,
+      "snapshots": 203,
+      "transitions": 0,
+      "settings": 16,
+      "reference_prices": 0,
+      "reference_receipts": 0,
+      "reference_openings": 7,
+      "bot_events_v3": 28,
+      "public_trade_prints": 100
+    },
+    "supervisor_log_tail": ""
+  }
+]
