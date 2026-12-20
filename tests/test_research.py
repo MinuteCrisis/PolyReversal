@@ -54,6 +54,11 @@ class ResearchTests(unittest.TestCase):
         p = max_buy_price(.6, .05)
         self.assertAlmostEqual(p+fee(1, p, .05), .6)
 
+    def test_fee_uses_each_match_price(self):
+        from polyreversal.models import fill_fee
+        self.assertAlmostEqual(fill_fee([(.2, 5), (.8, 5)], .05), .08)
+        self.assertLess(fill_fee([(.2, 5), (.8, 5)], .05), fee(10, 5, .05))
+
     def test_exchange_minimum_blocks_small_orders(self):
         rows = [replace(snap(10,.2,.81), min_up=50), replace(snap(12,.2,.81), min_up=50)]
         self.assertEqual(Simulator().run(rows, {"m":"UP"})["trades"], 0)
@@ -72,6 +77,13 @@ class ResearchTests(unittest.TestCase):
         self.assertLess(r["net_profit"], 0)
         self.assertEqual(r["hedge_completion_rate"], 0)
 
+    def test_sold_position_is_not_a_completed_pair(self):
+        config = replace(Config(), exit_policy="sell", max_wait=3)
+        rows = [snap(10,.2,.81), snap(12,.2,.81), snap(20,.2,.81), snap(22,.2,.81)]
+        result = Simulator(config).run(rows, {"m": "UP"})
+        self.assertEqual(result["trade_details"][0]["reason"], "risk_exit")
+        self.assertFalse(result["trade_details"][0]["completed_pair"])
+
     def test_missing_resolution_fails(self):
         with self.assertRaises(ValueError):
             Simulator().run([snap(10,.2,.81), snap(12,.2,.81)], {})
@@ -81,6 +93,30 @@ class ResearchTests(unittest.TestCase):
                              snap(20,.8,.2,size=1), snap(22,.8,.2,size=1)], {"m":"UP"})
         self.assertEqual(r["hedge_completion_rate"], 0)
         self.assertGreater(r["net_profit"], 0)
+
+    def test_wait_limit_holds_without_late_hedge(self):
+        rows = [snap(10,.2,.81), snap(12,.2,.81), snap(16,.4,.61),
+                snap(20,.81,.19), snap(22,.81,.19)]
+        result = Simulator(replace(Config(), max_wait=3)).run(rows, {"m":"UP"})
+        trade = result["trade_details"][0]
+        self.assertFalse(trade["completed_pair"])
+        self.assertIn("HOLD_TO_SETTLEMENT", [e["state"] for e in trade["timeline"]])
+
+    def test_partial_entry_releases_unused_reserve(self):
+        rows = [snap(10,.2,.81), snap(12,.2,.81,size=2)]
+        result = Simulator().run(rows, {}, as_of=12, save_checkpoint=True)
+        position = result["open_positions"][0]
+        self.assertEqual(position["qty"], 2)
+        self.assertAlmostEqual(position["reserved"], 2*(1+.01/4)-position["cost"])
+
+    def test_partial_hedge_releases_filled_share_reserve(self):
+        rows = [snap(10,.2,.81), snap(12,.2,.81), snap(20,.81,.19,size=1),
+                snap(22,.81,.19,size=1)]
+        result = Simulator().run(rows, {}, as_of=22, save_checkpoint=True)
+        p = result["open_positions"][0]
+        self.assertEqual(p["hedged"], 1)
+        unhedged = p["qty"]-p["hedged"]
+        self.assertAlmostEqual(p["reserved"], unhedged*(1+.01/4-p["cost"]/p["original_qty"]))
 
     def test_no_future_observations(self):
         rows = [snap(10,.2,.81), snap(12,.2,.81), snap(20,.8,.2)]
@@ -147,10 +183,10 @@ class ResearchTests(unittest.TestCase):
     def test_reference_opening_is_only_used_after_observation(self):
         with tempfile.TemporaryDirectory() as d:
             store = Store(Path(d)/"reference.sqlite")
-            store.reference_price("SOL", "binance_spot", 102, 60)
+            store.reference_batch("binance_spot", [("SOL", 102, 60)], 102)
             store.reference_opening("SOL", "binance_spot", 100, 103, 59)
             self.assertEqual(store.reference("SOL", 102, 100), {})
-            store.reference_price("SOL", "binance_spot", 104, 61)
+            store.reference_batch("binance_spot", [("SOL", 104, 61)], 104)
             self.assertEqual(store.reference("SOL", 104, 100),
                              {"underlying":61, "opening":59, "reference_source":"binance_spot"})
             store.close()

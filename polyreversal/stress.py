@@ -73,6 +73,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--db", default="data/validation-30d.sqlite")
     parser.add_argument("--hours", type=float, help="Replay only the latest hours, starting with a fresh portfolio")
+    parser.add_argument("--output", help="Optional JSON report path")
     args = parser.parse_args()
     if args.hours is not None and args.hours <= 0:
         parser.error("--hours must be positive")
@@ -80,17 +81,26 @@ def main():
     with sqlite3.connect(uri, uri=True) as db:
         # A single read transaction keeps the outcome and book views consistent.
         db.execute("BEGIN")
-        started = json.loads(db.execute(
-            "SELECT value FROM settings WHERE key='campaign_started'").fetchone()[0])
+        row = db.execute("SELECT value FROM settings WHERE key IN "
+                         "('campaign_started','bot_started','predictor_started') "
+                         "ORDER BY CASE key WHEN 'campaign_started' THEN 0 WHEN 'bot_started' THEN 1 ELSE 2 END LIMIT 1").fetchone()
+        if row is None:
+            parser.error("Database has no campaign or bot start time")
+        started = json.loads(row[0])
         cutoff = time.time()
-        outcomes = dict(db.execute("SELECT id,outcome FROM markets WHERE outcome IS NOT NULL"))
-        times = dict(db.execute("SELECT id,resolved_at FROM markets WHERE resolved_at IS NOT NULL"))
+        outcomes = dict(db.execute("SELECT id,outcome FROM markets WHERE outcome IS NOT NULL AND resolved_at<=?", (cutoff,)))
+        times = dict(db.execute("SELECT id,resolved_at FROM markets WHERE resolved_at IS NOT NULL AND resolved_at<=?", (cutoff,)))
         db.commit()
         start = max(started, cutoff-args.hours*3600) if args.hours else started
         count, results = stress_database(db, start, cutoff, outcomes, times)
-    print(json.dumps({"started": start, "cutoff": cutoff, "snapshots": count,
+    report = json.dumps({"started": start, "cutoff": cutoff, "snapshots": count,
                       "scenarios": results,
-                      "warning": "Sampled-book sensitivity only. Actual fills may differ."}, indent=2))
+                      "warning": "Sampled-book sensitivity only. Actual fills may differ."}, indent=2)
+    if args.output:
+        out = Path(args.output)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(report, encoding="utf-8")
+    print(report)
 
 
 if __name__ == "__main__":

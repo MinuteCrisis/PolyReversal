@@ -1,29 +1,51 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>PolyReversal research status</title>
+<title>PolyReversal paper dashboard</title>
 <style>
-body{font:16px system-ui;background:#101923;color:#e6edf3;margin:2rem auto;max-width:1050px;padding:0 1rem}
+body{font:15px system-ui;background:#101923;color:#e6edf3;max-width:1150px;margin:2rem auto;padding:0 1rem}
 section,article{background:#192735;border:1px solid #304354;border-radius:12px;padding:1rem;margin:1rem 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-strong{display:block;font-size:1.7rem;color:#74e0c1}button{background:#9f3737;color:white;border:0;border-radius:8px;padding:12px;cursor:pointer}
+strong{display:block;font-size:1.6rem;color:#74e0c1}.negative{color:#ff9191}
+button{background:#9f3737;color:white;border:0;border-radius:8px;padding:12px;cursor:pointer}
 table{width:100%;text-align:left;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #304354}
-small{color:#a9bac9}
+small{color:#a9bac9}canvas{width:100%;height:160px}
 </style>
-<h1>PolyReversal</h1><small>Local research · Paper trading only</small>
+<h1>PolyReversal</h1><small>Local paper trading · Simulated fills</small>
 <div class="grid" id="metrics"></div>
-<section><h2>Paper activity</h2><p id="status"></p><table><thead><tr><th>Asset</th><th>Side</th><th>Result</th><th>P&amp;L</th></tr></thead><tbody id="trades"></tbody></table></section>
-<section><h2>Controls</h2><button id="stop">Stop paper replay</button><p id="message"></p></section>
+<section><h2>Portfolio comparison</h2><table><thead><tr><th>Policy</th><th>Equity</th><th>P&amp;L</th><th>Pairs</th><th>Drawdown</th></tr></thead><tbody id="models"></tbody></table><canvas id="curve"></canvas></section>
+<section><h2>Paper shadow portfolios</h2><small>Independent $25 portfolios. Equity carries open positions at cost. Start times differ.</small>
+<table><thead><tr><th>Policy</th><th>Equity</th><th>Net P&amp;L</th><th>Closed</th><th>Open</th><th>Data age</th></tr></thead><tbody id="shadows"></tbody></table></section>
+<section><h2>Market scanner</h2><small>Scores are heuristic rankings.</small><table><thead><tr><th>Asset</th><th>UP ask</th><th>DOWN ask</th><th>Score</th><th>Status</th></tr></thead><tbody id="scan"></tbody></table></section>
+<section><h2>Recent paper trades</h2><table><thead><tr><th>Asset</th><th>Side</th><th>Result</th><th>P&amp;L</th></tr></thead><tbody id="trades"></tbody></table></section>
+<section><h2>Trade timelines</h2><div id="timelines"></div></section>
+<section><h2>Uncompleted reversals</h2><p id="failure"></p></section>
+<section><h2>Strategy configuration</h2><pre id="configs" style="white-space:pre-wrap"></pre></section>
+<section><h2>Controls</h2><button id="stop">Stop paper bot</button><p id="message"></p></section>
 <script>
-const money=x=>'$'+Number(x||0).toFixed(2);
-async function refresh(){
- try{
- const r=await fetch('/api/status'),d=await r.json(),p=d.paper;
- const vals=[['Snapshots',d.snapshots],['Resolved markets',d.resolved],['Paper equity',p?money(p.ending):'—'],['Net P&L',p?money(p.net_profit):'—']];
- document.querySelector('#metrics').replaceChildren(...vals.map(([k,v])=>{let a=document.createElement('article'),s=document.createElement('strong');a.textContent=k;s.textContent=v;a.append(s);return a}));
- document.querySelector('#status').textContent=(d.stop?'Stopped. ':'')+(p? p.open_positions.length+' open positions · Updated '+new Date(p.updated*1000).toLocaleString():'No paper replay yet.');
- document.querySelector('#trades').replaceChildren(...(p?.trade_details||[]).slice(-30).reverse().map(t=>{let tr=document.createElement('tr');for(let v of [t.coin,t.side,t.reason,money(t.pnl)]){let td=document.createElement('td');td.textContent=v;tr.append(td)}return tr}));
- }catch(e){document.querySelector('#status').textContent='Status unavailable'}
-}
+const money=x=>'$'+Number(x||0).toFixed(2), pct=x=>(100*Number(x||0)).toFixed(1)+'%';
+function table(id,rows){document.querySelector(id).replaceChildren(...rows.map(values=>{let tr=document.createElement('tr');for(let v of values){let td=document.createElement('td');td.textContent=v;tr.append(td)}return tr}))}
+function curve(points,start){let c=document.querySelector('#curve'),w=c.width=c.clientWidth,h=c.height=160,g=c.getContext('2d');g.clearRect(0,0,w,h);if(!points.length)return;let vals=[start,...points.map(p=>p[1])],lo=Math.min(...vals)-.1,hi=Math.max(...vals)+.1;g.strokeStyle='#74e0c1';g.lineWidth=2;g.beginPath();vals.forEach((v,i)=>{let x=8+i*(w-16)/Math.max(1,vals.length-1),y=h-8-(v-lo)/(hi-lo)*(h-16);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}
+async function refresh(){try{
+let r=await fetch('/api/status'),d=await r.json(),p=d.paper;
+document.querySelector('#metrics').replaceChildren(...[['Mode',d.stop?'Stopped':'Paper'],['Equity',p?money(p.ending):'—'],['Net P&L',p?money(p.net_profit):'—'],['Open positions',p?.open_positions?.length||0],['Feed age',d.feed_age==null?'—':Math.round(d.feed_age)+'s']].map(([k,v])=>{let a=document.createElement('article'),s=document.createElement('strong');a.textContent=k;s.textContent=v;a.append(s);return a}));
+table('#models',Object.entries(d.models||{}).map(([k,v])=>[k,money(v.ending),money(v.net_profit),pct(v.hedge_completion_rate),money(v.max_drawdown_settled)]));
+table('#shadows',Object.entries(d.paper_shadows||{}).flatMap(([name,s])=>s.models?
+Object.entries(s.models).map(([k,v])=>[name+' / '+k,money(v.ending),money(v.net_profit),v.trades,v.open_positions,(s.stale?'Stale · ':'')+s.age_seconds+'s']):
+[[name,'—','—','—','—','Unavailable']]));
+table('#scan',(d.scanner||[]).map(s=>[s.coin,s.asks.UP==null?'—':money(s.asks.UP),s.asks.DOWN==null?'—':money(s.asks.DOWN),pct(s.score),s.status]));
+table('#trades',(p?.trade_details||[]).slice(-30).reverse().map(t=>[t.coin,t.side,t.reason,money(t.pnl)]));curve(p?.equity||[],p?.starting||25);
+document.querySelector('#timelines').replaceChildren(...(p?.trade_details||[]).slice(-20).reverse().map(t=>{
+let d=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('p');
+s.textContent=t.coin+' '+t.side+' · '+money(t.pnl);
+b.textContent=(t.timeline||[]).map(e=>new Date(e.ts*1000).toLocaleTimeString()+' '+e.state).join(' → ');
+d.append(s,b);
+for(const f of t.fills||[]){let line=document.createElement('p');line.textContent=
+new Date(f.ts*1000).toLocaleTimeString()+' '+f.action+' '+f.side+' · '+Number(f.quantity).toFixed(2)+
+' shares · '+money(f.notional)+' + '+money(f.fee)+' fee';d.append(line)}
+return d}));
+document.querySelector('#failure').textContent=(d.failed_reversals?.count||0)+' uncompleted pairs · realized P&L '+money(d.failed_reversals?.pnl);
+document.querySelector('#configs').textContent=JSON.stringify(d.strategy_configs||{},null,2);
+}catch(e){document.querySelector('#message').textContent='Status unavailable'} }
 document.querySelector('#stop').onclick=async()=>{await fetch('/api/stop',{method:'POST',headers:{'X-PolyReversal':'local'}});document.querySelector('#message').textContent='Stop requested.';refresh()};
 refresh();setInterval(refresh,5000);
 </script></html>

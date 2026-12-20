@@ -9,6 +9,9 @@ description = "Local research and paper trading for complementary crypto outcome
 requires-python = ">=3.12"
 dependencies = ["websockets>=14,<17"]
 
+[project.optional-dependencies]
+research = ["duckdb>=1.2,<2", "zstandard>=0.23,<1", "scikit-learn>=1.6,<2", "numpy>=1.26,<3"]
+
 [tool.setuptools]
 packages = ["polyreversal"]
 

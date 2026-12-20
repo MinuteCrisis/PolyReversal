@@ -13,7 +13,9 @@ class LiquidityLedger:
             old = self.used.get(key, {})
             self.used[key] = {price: qty for price, qty in old.items() if price in present}
 
-    def quote(self, market, side, book, quantity, limit, buy=True):
+    def quote(self, market, side, book, quantity, limit, buy=True, depth_fraction=1):
+        if not 0 < depth_fraction <= 1:
+            raise ValueError("Depth fraction must be in (0, 1]")
         used = self.used.get((market, side, buy), {})
         levels = book.asks if buy else book.bids
         fills = []
@@ -22,7 +24,7 @@ class LiquidityLedger:
         for level in levels:
             if (buy and level.price > limit+1e-9) or (not buy and level.price < limit-1e-9):
                 break
-            take = min(remaining, max(0, level.size-used.get(level.price, 0)))
+            take = min(remaining, max(0, level.size*depth_fraction-used.get(level.price, 0)))
             if take > 0:
                 fills.append((level.price, take))
                 value += take*level.price

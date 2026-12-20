@@ -1,0 +1,58 @@
+"""Causal calibration of first-passage probabilities on first signals."""
+import argparse
+import json
+from pathlib import Path
+
+
+def evaluate(rows, bins=5, prior=20):
+    if bins < 2 or prior <= 0:
+        raise ValueError("Invalid calibration settings")
+    first = {}
+    for row in sorted(rows, key=lambda r: (r["ts"], r["market"])):
+        first.setdefault(row["market"], row)
+    ordered = list(first.values())
+    if any(row["available"] <= row["ts"] for row in ordered):
+        raise ValueError("Labels must become available after the signal")
+    pending = sorted(ordered, key=lambda r: r["available"])
+    counts = [0]*bins
+    successes = [0]*bins
+    cursor = evaluated = 0
+    raw_error = calibrated_error = 0.0
+    for row in ordered:
+        while cursor < len(pending) and pending[cursor]["available"] <= row["ts"]:
+            past = pending[cursor]
+            p = max(0, min(1, past["features"]["first_passage_probability"]))
+            index = min(bins-1, int(p*bins))
+            counts[index] += 1
+            successes[index] += int(past["success"])
+            cursor += 1
+        p = max(0, min(1, row["features"]["first_passage_probability"]))
+        if cursor < prior:
+            continue
+        index = min(bins-1, int(p*bins))
+        mean = sum(successes)/cursor
+        estimate = (successes[index]+prior*mean)/(counts[index]+prior)
+        target = int(row["success"])
+        raw_error += (p-target)**2
+        calibrated_error += (estimate-target)**2
+        evaluated += 1
+    return {"markets": len(ordered), "evaluated": evaluated,
+            "raw_brier": raw_error/evaluated if evaluated else None,
+            "calibrated_brier": calibrated_error/evaluated if evaluated else None,
+            "warning": "Online first-signal calibration is descriptive. Success is the "
+                       "simulated pair label, and Brier improvement does not establish profit."}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--cache", required=True)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+    rows = [json.loads(s) for s in Path(args.cache).read_text(encoding="utf-8").splitlines() if s]
+    result = evaluate(rows)
+    Path(args.output).write_text(json.dumps(result, indent=2), encoding="utf-8")
+    print(json.dumps(result))
+
+
+if __name__ == "__main__":
+    main()

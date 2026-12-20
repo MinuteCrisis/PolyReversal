@@ -1,11 +1,71 @@
 import asyncio
 import json
 import logging
+import math
 import os
 import time
 from datetime import datetime
 
 log = logging.getLogger(__name__)
+
+
+def chainlink_update(data, sequences, coins):
+    """Accept only live, source-verified TWAP updates from one connection."""
+    if not isinstance(data, dict) or "op" in data:
+        return None
+    channel = data.get("channel")
+    if channel != "price.crypto.twap":
+        return None
+    seq = data.get("seq")
+    previous = sequences.get(channel)
+    if data.get("dropped") or (previous is not None and seq != previous+1):
+        raise ValueError("PolyBolt sequence gap; reconnect for fresh snapshot")
+    if not isinstance(seq, int):
+        raise ValueError("Missing PolyBolt sequence")
+    sequences[channel] = seq
+    if data.get("snapshot"):
+        return None
+    x = data["payload"]
+    if (x.get("source") != "chainlink" or x.get("window_seconds") != 60
+            or x.get("is_carried_forward")):
+        return None
+    symbol = x["symbol"].lower()
+    allowed = {c.lower()+"usd": c for c in coins}
+    if symbol not in allowed:
+        return None
+    stamp = x["timestamp"]
+    ts = float(stamp)/1000 if isinstance(stamp, (int, float)) else datetime.fromisoformat(
+        stamp.replace("Z", "+00:00")).timestamp()
+    price = float(x.get("full_accuracy_value", x["value"]))
+    if not math.isfinite(ts) or not math.isfinite(price) or price <= 0:
+        raise ValueError("Invalid Chainlink TWAP point")
+    return allowed[symbol], ts, price
+
+
+def chainlink_snapshot(data, coins, received):
+    """Decode historical TWAP points, preserving their separate receipt time."""
+    if (not isinstance(data, dict) or data.get("channel") != "price.crypto.twap"
+            or data.get("snapshot") is not True or "op" in data):
+        return []
+    payload = data.get("payload") or {}
+    allowed = {c.lower()+"usd": c for c in coins}
+    coin = allowed.get(str(payload.get("symbol", "")).lower())
+    if not coin or payload.get("source") != "chainlink" or payload.get("window_seconds") != 60:
+        return []
+    points = []
+    for point in payload.get("data", []):
+        try:
+            if point.get("is_carried_forward"):
+                continue
+            stamp = point["timestamp"]
+            ts = float(stamp)/1000 if isinstance(stamp, (int, float)) else datetime.fromisoformat(
+                stamp.replace("Z", "+00:00")).timestamp()
+            price = float(point.get("full_accuracy_value", point.get("value")))
+            if math.isfinite(ts) and math.isfinite(price) and 0 < ts <= received and price > 0:
+                points.append((coin, ts, price))
+        except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
+            continue
+    return points
 
 
 async def binance_openings(store, coins):
@@ -60,6 +120,7 @@ async def feed(store, provider, coins):
                         "symbol":c.lower()+"usd", "window_seconds":60, "provider":"chainlink"}} for c in coins]
                     await ws.send(json.dumps({"op":"subscribe", "rid":"sub", "subscriptions":subscriptions}))
                 delay = 1
+                sequences = {}
                 async for raw in ws:
                     data = json.loads(raw)
                     if provider == "binance":
@@ -70,11 +131,16 @@ async def feed(store, provider, coins):
                             if ts-last_sample.get(coin, 0) >= 1:
                                 store.reference_price(coin, "binance_spot", ts, float(x["p"]))
                                 last_sample[coin] = ts
-                    elif data.get("channel") == "price.crypto.twap" and not data.get("snapshot"):
-                        x = data["payload"]
-                        stamp = x["timestamp"]
-                        ts = float(stamp)/1000 if isinstance(stamp, (int, float)) else datetime.fromisoformat(stamp.replace("Z","+00:00")).timestamp()
-                        store.reference_price(x["symbol"].upper().removesuffix("USD"), "chainlink_twap", ts, float(x["value"]))
+                    elif provider == "chainlink":
+                        if data.get("op") == "error":
+                            raise ValueError("PolyBolt subscription rejected: "+str(data.get("code")))
+                        update = chainlink_update(data, sequences, coins)
+                        if data.get("snapshot"):
+                            received = time.time()
+                            store.reference_batch("chainlink_twap", chainlink_snapshot(data, coins, received), received)
+                        if update:
+                            coin, ts, price = update
+                            store.reference_price(coin, "chainlink_twap", ts, price)
         except asyncio.CancelledError:
             raise
         except Exception as e:

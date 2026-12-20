@@ -1,5 +1,6 @@
 import json
 import logging
+import math
 import random
 import time
 import urllib.error
@@ -14,13 +15,13 @@ COINS = ("BTC", "ETH", "SOL", "XRP", "DOGE", "HYPE", "BNB")
 log = logging.getLogger(__name__)
 
 
-def request(url, body=None, attempts=4):
+def request(url, body=None, attempts=4, timeout=15):
     data = json.dumps(body).encode() if body is not None else None
     for n in range(attempts):
         try:
             req = urllib.request.Request(url, data=data, headers={"User-Agent": "PolyReversal/0.1",
                                         "Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=15) as response:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
                 return json.load(response)
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503, 504) or n == attempts-1:
@@ -37,15 +38,80 @@ def array(value):
     return json.loads(value) if isinstance(value, str) else value
 
 
+def opening_metadata(event, market, start, observed):
+    """Read the event's published opening only for an explicit 60s TWAP market."""
+    raw = market.get("raw") or {}
+    config = market.get("cryptoMarketConfig") or (raw.get("cryptoMarketConfig") if isinstance(raw, dict) else {}) or {}
+    metadata = event.get("eventMetadata") or {}
+    if (not isinstance(config, dict) or not isinstance(metadata, dict)
+            or config.get("twapEnabled") is not True or config.get("twapLookbackSeconds") != 60
+            or observed < start):
+        return None
+    value = metadata.get("priceToBeat")
+    if isinstance(value, bool):
+        return None
+    try:
+        price = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(price) or price <= 0:
+        return None
+    return {"source": "chainlink_twap", "observed": observed, "price": price}
+
+
+def refresh_openings(markets):
+    """Fetch missing published openings without changing the market universe."""
+    def one(m):
+        try:
+            events = request(GAMMA+"/events?"+urllib.parse.urlencode({"slug": m["slug"]}),
+                             attempts=1, timeout=6)
+            for event in events:
+                if event.get("slug") != m["slug"]:
+                    continue
+                for market in event.get("markets", []):
+                    if market.get("conditionId") != m["market"] or market.get("slug") != m["slug"]:
+                        continue
+                    opening = opening_metadata(event, market, m["start"], time.time())
+                    if opening:
+                        return m["market"], opening
+        except (OSError, ValueError, TypeError, KeyError):
+            log.debug("Opening metadata unavailable for %s", m.get("slug"))
+        return None
+    if not markets:
+        return {}
+    with ThreadPoolExecutor(max_workers=len(markets)) as pool:
+        return dict(result for result in pool.map(one, markets) if result)
+
+
 def attach_minimums(markets):
     ids = [m[k] for m in markets for k in ("up_id", "down_id")]
     books = request(CLOB+"/books", [{"token_id": x} for x in ids], attempts=1)
     minimums = {str(b["asset_id"]): float(b["min_order_size"]) for b in books}
+    ticks = {str(b["asset_id"]): b.get("tick_size") for b in books}
     for m in markets:
         m["min_up"], m["min_down"] = minimums[m["up_id"]], minimums[m["down_id"]]
+        m.pop("tick_up", None)
+        m.pop("tick_down", None)
+        m.update(tick_metadata(ticks[m["up_id"]], ticks[m["down_id"]]))
         if min(m["min_up"], m["min_down"]) <= 0:
             raise ValueError("Invalid minimum order size")
     return markets
+
+
+def tick_metadata(up, down):
+    """Preserve verified book tick sizes when the feed supplies them."""
+    from decimal import Decimal, InvalidOperation
+    result = {}
+    for side, value in (("up", up), ("down", down)):
+        if value is None:
+            continue
+        try:
+            tick = Decimal(str(value))
+            if tick.is_finite() and 0 < tick < 1:
+                result["tick_"+side] = str(tick)
+        except (InvalidOperation, ValueError):
+            continue
+    return result
 
 
 def discover(coins=COINS, now=None):
@@ -54,7 +120,10 @@ def discover(coins=COINS, now=None):
     start = int(now)//900*900
     def one(coin):
         slug = f"{coin.lower()}-updown-15m-{start}"
-        events = request(GAMMA+"/events?"+urllib.parse.urlencode({"slug": slug}))
+        # Discovery runs again on reconnect. Bound each request so one
+        # unavailable asset cannot delay all other assets for minutes.
+        events = request(GAMMA+"/events?"+urllib.parse.urlencode({"slug": slug}),
+                         attempts=1, timeout=6)
         result = []
         for event in events:
             for m in event.get("markets", []):
@@ -72,12 +141,17 @@ def discover(coins=COINS, now=None):
                     rate = float(schedule["rate"])
                 else:
                     raise ValueError(f"No fee rate for {slug}")
-                result.append({"market": m["conditionId"], "slug": slug, "coin": coin,
+                item = {"market": m["conditionId"], "slug": slug, "coin": coin,
                                "start": start, "end": start+900, "up_id": ids["UP"],
                                "down_id": ids["DOWN"], "fee_rate": rate,
-                               "rules": m.get("description", "")})
+                               "rules": m.get("description", "")}
+                if event.get("slug") == slug:
+                    opening = opening_metadata(event, m, start, time.time())
+                    if opening:
+                        item["reference_opening"] = opening
+                result.append(item)
         return result
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=max(1, len(coins))) as pool:
         futures = [pool.submit(one, coin) for coin in coins]
         result = []
         for f in futures:
@@ -99,6 +173,11 @@ def collect_once(markets, store, max_skew=5):
     if not ids:
         return 0
     books = request(CLOB+"/books", [{"token_id": x} for x in ids])
+    return record_books(markets, books, store, max_skew)
+
+
+def record_books(markets, books, store, max_skew=5):
+    """Validate and persist fetched books on the SQLite connection's owning thread."""
     by_id = {str(b["asset_id"]): b for b in books}
     count = 0
     now = time.time()
@@ -114,6 +193,7 @@ def collect_once(markets, store, max_skew=5):
                 continue
             row = {k: m[k] for k in ("market", "coin", "start", "end", "fee_rate")}
             row.update(min_up=m["min_up"], min_down=m["min_down"])
+            row.update(tick_metadata(up.get("tick_size"), down.get("tick_size")))
             row.update(ts=now, up={k: up[k] for k in ("asks", "bids")},
                        down={k: down[k] for k in ("asks", "bids")})
             Snapshot.parse(row)

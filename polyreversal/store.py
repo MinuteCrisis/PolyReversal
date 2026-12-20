@@ -19,6 +19,8 @@ class Store:
         CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS reference_prices (coin TEXT NOT NULL, source TEXT NOT NULL,
             ts REAL NOT NULL, price REAL NOT NULL, PRIMARY KEY(coin,source,ts));
+        CREATE TABLE IF NOT EXISTS reference_receipts (coin TEXT NOT NULL, source TEXT NOT NULL,
+            ts REAL NOT NULL, received REAL NOT NULL, PRIMARY KEY(coin,source,ts));
         CREATE TABLE IF NOT EXISTS reference_openings (coin TEXT NOT NULL, source TEXT NOT NULL,
             start REAL NOT NULL, observed REAL NOT NULL, price REAL NOT NULL, PRIMARY KEY(coin,source,start));
         """)
@@ -30,6 +32,10 @@ class Store:
         with self.db:
             self.db.execute("""INSERT INTO markets(id,payload) VALUES (?,?)
                 ON CONFLICT(id) DO UPDATE SET payload=excluded.payload""", (m["market"], json.dumps(m)))
+        opening = m.get("reference_opening")
+        if opening:
+            self.reference_opening(m["coin"], opening["source"], m["start"],
+                                   opening["observed"], opening["price"])
 
     def snapshot(self, row):
         if "underlying" not in row:
@@ -51,16 +57,23 @@ class Store:
         from math import isfinite
         if not isfinite(ts) or not isfinite(price) or price <= 0:
             raise ValueError("Invalid reference price")
+        received = time.time()
         with self.db:
-            self.db.execute("INSERT OR IGNORE INTO reference_prices VALUES (?,?,?,?)", (coin, source, ts, price))
+            inserted = self.db.execute("INSERT OR IGNORE INTO reference_prices VALUES (?,?,?,?)",
+                                       (coin, source, ts, price)).rowcount
+            if inserted:
+                self.db.execute("INSERT OR IGNORE INTO reference_receipts VALUES (?,?,?,?)",
+                                (coin, source, ts, received))
 
     def reference(self, coin, ts, start):
         # Select a single source with observations available at decision time.
         for source in ("chainlink_twap", "binance_spot"):
-            current = self.db.execute("SELECT ts,price FROM reference_prices WHERE coin=? AND source=? AND ts<=? ORDER BY ts DESC LIMIT 1",
-                                      (coin, source, ts)).fetchone()
-            opening = self.db.execute("SELECT ts,price FROM reference_prices WHERE coin=? AND source=? AND ts<=? ORDER BY ts DESC LIMIT 1",
-                                      (coin, source, start)).fetchone()
+            query = """SELECT p.ts,p.price FROM reference_prices p LEFT JOIN reference_receipts r
+                ON r.coin=p.coin AND r.source=p.source AND r.ts=p.ts
+                WHERE p.coin=? AND p.source=? AND p.ts<=? AND COALESCE(r.received,p.ts)<=?
+                ORDER BY p.ts DESC LIMIT 1"""
+            current = self.db.execute(query, (coin, source, ts, ts)).fetchone()
+            opening = self.db.execute(query, (coin, source, start, ts)).fetchone()
             candle = self.db.execute("SELECT price FROM reference_openings WHERE coin=? AND source=? AND start=? AND observed<=?",
                                      (coin, source, start, ts)).fetchone()
             if current and ts-current[0] <= 5 and candle:
@@ -68,6 +81,21 @@ class Store:
             if current and opening and ts-current[0] <= 5 and start-opening[0] <= 5:
                 return {"underlying": current[1], "opening": opening[1], "reference_source": source}
         return {}
+
+    def reference_batch(self, source, points, received):
+        """Store snapshot history with its actual arrival time in one transaction."""
+        from math import isfinite
+        if not isfinite(received):
+            raise ValueError("Invalid receipt time")
+        with self.db:
+            for coin, ts, price in points:
+                if not all(isfinite(v) for v in (ts, price)) or ts > received or price <= 0:
+                    raise ValueError("Invalid reference point")
+                inserted = self.db.execute("INSERT OR IGNORE INTO reference_prices VALUES (?,?,?,?)",
+                                           (coin, source, ts, price)).rowcount
+                if inserted:
+                    self.db.execute("INSERT OR IGNORE INTO reference_receipts VALUES (?,?,?,?)",
+                                    (coin, source, ts, received))
 
     def reference_opening(self, coin, source, start, observed, price):
         from math import isfinite

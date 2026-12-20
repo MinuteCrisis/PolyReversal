@@ -88,6 +88,11 @@ def fee(quantity, notional, rate):
     return quantity * rate * price * (1 - price)
 
 
+def fill_fee(fills, rate):
+    """Charge each simulated match at its own execution price."""
+    return sum(fee(quantity, quantity*price, rate) for price, quantity in fills)
+
+
 def max_buy_price(all_in, rate):
     """Highest price whose taker fee fits the per-share budget."""
     if all_in <= 0:
