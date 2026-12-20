@@ -1,0 +1,12 @@
+.runtime/
+.venv/
+python-installer.exe
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+*.sqlite*
+data/
+reports/
+.env

@@ -1,0 +1,16 @@
+{
+  "balance": 25,
+  "entry": 0.2,
+  "pair_target": 0.8,
+  "min_remaining": 300,
+  "initial_budget": 2,
+  "max_exposure": 5,
+  "max_positions": 2,
+  "daily_loss": 2,
+  "reserve": 10,
+  "latency": 1,
+  "max_wait": 300,
+  "exit_policy": "hold",
+  "min_score": 0,
+  "max_age": 15
+}

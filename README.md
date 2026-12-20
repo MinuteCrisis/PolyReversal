@@ -1,0 +1,90 @@
+# PolyReversal
+
+Local research and paper-trading tools for 15-minute Polymarket crypto Up/Down markets. The strategy attempts to buy complementary shares at different times. A reversal can fail and the first leg can lose its entire cost.
+
+**Research status:** No statistical advantage or daily profit has been demonstrated. The $2/day target is a hypothesis. The included demo uses synthetic data.
+
+## Local setup
+
+Requires Python 3.12 or newer. From this directory on Windows:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m polyreversal demo --output reports/demo.json
+```
+
+The workspace installation may also have an ignored `.runtime\python.exe`. Use it in place of the virtual environment interpreter if desired. On macOS/Linux use `.venv/bin/python`.
+
+## Collect and research
+
+Run one collector in a terminal. Both commands discover the current interval for BTC, ETH, SOL, XRP, DOGE, HYPE and BNB. Use `--coins BTC,ETH` to restrict the list.
+
+```powershell
+.\.venv\Scripts\python.exe -m polyreversal stream
+# Alternatively, poll the public books:
+.\.venv\Scripts\python.exe -m polyreversal collect
+```
+
+The stream rebuilds books after disconnects or detected sequence gaps. Snapshots are sampled every two seconds by default. Resolved outcomes are fetched from Gamma after expiry. Data is stored in `data/polyreversal.sqlite` with WAL enabled. Keep the collector running to build a dataset. Public price-history endpoints cannot reconstruct historical executable book depth, so a 30-day tick dataset is not included.
+
+Optional reference feeds run in another terminal:
+
+```powershell
+.\.venv\Scripts\python.exe -m polyreversal feed binance --coins BTC,ETH
+.\.venv\Scripts\python.exe -m polyreversal feed chainlink --coins BTC
+```
+
+Binance spot is supplemental and is labeled as such. The Chainlink command uses the authenticated PolyBolt 60-second TWAP channel and requires operator-provided `POLY_API_KEY`, `POLY_API_SECRET`, `POLY_API_PASSPHRASE` and `CHAINLINK_API_KEY` environment variables. This authenticated path requires verification with a valid account. Check each market's resolution rules and source before treating any feed as authoritative. The collector attaches a single source only when both the current and opening observations are within five seconds of their timestamps. Missing references leave the corresponding score inputs neutral. Actual market outcomes drive settlement.
+
+```powershell
+.\.venv\Scripts\python.exe -m polyreversal backtest --config config.example.json --output reports/backtest.json
+.\.venv\Scripts\python.exe -m polyreversal optimize --output reports/optimization.json
+# Larger search across exit policies, wait times and score thresholds:
+.\.venv\Scripts\python.exe -m polyreversal optimize --extended --output reports/extended.json
+```
+
+Optimization splits by interval start into chronological 60% training, 20% validation and 20% test groups. Training ranks candidates, validation selects from the top ten, and the test set is evaluated once. Repeatedly tuning against the test set invalidates its holdout role. Reports include per-coin P&L, completion rate, average wins and failures, settled drawdown, profit factor, daily P&L, losing streak and an illustrative daily-bootstrap ruin estimate.
+
+## Paper operation
+
+With a collector running, start these commands in separate terminals.
+
+```powershell
+.\.venv\Scripts\python.exe -m polyreversal paper --config config.example.json
+.\.venv\Scripts\python.exe -m polyreversal serve
+```
+
+Open [local status](http://127.0.0.1:8765). The stop button halts paper replay at the next update. To resume, run `python -m polyreversal resume` and start the paper command again. The paper run begins at its first start time and reconstructs its positions from stored snapshots on restart. Configuration is fixed for that run. Use a separate database with `--db path` before the command for a new run. The status server binds to loopback.
+
+## Historical imports
+
+Use `python -m polyreversal import records.jsonl`. Each line is a JSON object with a `type`. Import market records before their outcomes:
+
+```json
+{"type":"market","market":"example","slug":"example","coin":"BTC","start":1700000000,"end":1700000900}
+{"type":"snapshot","market":"example","coin":"BTC","start":1700000000,"end":1700000900,"ts":1700000010,"fee_rate":0.05,"up":{"asks":[{"price":0.2,"size":30}],"bids":[{"price":0.18,"size":20}]},"down":{"asks":[{"price":0.82,"size":20}],"bids":[{"price":0.8,"size":20}]}}
+{"type":"outcome","market":"example","outcome":"DOWN"}
+```
+
+Use real timestamped depth and actual resolved outcomes for research. Optional snapshot fields are `underlying`, `opening` and `reference_source`. Prices are in dollars per share, sizes in shares, times in Unix seconds and fee rates as fractions. The sample above illustrates the format only.
+
+## Model and limitations
+
+- Orders use later snapshots after configurable latency and consume visible depth up to the limit. Partial fills are supported. A snapshot cannot establish queue position or guarantee a fill.
+- The fee model uses the market's recorded taker rate and the documented price curve. It approximates multi-level fills using the average price. Rebates, gas and other transaction costs are excluded.
+- The simulator reserves capital for the second leg and enforces position, exposure and realized daily loss limits. Completed pairs are assumed immediately redeemable without a merge charge. Unhedged positions use actual outcomes after a configurable settlement delay. This is an optimistic operational assumption.
+- The rule score uses trailing indicators, opening crossings, book imbalance, time, liquidity and a smoothed historical completion rate. It is a heuristic score, not a calibrated probability. OHLC ATR and ADX approximations are available in the feature module; score inputs depend on reference availability.
+- Exit policies compare holding, selling available first-leg bids and buying a controlled-loss hedge. Risk exits can fail to fill. Drawdown is measured on settled equity with open positions carried at cost. The bootstrap uses active-day results and ignores intraday ruin and changing regimes.
+- The paper process replays the stored history of its run periodically. Long runs may require incremental processing for performance. It does not send orders or hold wallet keys.
+- No production execution, wallet integration or full commercial dashboard is included. Those remain gated on credible out-of-sample results and at least 30 days of paper validation. Geographic and account eligibility must be verified by an operator before any future live integration.
+
+## References
+
+- [Polymarket market data](https://docs.polymarket.com/market-data/realtime-data)
+- [Market fee configuration](https://docs.polymarket.com/market-data/market-details)
+- [Trading fees](https://docs.polymarket.com/trading/fees)
+- [Order books](https://docs.polymarket.com/concepts/prices-orderbook)
+
+API schemas can change. Run the tests and verify market rules and fee schedules before relying on results.

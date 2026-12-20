@@ -1,0 +1,145 @@
+import json
+import logging
+import random
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from .models import Snapshot
+
+GAMMA = "https://gamma-api.polymarket.com"
+CLOB = "https://clob.polymarket.com"
+COINS = ("BTC", "ETH", "SOL", "XRP", "DOGE", "HYPE", "BNB")
+log = logging.getLogger(__name__)
+
+
+def request(url, body=None, attempts=4):
+    data = json.dumps(body).encode() if body is not None else None
+    for n in range(attempts):
+        try:
+            req = urllib.request.Request(url, data=data, headers={"User-Agent": "PolyReversal/0.1",
+                                        "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=15) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or n == attempts-1:
+                raise
+            delay = e.headers.get("Retry-After", "")
+            time.sleep(min(30, float(delay)) if delay.replace(".", "", 1).isdigit() else min(15, 2**n+random.random()))
+        except (OSError, TimeoutError):
+            if n == attempts-1:
+                raise
+            time.sleep(min(15, 2**n+random.random()))
+
+
+def array(value):
+    return json.loads(value) if isinstance(value, str) else value
+
+
+def discover(coins=COINS, now=None):
+    """Resolve current interval slugs through Gamma and validate outcome identities."""
+    now = time.time() if now is None else now
+    start = int(now)//900*900
+    def one(coin):
+        slug = f"{coin.lower()}-updown-15m-{start}"
+        events = request(GAMMA+"/events?"+urllib.parse.urlencode({"slug": slug}))
+        result = []
+        for event in events:
+            for m in event.get("markets", []):
+                if m.get("slug") != slug or not m.get("active") or m.get("closed") or not m.get("acceptingOrders") or not m.get("enableOrderBook"):
+                    continue
+                labels = [str(x).upper() for x in array(m.get("outcomes", []))]
+                tokens = array(m.get("clobTokenIds", []))
+                if len(labels) != 2 or set(labels) != {"UP", "DOWN"} or len(tokens) != 2:
+                    continue
+                ids = dict(zip(labels, tokens))
+                schedule = m.get("feeSchedule") or {}
+                if m.get("feesEnabled") is False:
+                    rate = 0.0
+                elif m.get("feesEnabled") is True and schedule.get("exponent") == 1 and schedule.get("takerOnly") is True and "rate" in schedule:
+                    rate = float(schedule["rate"])
+                else:
+                    raise ValueError(f"No fee rate for {slug}")
+                result.append({"market": m["conditionId"], "slug": slug, "coin": coin,
+                               "start": start, "end": start+900, "up_id": ids["UP"],
+                               "down_id": ids["DOWN"], "fee_rate": rate,
+                               "rules": m.get("description", "")})
+        return result
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = [pool.submit(one, coin) for coin in coins]
+        result = []
+        for f in futures:
+            try:
+                result.extend(f.result())
+            except Exception as e:
+                log.warning("Discovery failed: %s", e)
+    return result
+
+
+def collect_once(markets, store, max_skew=5):
+    ids = [m[k] for m in markets for k in ("up_id", "down_id")]
+    if not ids:
+        return 0
+    books = request(CLOB+"/books", [{"token_id": x} for x in ids])
+    by_id = {str(b["asset_id"]): b for b in books}
+    count = 0
+    now = time.time()
+    for m in markets:
+        if not m["start"] <= now < m["end"]:
+            continue
+        if m["up_id"] not in by_id or m["down_id"] not in by_id:
+            continue
+        up, down = by_id[m["up_id"]], by_id[m["down_id"]]
+        try:
+            stamps = [float(b["timestamp"])/1000 for b in (up, down)]
+            if abs(stamps[0]-stamps[1]) > max_skew or max(now-t for t in stamps) > max_skew:
+                continue
+            row = {k: m[k] for k in ("market", "coin", "start", "end", "fee_rate")}
+            row.update(ts=now, up={k: up[k] for k in ("asks", "bids")},
+                       down={k: down[k] for k in ("asks", "bids")})
+            Snapshot.parse(row)
+            store.snapshot(row)
+            count += 1
+        except (KeyError, ValueError, TypeError):
+            log.warning("Invalid book for %s", m["slug"])
+    return count
+
+
+def resolve(slug):
+    events = request(GAMMA+"/events?"+urllib.parse.urlencode({"slug": slug}))
+    for event in events:
+        for m in event.get("markets", []):
+            if m.get("slug") != slug or not m.get("closed"):
+                continue
+            labels, prices = array(m.get("outcomes", [])), array(m.get("outcomePrices", []))
+            if len(labels) == len(prices) == 2 and sorted(float(p) for p in prices) == [0, 1]:
+                return m["conditionId"], str(labels[[float(p) for p in prices].index(1)]).upper()
+    return None
+
+
+def collect(store, interval=2, coins=COINS):
+    markets, current = [], None
+    next_resolution = 0
+    while True:
+        now = int(time.time())//900
+        if now != current or not markets:
+            markets = discover(coins)
+            current = now if markets else None
+            for m in markets:
+                store.market(m)
+        try:
+            collect_once(markets, store)
+            pending = store.unresolved()[:10] if time.time() >= next_resolution else []
+            if pending:
+                next_resolution = time.time()+30
+            for m in pending:
+                try:
+                    result = resolve(m["slug"])
+                    if result and result[1] in ("UP", "DOWN"):
+                        store.outcome(*result)
+                except (OSError, ValueError):
+                    log.exception("Resolution lookup failed")
+        except (OSError, ValueError):
+            log.exception("Collection failed")
+        time.sleep(interval)

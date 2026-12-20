@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polyreversal"
+version = "0.1.0"
+description = "Local research and paper trading for complementary crypto outcomes"
+requires-python = ">=3.12"
+dependencies = ["websockets>=14,<17"]
+
+[tool.setuptools]
+packages = ["polyreversal"]
+
+[tool.setuptools.package-data]
+polyreversal = ["status.html"]

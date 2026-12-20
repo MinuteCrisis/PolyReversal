@@ -1,0 +1,138 @@
+import argparse
+import json
+import logging
+import sys
+from pathlib import Path
+from .store import Store
+from .simulator import Config, Simulator
+from .research import demo, optimize
+
+
+def output(value, path=None):
+    data = json.dumps(value, indent=2, allow_nan=False)
+    if path:
+        p = Path(path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(data, encoding="utf-8")
+        print(f"Report written to {p}")
+    else:
+        print(data)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="PolyReversal local research and paper trading")
+    parser.add_argument("--db", default="data/polyreversal.sqlite")
+    sub = parser.add_subparsers(dest="command", required=True)
+    for name in ("backtest", "optimize", "demo"):
+        p = sub.add_parser(name)
+        p.add_argument("--config", help="JSON strategy configuration")
+        p.add_argument("--output")
+        if name == "optimize":
+            p.add_argument("--extended", action="store_true", help="Also search exits, wait times and scores")
+    p = sub.add_parser("collect")
+    p.add_argument("--interval", type=float, default=2)
+    p.add_argument("--coins", default="BTC,ETH,SOL,XRP,DOGE,HYPE,BNB")
+    p = sub.add_parser("stream")
+    p.add_argument("--interval", type=float, default=2)
+    p.add_argument("--coins", default="BTC,ETH,SOL,XRP,DOGE,HYPE,BNB")
+    p = sub.add_parser("feed")
+    p.add_argument("provider", choices=("binance", "chainlink"))
+    p.add_argument("--coins", default="BTC")
+    p = sub.add_parser("paper")
+    p.add_argument("--config")
+    p.add_argument("--interval", type=float, default=10)
+    p = sub.add_parser("serve")
+    p.add_argument("--port", type=int, default=8765)
+    sub.add_parser("resume")
+    sub.add_parser("status")
+    p = sub.add_parser("import")
+    p.add_argument("file", help="JSONL records with type market, snapshot or outcome")
+    args = parser.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    config = Config(**json.loads(Path(args.config).read_text(encoding="utf-8"))) if getattr(args, "config", None) else Config()
+    if args.command in ("backtest", "optimize", "demo"):
+        if args.command == "demo":
+            rows, outcomes = demo()
+        else:
+            store = Store(args.db)
+            rows, outcomes = store.load()
+            store.close()
+            if not rows:
+                parser.error("No resolved snapshots. Run collect and wait for markets to resolve.")
+        result = optimize(rows, outcomes, config, args.extended) if args.command == "optimize" else Simulator(config).run(rows, outcomes)
+        if args.command == "demo":
+            result["dataset"] = "SYNTHETIC DEMONSTRATION ONLY"
+        output(result, args.output)
+    elif args.command == "collect":
+        from .collector import collect
+        if args.interval < 1:
+            parser.error("Collection interval must be at least one second")
+        store = Store(args.db)
+        try:
+            collect(store, args.interval, tuple(x.strip().upper() for x in args.coins.split(",")))
+        finally:
+            store.close()
+    elif args.command == "feed":
+        import asyncio
+        from .feeds import feed
+        store = Store(args.db)
+        try:
+            asyncio.run(feed(store, args.provider, tuple(x.strip().upper() for x in args.coins.split(","))))
+        finally:
+            store.close()
+    elif args.command == "stream":
+        import asyncio
+        from .stream import stream
+        if args.interval < 1:
+            parser.error("Stream interval must be at least one second")
+        store = Store(args.db)
+        try:
+            asyncio.run(stream(store, args.interval, tuple(x.strip().upper() for x in args.coins.split(","))))
+        finally:
+            store.close()
+    elif args.command == "paper":
+        from .local import paper
+        if args.interval < 1:
+            parser.error("Paper interval must be at least one second")
+        paper(args.db, config, args.interval)
+    elif args.command == "serve":
+        from .local import serve
+        serve(args.db, args.port)
+    elif args.command == "import":
+        from .models import Snapshot
+        store = Store(args.db)
+        try:
+            count = 0
+            for line in Path(args.file).read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                kind = row.pop("type")
+                if kind == "market":
+                    store.market(row)
+                elif kind == "snapshot":
+                    Snapshot.parse(row)
+                    store.snapshot(row)
+                elif kind == "outcome":
+                    store.outcome(row["market"], row["outcome"])
+                else:
+                    raise ValueError(f"Unknown record type {kind}")
+                count += 1
+            print(f"Imported {count} records")
+        finally:
+            store.close()
+    else:
+        store = Store(args.db)
+        if args.command == "resume":
+            store.set_setting("stop", False)
+            print("Paper replay enabled.")
+        else:
+            output({"stop": store.setting("stop", False), "paper": store.setting("paper_report")})
+        store.close()
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\nStopped.", file=sys.stderr)

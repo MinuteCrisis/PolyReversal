@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>PolyReversal research status</title>
+<style>
+body{font:16px system-ui;background:#101923;color:#e6edf3;margin:2rem auto;max-width:1050px;padding:0 1rem}
+section,article{background:#192735;border:1px solid #304354;border-radius:12px;padding:1rem;margin:1rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+strong{display:block;font-size:1.7rem;color:#74e0c1}button{background:#9f3737;color:white;border:0;border-radius:8px;padding:12px;cursor:pointer}
+table{width:100%;text-align:left;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #304354}
+small{color:#a9bac9}
+</style>
+<h1>PolyReversal</h1><small>Local research · Paper trading only</small>
+<div class="grid" id="metrics"></div>
+<section><h2>Paper activity</h2><p id="status"></p><table><thead><tr><th>Asset</th><th>Side</th><th>Result</th><th>P&amp;L</th></tr></thead><tbody id="trades"></tbody></table></section>
+<section><h2>Controls</h2><button id="stop">Stop paper replay</button><p id="message"></p></section>
+<script>
+const money=x=>'$'+Number(x||0).toFixed(2);
+async function refresh(){
+ try{
+ const r=await fetch('/api/status'),d=await r.json(),p=d.paper;
+ const vals=[['Snapshots',d.snapshots],['Resolved markets',d.resolved],['Paper equity',p?money(p.ending):'—'],['Net P&L',p?money(p.net_profit):'—']];
+ document.querySelector('#metrics').replaceChildren(...vals.map(([k,v])=>{let a=document.createElement('article'),s=document.createElement('strong');a.textContent=k;s.textContent=v;a.append(s);return a}));
+ document.querySelector('#status').textContent=(d.stop?'Stopped. ':'')+(p? p.open_positions.length+' open positions · Updated '+new Date(p.updated*1000).toLocaleString():'No paper replay yet.');
+ document.querySelector('#trades').replaceChildren(...(p?.trade_details||[]).slice(-30).reverse().map(t=>{let tr=document.createElement('tr');for(let v of [t.coin,t.side,t.reason,money(t.pnl)]){let td=document.createElement('td');td.textContent=v;tr.append(td)}return tr}));
+ }catch(e){document.querySelector('#status').textContent='Status unavailable'}
+}
+document.querySelector('#stop').onclick=async()=>{await fetch('/api/stop',{method:'POST',headers:{'X-PolyReversal':'local'}});document.querySelector('#message').textContent='Stop requested.';refresh()};
+refresh();setInterval(refresh,5000);
+</script></html>
