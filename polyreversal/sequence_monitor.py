@@ -4,10 +4,38 @@ import json
 import time
 import traceback
 from pathlib import Path
+from unittest.mock import patch
 
 from .frozen_sequence import forward
 from .frozen_entry import evaluate as evaluate_entry
 from .predictor_monitor import collection_state
+from . import sequential_research
+
+
+def diagnostic_forward(artifact, db):
+    """Keep the monitor useful when an immutable policy encounters bad books.
+
+    A result with exclusions is diagnostic and cannot serve as frozen validation.
+    """
+    original = sequential_research.candidates
+    excluded = []
+
+    def guarded(history, *args, **kwargs):
+        try:
+            return original(history, *args, **kwargs)
+        except IndexError:
+            if not any(not s.up.asks or not s.down.asks for s in history):
+                raise
+            excluded.append(history[0].market)
+            return []
+
+    with patch.object(sequential_research, "candidates", guarded):
+        report = forward(artifact, db)
+    if excluded:
+        report = {"status": "diagnostic_incomplete_books_excluded", "partial_result": report,
+                  "excluded_markets": sorted(set(excluded)),
+                  "warning": "Not a valid complete frozen evaluation."}
+    return report
 
 
 def run(db, artifact_path, directory, interval, entry_path=None):
@@ -17,11 +45,12 @@ def run(db, artifact_path, directory, interval, entry_path=None):
     while True:
         stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
         try:
-            report = forward(artifact, db)
+            report = diagnostic_forward(artifact, db)
             if entry:
                 report["entry_threshold_experiment"] = evaluate_entry(entry, db)
             report["observed_at"] = time.time()
-            path = directory/(stamp+".json")
+            suffix = ".diagnostic.json" if report["status"] == "diagnostic_incomplete_books_excluded" else ".json"
+            path = directory/(stamp+suffix)
             path.write_text(json.dumps(report, indent=2, allow_nan=False), encoding="utf-8")
         except Exception:
             (directory/(stamp+".error.txt")).write_text(traceback.format_exc(), encoding="utf-8")

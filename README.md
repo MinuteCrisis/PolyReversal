@@ -126,3 +126,10 @@ Use real timestamped depth and actual resolved outcomes for research. Optional s
 - [Order books](https://docs.polymarket.com/concepts/prices-orderbook)
 
 API schemas can change. Run the tests and verify market rules and fee schedules before relying on results.
+
+## Accelerated historical validation
+
+See [the campaign assessment](docs/accelerated-campaign.md) for results,
+limitations and reproducible commands. The paper-only $2/day target remains
+unverified. Run the resumable historical campaign with
+`./scripts/run-historical-campaign.ps1`.
