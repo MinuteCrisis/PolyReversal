@@ -1,6 +1,7 @@
 """Test a predeclared directional reference gate using causal entry features."""
 import json
 import math
+import hashlib
 from contextlib import closing
 from dataclasses import asdict
 from itertools import groupby
@@ -22,13 +23,18 @@ def policy(require_reference):
                      "weights":[weights.get(k,0) for k in FEATURES], "bias":0}}
 
 
-def run(path):
+def after_cutoff(markets, cutoff):
+    return [m for m in markets if cutoff is None or m[4] >= cutoff]
+
+
+def run(path, cutoff=None):
     policies = {"baseline":None, "reference_required":policy(True),
                 "missing_allowed":policy(False)}
     with closing(open_source(path)) as db:
         selected, _ = select_markets([inventory(db)])
+        selected = after_cutoff(selected, cutoff)
         if not selected:
-            return {"status":"no_resolved_markets"}
+            return {"status":"no_resolved_markets", "cutoff":cutoff}
         outcomes = {m:o for _,m,o,_,_,_ in selected}
         times = {m:t for _,m,_,t,_,_ in selected}
         checkpoints = {}
@@ -46,7 +52,9 @@ def run(path):
             result = PrearmedHedgeSimulator(Config(), predictor=predictor).run([], outcomes,
                 as_of=end, resolution_times=times, checkpoint=checkpoints[name], save_checkpoint=True)
             results[name] = summarize(result, start, end, bootstrap=500)
-        return {"status":"exploratory", "source":str(path), "results":results,
+        signature = hashlib.sha256(json.dumps(policies, sort_keys=True).encode()).hexdigest()
+        return {"status":"forward_evaluation" if cutoff is not None else "exploratory",
+                "cutoff":cutoff, "policy_sha256":signature, "source":str(path), "results":results,
                 "warning":"First eligible signal only. Reference availability and source quality vary. "
                           "This archive is reused; no independent validation is implied."}
 
@@ -56,8 +64,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--db", default="data/historical-polyorderbooks-15m.sqlite")
     parser.add_argument("--output", default="reports/reference-gate.json")
+    parser.add_argument("--cutoff", type=float, help="UTC epoch; include only markets starting at or after this frozen time")
     args = parser.parse_args()
-    result = run(args.db)
+    result = run(args.db, args.cutoff)
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text(json.dumps(result, indent=2), encoding="utf-8")
     for name, row in result.get("results", {}).items():
