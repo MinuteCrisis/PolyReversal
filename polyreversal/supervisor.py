@@ -21,7 +21,8 @@ SHADOW_REPORTS = {"daily_budget_shadow": "daily-budget-shadow.json",
                   "prearmed_hedge_shadow": "prearmed-hedge-shadow.json",
                   "prearmed_budget_shadow": "prearmed-budget-shadow.json",
                   "prearmed_sell_stop_shadow": "prearmed-sell-stop-shadow.json",
-                  "strategy_forward": "strategy-forward.json"}
+                  "strategy_forward": "strategy-forward.json",
+                  "feasibility_monitor": "feasibility-status.json"}
 
 
 def settings(path):
@@ -90,6 +91,12 @@ def commands(db, port, sequence, reference="binance", research_interval=1800):
                           "--interval", "60"]
         if module == "strategy_forward":
             result[module] += ["--artifact", str(db.parent/"payoff-policy-v1.json")]
+        if module == "feasibility_monitor":
+            result[module] = [sys.executable, "-m", "polyreversal.feasibility_monitor", "--db", str(db),
+                "--journal", str(db.parent/"strategy-forward.sqlite"),
+                "--state", str(db.parent/"signal-feasibility-v6.sqlite"),
+                "--artifact", str(db.parent/"payoff-policy-v1.json"),
+                "--output", str(db.parent.parent/"reports"/filename), "--interval", "60"]
     return result
 
 
@@ -110,8 +117,9 @@ def check_dashboard_port(port):
 
 def check_shadow_locks(db):
     """Detect standalone workers before launching a competing supervisor."""
-    for filename in SHADOW_REPORTS.values():
-        lock = Path(db).parent / (Path(filename).stem+".lock")
+    for name, filename in SHADOW_REPORTS.items():
+        stem = "signal-feasibility-v6" if name == "feasibility_monitor" else Path(filename).stem
+        lock = Path(db).parent / (stem+".lock")
         if lock.exists():
             try:
                 with exclusive(lock):

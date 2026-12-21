@@ -175,6 +175,7 @@ def serve(path, port=8765):
                 data = {"strategy_configs": store.setting("bot_settings", {}).get("variants", {}),
                         "health": dashboard_health(store, time.time(), baseline),
                         "paper_shadows": shadow_reports(path),
+                        "feasibility": feasibility_report(path),
                         "failed_reversals": {"count": len(failures),
                             "pnl": sum(t.get("pnl", 0) for t in failures),
                             "recent": failures[-20:]},
@@ -209,3 +210,13 @@ def serve(path, port=8765):
 def shadow_reports(db_path):
     from .dashboard_shadows import read
     return read(Path(db_path).resolve().parent.parent / "reports", time.time())
+
+
+def feasibility_report(db_path):
+    path = Path(db_path).resolve().parent.parent / "reports" / "feasibility-status.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["age_seconds"] = time.time()-data["watermark"]
+        return data
+    except (OSError, ValueError, KeyError):
+        return {"status": "unavailable"}

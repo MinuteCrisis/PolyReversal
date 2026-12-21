@@ -18,6 +18,10 @@ small{color:#a9bac9}canvas{width:100%;height:160px}
 <section><h2>Portfolio comparison</h2><table><thead><tr><th>Policy</th><th>Equity</th><th>P&amp;L</th><th>Pairs</th><th>Drawdown</th></tr></thead><tbody id="models"></tbody></table><canvas id="curve"></canvas></section>
 <section><h2>Paper shadow portfolios</h2><small>Independent $25 portfolios. Equity carries open positions at cost. Start times differ.</small>
 <table><thead><tr><th>Policy</th><th>Equity</th><th>Net P&amp;L</th><th>Closed</th><th>Open</th><th>Data age</th></tr></thead><tbody id="shadows"></tbody></table></section>
+<section><h2>Forward evaluation feasibility</h2><p id="feasibility-health">Waiting for monitor</p>
+<table><thead><tr><th>Portfolio</th><th>Status</th><th>Reason</th><th>Balance</th><th>Available</th><th>Max shares</th><th>Signals</th><th>Orders</th><th>Rejected</th><th>Closed</th><th>Paper P&amp;L</th></tr></thead><tbody id="feasibility-portfolios"></tbody></table>
+<p id="feasibility-signals"></p><table><thead><tr><th>Independent $25 per signal</th><th>Evaluated</th><th>Pairs</th><th>Failed/partial</th><th>Hypothetical sum</th><th>Worst single risk</th></tr></thead><tbody id="feasibility-diagnostic"></tbody></table>
+<small>Independent signal sums cannot be achieved as portfolio returns. Order eligibility depends on current quotes and policy.</small></section>
 <section><h2>Market scanner</h2><small>Scores are heuristic rankings.</small><table><thead><tr><th>Asset</th><th>UP ask</th><th>DOWN ask</th><th>Score</th><th>Status</th></tr></thead><tbody id="scan"></tbody></table></section>
 <section><h2>Recent paper trades</h2><table><thead><tr><th>Asset</th><th>Side</th><th>Result</th><th>P&amp;L</th></tr></thead><tbody id="trades"></tbody></table></section>
 <section><h2>Trade timelines</h2><div id="timelines"></div></section>
@@ -50,6 +54,12 @@ table('#models',Object.entries(d.models||{}).map(([k,v])=>[k,money(v.ending),mon
 table('#shadows',Object.entries(d.paper_shadows||{}).flatMap(([name,s])=>s.models?
 Object.entries(s.models).map(([k,v])=>[name+' / '+k,money(v.ending),money(v.net_profit),v.trades,v.open_positions,(s.stale?'Stale · ':'')+s.age_seconds+'s']):
 [[name,'—','—','—','—','Unavailable']]));
+let f=d.feasibility||{}, diag=f.diagnostic||{};
+document.querySelector('#feasibility-health').textContent=f.portfolios?
+  'Monitor '+Math.round(f.age_seconds||0)+'s old · Worker '+Math.round(f.worker_update_age_seconds+(f.age_seconds||0))+'s old · Collector '+Math.round(f.collector_heartbeat_age+(f.age_seconds||0))+'s old · Latest book '+Math.round(f.coverage_last_hour.latest_age+(f.age_seconds||0))+'s old at last check · '+f.coverage_last_hour.internal_gaps_over_15s+' gaps >15s in 1h':'Monitor unavailable';
+table('#feasibility-portfolios',Object.entries(f.portfolios||{}).map(([n,v])=>[n,v.trading_status,v.blocking_reasons.join(', ')||'None at current sizing',money(v.current_balance),money(v.available_capital),v.max_allowed_order_shares,v.signals_received,v.accepted_signals,v.rejected_signals,v.completed_trades,money(v.actual_paper_net_pnl)]));
+document.querySelector('#feasibility-signals').textContent='Signal states '+JSON.stringify(diag.counts||{})+' · Capital-constrained '+JSON.stringify(diag.capital_constrained_signals||{});
+table('#feasibility-diagnostic',Object.entries(diag.scenarios||{}).flatMap(([s,models])=>Object.entries(models).map(([n,v])=>[s+' / '+n,v.evaluated,v.completed_pairs,v.failed_or_partial_hedges,money(v.hypothetical_net_sum),v.maximum_single_signal_worst_case_loss==null?'—':money(v.maximum_single_signal_worst_case_loss)])));
 table('#scan',(d.scanner||[]).map(s=>[s.coin,s.asks.UP==null?'—':money(s.asks.UP),s.asks.DOWN==null?'—':money(s.asks.DOWN),pct(s.score),s.screening_reason||s.status]));
 table('#trades',(p?.trade_details||[]).slice(-30).reverse().map(t=>[t.coin,t.side,t.reason,money(t.pnl)]));curve(p?.equity||[],p?.starting||25);
 document.querySelector('#timelines').replaceChildren(...(p?.trade_details||[]).slice(-20).reverse().map(t=>{

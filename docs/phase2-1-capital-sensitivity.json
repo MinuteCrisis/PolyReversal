@@ -1,0 +1,71 @@
+{
+  "source": "data/historical-polyorderbooks-15m.sqlite",
+  "conflicting_markets": 0,
+  "results": {
+    "25": {
+      "starting": 25,
+      "ending": 32.66712895,
+      "net_pnl": 7.667128949999999,
+      "net_return_pct": 30.668515799999994,
+      "max_drawdown": 3.6292349500000043,
+      "completed_trades": 18,
+      "filled_entry_markets": 18,
+      "eligible_markets": 210,
+      "minimum_rejected_markets": 6,
+      "risk_rejected_markets": 173,
+      "structurally_locked_signals": 6,
+      "capital_lockout_frequency": 0.02857142857142857,
+      "audit_replay_parity": true,
+      "rejections_may_overlap": true
+    },
+    "50": {
+      "starting": 50,
+      "ending": 62.16105344999998,
+      "net_pnl": 12.161053449999983,
+      "net_return_pct": 24.322106899999966,
+      "max_drawdown": 9.9533548,
+      "completed_trades": 20,
+      "filled_entry_markets": 20,
+      "eligible_markets": 210,
+      "minimum_rejected_markets": 0,
+      "risk_rejected_markets": 177,
+      "structurally_locked_signals": 0,
+      "capital_lockout_frequency": 0.0,
+      "audit_replay_parity": true,
+      "rejections_may_overlap": true
+    },
+    "100": {
+      "starting": 100,
+      "ending": 123.995871,
+      "net_pnl": 23.995870999999994,
+      "net_return_pct": 23.995870999999994,
+      "max_drawdown": 19.791666099999986,
+      "completed_trades": 20,
+      "filled_entry_markets": 20,
+      "eligible_markets": 210,
+      "minimum_rejected_markets": 0,
+      "risk_rejected_markets": 177,
+      "structurally_locked_signals": 0,
+      "capital_lockout_frequency": 0.0,
+      "audit_replay_parity": true,
+      "rejections_may_overlap": true
+    },
+    "250": {
+      "starting": 250,
+      "ending": 256.12796514999997,
+      "net_pnl": 6.127965149999966,
+      "net_return_pct": 2.451186059999986,
+      "max_drawdown": 30.769696850000003,
+      "completed_trades": 15,
+      "filled_entry_markets": 15,
+      "eligible_markets": 210,
+      "minimum_rejected_markets": 0,
+      "risk_rejected_markets": 191,
+      "structurally_locked_signals": 0,
+      "capital_lockout_frequency": 0.0,
+      "audit_replay_parity": true,
+      "rejections_may_overlap": true
+    }
+  },
+  "note": "Exploratory continuous replay. Only initial balance changes. Lockout is the fraction of first eligible markets where the equity/controller sizing bound is below the market minimum, excluding position reservations. Rejection categories can overlap. The audited replay must match the frozen prearmed replay."
+}
