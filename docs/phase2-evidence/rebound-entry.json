@@ -1,0 +1,51 @@
+{
+  "as_of": 1797757932.6142972,
+  "hours": 6.0,
+  "eligible": 98,
+  "censored": 20,
+  "rules": {
+    "0.01": {
+      "net_pnl": -29.287746910000003,
+      "per_eligible": -0.29885456030612245,
+      "outcomes": {
+        "hedge_target_not_observed": 47,
+        "entry_unfilled": 31,
+        "unhedged_after_attempt": 3,
+        "completed_pair": 7,
+        "no_confirmation": 10
+      }
+    },
+    "0.02": {
+      "net_pnl": -42.65127452,
+      "per_eligible": -0.43521708693877553,
+      "outcomes": {
+        "hedge_target_not_observed": 48,
+        "no_confirmation": 21,
+        "entry_unfilled": 24,
+        "completed_pair": 3,
+        "unhedged_after_attempt": 2
+      }
+    },
+    "0.04": {
+      "net_pnl": -35.1735657451,
+      "per_eligible": -0.3589139361744898,
+      "outcomes": {
+        "entry_unfilled": 20,
+        "hedge_target_not_observed": 44,
+        "no_confirmation": 29,
+        "unhedged_after_attempt": 1,
+        "completed_pair": 4
+      }
+    },
+    "baseline": {
+      "net_pnl": -20.12825659012,
+      "per_eligible": -0.2053903733685714,
+      "outcomes": {
+        "entry_unfilled": 34,
+        "hedge_target_not_observed": 51,
+        "completed_pair": 13
+      }
+    }
+  },
+  "warning": "Exploratory isolated-market simulation. All rules share eligible paths; missing paths are excluded. No portfolio competition or live fills."
+}

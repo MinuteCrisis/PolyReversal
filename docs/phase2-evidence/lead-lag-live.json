@@ -1,0 +1,19 @@
+{
+  "status": "evaluated",
+  "train": 48,
+  "test": 32,
+  "cutoff": 1797746400.0,
+  "metrics": {
+    "fixed_cross": {
+      "brier": 0.2046290385042266,
+      "selected_at_half": 8,
+      "net_per_eligible_at_half": -0.07681096125000002
+    },
+    "lead_lag": {
+      "brier": 0.21949408358248992,
+      "selected_at_half": 9,
+      "net_per_eligible_at_half": -0.14154125375375
+    }
+  },
+  "warning": "Exploratory single holdout, simulated labels; lower Brier is better. Reference source must match across assets."
+}

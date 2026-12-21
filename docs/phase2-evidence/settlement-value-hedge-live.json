@@ -1,0 +1,35 @@
+{
+  "status": "evaluated",
+  "cutoff": 1797759000,
+  "train": 68,
+  "test": 29,
+  "policies": {
+    "fixed": {
+      "pnl_per_share_sum": -2.058602,
+      "hedges": 11,
+      "mean_per_share": -0.07098627586206897
+    },
+    "value": {
+      "pnl_per_share_sum": -4.317475000000001,
+      "hedges": 0,
+      "mean_per_share": -0.1488784482758621
+    },
+    "hold": {
+      "pnl_per_share_sum": -4.317475000000001,
+      "hedges": 0,
+      "mean_per_share": -0.1488784482758621
+    }
+  },
+  "first_hedge_audit": {
+    "quoted_opportunities": 12,
+    "forecasts": 12,
+    "brier": 0.13672801670794973,
+    "mean_estimated_hedge_gain_vs_hold": -0.023458770016336034,
+    "mean_realized_quoted_gain_vs_hold": 0.19745941666666664,
+    "vetoes": 12,
+    "vetoed_executable_first_quotes": 11,
+    "veto_realized_delta_vs_hedging_at_next_observation": -2.2588729999999995,
+    "warning": "First quoted opportunity only. Quoted gains ignore latency; veto delta assumes the first quote is the only decision."
+  },
+  "warning": "Isolated fixed-size entries, 30-second decisions and sampled fills. Reused data is exploratory. No shared capital or live execution."
+}

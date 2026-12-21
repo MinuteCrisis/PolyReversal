@@ -1,0 +1,1325 @@
+{
+  "status": "evaluated",
+  "sources": [
+    "data\\historical-polyorderbooks-15m.sqlite",
+    "data\\historical-gensx.sqlite",
+    "data\\historical-marketlens.sqlite"
+  ],
+  "start": 1781481600.0,
+  "end": 1787574600.0,
+  "selected_markets": 2679,
+  "observed_markets": 2679,
+  "conflicting_intervals_excluded": 0,
+  "eligible_quote_markets": 2181,
+  "counts": {
+    "snapshots": 523038
+  },
+  "observed_utc_days": 18,
+  "portfolios": {
+    "prearmed/base": {
+      "start": 1781481600.0,
+      "end": 1787661001.0,
+      "starting_balance": 25,
+      "ending_cost_basis_equity": 24.1602676,
+      "cash": 24.1602676,
+      "realized_net_pnl": -0.8397323999999995,
+      "average_daily_realized_pnl": -0.011662949999999993,
+      "covered_days": 72,
+      "profitable_days": 0,
+      "losing_days": 1,
+      "zero_trade_days": 71,
+      "worst_day": -0.8397323999999995,
+      "closed_trades": 2,
+      "hedge_completion_rate": 0.5,
+      "profit_factor": 0.20213932806324164,
+      "closed_trade_fees": 0.1289324,
+      "by_coin": {
+        "BTC": {
+          "trades": 2,
+          "wins": 1,
+          "losses": 1,
+          "pnl": -0.8397323999999995,
+          "fees": 0.1289324
+        }
+      },
+      "daily": {
+        "2026-06-15": {
+          "pnl": -0.8397323999999995,
+          "trades": 2
+        },
+        "2026-06-16": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-17": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-18": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-19": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-20": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-21": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-22": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-23": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-24": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-25": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-26": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-27": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-28": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-29": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-30": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-01": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-02": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-03": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-04": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-05": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-06": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-07": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-08": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-09": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-10": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-11": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-12": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-13": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-14": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-15": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-16": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-17": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-18": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-19": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-20": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-21": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-22": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-23": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-24": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-25": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-26": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-27": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-28": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-29": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-30": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-31": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-01": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-02": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-03": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-04": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-05": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-06": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-07": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-08": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-09": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-10": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-11": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-12": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-13": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-14": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-15": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-16": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-17": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-18": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-19": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-20": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-21": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-22": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-23": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-24": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-25": {
+          "pnl": 0.0,
+          "trades": 0
+        }
+      },
+      "max_cost_basis_drawdown": 1.0524799999999992,
+      "daily_mean_bootstrap_95": {
+        "lower_95": -0.03498884999999998,
+        "upper_95": 0.0,
+        "block_days": 7,
+        "replicates": 2000
+      },
+      "open_positions": 0,
+      "limitations": "Cost-basis drawdown excludes liquidation marks. Bootstrap is descriptive and assumes representative days. Fees cover closed trades only. Partial calendar days may bias daily averages."
+    },
+    "prearmed/conservative": {
+      "start": 1781481600.0,
+      "end": 1787661001.0,
+      "starting_balance": 25,
+      "ending_cost_basis_equity": 24.0075711,
+      "cash": 24.0075711,
+      "realized_net_pnl": -0.9924289,
+      "average_daily_realized_pnl": -0.013783734722222222,
+      "covered_days": 72,
+      "profitable_days": 0,
+      "losing_days": 1,
+      "zero_trade_days": 71,
+      "worst_day": -0.9924289,
+      "closed_trades": 1,
+      "hedge_completion_rate": 0.0,
+      "profit_factor": 0.0,
+      "closed_trade_fees": 0.03862890000000001,
+      "by_coin": {
+        "BTC": {
+          "trades": 1,
+          "wins": 0,
+          "losses": 1,
+          "pnl": -0.9924289,
+          "fees": 0.03862890000000001
+        }
+      },
+      "daily": {
+        "2026-06-15": {
+          "pnl": -0.9924289,
+          "trades": 1
+        },
+        "2026-06-16": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-17": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-18": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-19": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-20": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-21": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-22": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-23": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-24": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-25": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-26": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-27": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-28": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-29": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-30": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-01": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-02": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-03": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-04": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-05": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-06": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-07": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-08": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-09": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-10": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-11": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-12": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-13": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-14": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-15": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-16": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-17": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-18": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-19": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-20": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-21": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-22": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-23": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-24": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-25": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-26": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-27": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-28": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-29": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-30": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-31": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-01": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-02": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-03": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-04": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-05": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-06": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-07": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-08": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-09": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-10": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-11": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-12": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-13": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-14": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-15": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-16": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-17": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-18": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-19": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-20": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-21": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-22": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-23": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-24": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-25": {
+          "pnl": 0.0,
+          "trades": 0
+        }
+      },
+      "max_cost_basis_drawdown": 0.9924289000000002,
+      "daily_mean_bootstrap_95": {
+        "lower_95": -0.04135120416666666,
+        "upper_95": 0.0,
+        "block_days": 7,
+        "replicates": 2000
+      },
+      "open_positions": 0,
+      "limitations": "Cost-basis drawdown excludes liquidation marks. Bootstrap is descriptive and assumes representative days. Fees cover closed trades only. Partial calendar days may bias daily averages."
+    },
+    "experimental_risk/base": {
+      "start": 1781481600.0,
+      "end": 1787661001.0,
+      "starting_balance": 25,
+      "ending_cost_basis_equity": 24.1602676,
+      "cash": 24.1602676,
+      "realized_net_pnl": -0.8397323999999995,
+      "average_daily_realized_pnl": -0.011662949999999993,
+      "covered_days": 72,
+      "profitable_days": 0,
+      "losing_days": 1,
+      "zero_trade_days": 71,
+      "worst_day": -0.8397323999999995,
+      "closed_trades": 2,
+      "hedge_completion_rate": 0.5,
+      "profit_factor": 0.20213932806324164,
+      "closed_trade_fees": 0.1289324,
+      "by_coin": {
+        "BTC": {
+          "trades": 2,
+          "wins": 1,
+          "losses": 1,
+          "pnl": -0.8397323999999995,
+          "fees": 0.1289324
+        }
+      },
+      "daily": {
+        "2026-06-15": {
+          "pnl": -0.8397323999999995,
+          "trades": 2
+        },
+        "2026-06-16": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-17": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-18": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-19": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-20": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-21": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-22": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-23": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-24": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-25": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-26": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-27": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-28": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-29": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-30": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-01": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-02": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-03": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-04": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-05": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-06": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-07": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-08": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-09": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-10": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-11": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-12": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-13": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-14": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-15": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-16": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-17": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-18": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-19": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-20": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-21": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-22": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-23": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-24": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-25": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-26": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-27": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-28": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-29": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-30": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-31": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-01": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-02": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-03": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-04": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-05": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-06": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-07": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-08": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-09": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-10": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-11": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-12": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-13": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-14": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-15": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-16": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-17": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-18": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-19": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-20": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-21": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-22": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-23": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-24": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-25": {
+          "pnl": 0.0,
+          "trades": 0
+        }
+      },
+      "max_cost_basis_drawdown": 1.0524799999999992,
+      "daily_mean_bootstrap_95": {
+        "lower_95": -0.03498884999999998,
+        "upper_95": 0.0,
+        "block_days": 7,
+        "replicates": 2000
+      },
+      "open_positions": 0,
+      "limitations": "Cost-basis drawdown excludes liquidation marks. Bootstrap is descriptive and assumes representative days. Fees cover closed trades only. Partial calendar days may bias daily averages."
+    },
+    "experimental_risk/conservative": {
+      "start": 1781481600.0,
+      "end": 1787661001.0,
+      "starting_balance": 25,
+      "ending_cost_basis_equity": 24.0075711,
+      "cash": 24.0075711,
+      "realized_net_pnl": -0.9924289,
+      "average_daily_realized_pnl": -0.013783734722222222,
+      "covered_days": 72,
+      "profitable_days": 0,
+      "losing_days": 1,
+      "zero_trade_days": 71,
+      "worst_day": -0.9924289,
+      "closed_trades": 1,
+      "hedge_completion_rate": 0.0,
+      "profit_factor": 0.0,
+      "closed_trade_fees": 0.03862890000000001,
+      "by_coin": {
+        "BTC": {
+          "trades": 1,
+          "wins": 0,
+          "losses": 1,
+          "pnl": -0.9924289,
+          "fees": 0.03862890000000001
+        }
+      },
+      "daily": {
+        "2026-06-15": {
+          "pnl": -0.9924289,
+          "trades": 1
+        },
+        "2026-06-16": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-17": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-18": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-19": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-20": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-21": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-22": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-23": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-24": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-25": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-26": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-27": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-28": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-29": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-06-30": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-01": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-02": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-03": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-04": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-05": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-06": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-07": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-08": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-09": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-10": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-11": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-12": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-13": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-14": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-15": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-16": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-17": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-18": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-19": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-20": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-21": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-22": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-23": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-24": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-25": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-26": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-27": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-28": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-29": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-30": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-07-31": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-01": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-02": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-03": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-04": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-05": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-06": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-07": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-08": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-09": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-10": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-11": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-12": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-13": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-14": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-15": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-16": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-17": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-18": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-19": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-20": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-21": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-22": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-23": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-24": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-25": {
+          "pnl": 0.0,
+          "trades": 0
+        }
+      },
+      "max_cost_basis_drawdown": 0.9924289000000002,
+      "daily_mean_bootstrap_95": {
+        "lower_95": -0.04135120416666666,
+        "upper_95": 0.0,
+        "block_days": 7,
+        "replicates": 2000
+      },
+      "open_positions": 0,
+      "limitations": "Cost-basis drawdown excludes liquidation marks. Bootstrap is descriptive and assumes representative days. Fees cover closed trades only. Partial calendar days may bias daily averages."
+    }
+  },
+  "warning": "Continuous paper balances; stored timestamps and resolution delays are used. Daily metrics include calendar gaps and settlement delays. Observed days may be partial. Quote signals are not fills."
+}

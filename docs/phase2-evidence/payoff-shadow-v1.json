@@ -1,0 +1,21 @@
+{
+  "start": 1797772403.9682083,
+  "watermark": 1797786469.363113,
+  "signature": "af1bcd6cbb9f8eb901c4a61cc0fa4bb6fba471888529c5943180109f991821d1",
+  "models": {
+    "baseline": {
+      "starting": 25,
+      "ending": 24.34836379,
+      "net_profit": -0.6516362099999995,
+      "trades": 2,
+      "open_positions": 0
+    },
+    "payoff": {
+      "starting": 25,
+      "ending": 25.05843864,
+      "net_profit": 0.05843863999999854,
+      "trades": 2,
+      "open_positions": 0
+    }
+  }
+}

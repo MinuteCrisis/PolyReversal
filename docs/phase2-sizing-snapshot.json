@@ -1,0 +1,65 @@
+{
+  "updated": 1797825112.9711995,
+  "models": {
+    "baseline": {
+      "equity": 20.02592965,
+      "gross_max_shares": 4.85,
+      "five_share_minimum_possible_at_entry_cap": false,
+      "note": "Ordinary sizing at entry cap, fee rate 0.05. Other gates and reservations can still block."
+    },
+    "higher_entry": {
+      "equity": 21.13684364,
+      "gross_max_shares": 4.57,
+      "five_share_minimum_possible_at_entry_cap": false,
+      "note": "Ordinary sizing at entry cap, fee rate 0.05. Other gates and reservations can still block."
+    },
+    "drawdown_control": {
+      "equity": 22.363294890000002,
+      "gross_max_shares": 2.56,
+      "five_share_minimum_possible_at_entry_cap": false,
+      "note": "Ordinary sizing at entry cap, fee rate 0.05. Other gates and reservations can still block."
+    },
+    "adaptive_allocation": {
+      "equity": 20.02592965,
+      "gross_max_shares": 4.85,
+      "five_share_minimum_possible_at_entry_cap": false,
+      "note": "Ordinary sizing at entry cap, fee rate 0.05. Other gates and reservations can still block."
+    },
+    "sequence_shadow": {
+      "equity": 20.181371500000004,
+      "gross_max_shares": 4.89,
+      "five_share_minimum_possible_at_entry_cap": false,
+      "note": "Ordinary sizing at entry cap, fee rate 0.05. Other gates and reservations can still block."
+    },
+    "score_60_shadow": {
+      "equity": 20.981145590000004,
+      "gross_max_shares": 5.08,
+      "five_share_minimum_possible_at_entry_cap": true,
+      "note": "Ordinary sizing at entry cap, fee rate 0.05. Other gates and reservations can still block."
+    },
+    "score_75_shadow": {
+      "equity": 25,
+      "gross_max_shares": 6.06,
+      "five_share_minimum_possible_at_entry_cap": true,
+      "note": "Ordinary sizing at entry cap, fee rate 0.05. Other gates and reservations can still block."
+    },
+    "sell_exit_shadow": {
+      "equity": 20.353704796799995,
+      "gross_max_shares": 4.93,
+      "five_share_minimum_possible_at_entry_cap": false,
+      "note": "Ordinary sizing at entry cap, fee rate 0.05. Other gates and reservations can still block."
+    },
+    "hedge_exit_shadow": {
+      "equity": 20.0306717979,
+      "gross_max_shares": 4.85,
+      "five_share_minimum_possible_at_entry_cap": false,
+      "note": "Ordinary sizing at entry cap, fee rate 0.05. Other gates and reservations can still block."
+    },
+    "ev_gate_shadow": {
+      "equity": 20.02592965,
+      "gross_max_shares": 4.85,
+      "five_share_minimum_possible_at_entry_cap": false,
+      "note": "Ordinary sizing at entry cap, fee rate 0.05. Other gates and reservations can still block."
+    }
+  }
+}

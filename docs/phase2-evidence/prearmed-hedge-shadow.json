@@ -1,0 +1,23 @@
+{
+  "start": 1797762055.3077812,
+  "watermark": 1797825508.7103972,
+  "signature": "c35f34c997e0f22063ac1137a69203475dcc585544035d5a6a5aea5f6770bc11",
+  "models": {
+    "control": {
+      "starting": 25,
+      "ending": 23.809425010000002,
+      "net_profit": -1.1905749899999982,
+      "trades": 2,
+      "max_drawdown_settled": 1.1905749899999982,
+      "open_positions": 0
+    },
+    "prearmed": {
+      "starting": 25,
+      "ending": 25.960742479999993,
+      "net_profit": 0.9607424799999933,
+      "trades": 4,
+      "max_drawdown_settled": 1.1188800000000008,
+      "open_positions": 0
+    }
+  }
+}

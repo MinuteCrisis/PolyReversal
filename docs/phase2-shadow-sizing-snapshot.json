@@ -1,0 +1,121 @@
+{
+  "daily-budget-shadow": {
+    "watermark": 1797825689.240921,
+    "models": {
+      "control": {
+        "equity": 23.123682249999998,
+        "target_for_sizing": 0.8,
+        "gross_max_shares": 3.5,
+        "five_share_minimum_possible": false
+      },
+      "guarded": {
+        "equity": 24.0631,
+        "target_for_sizing": 0.8,
+        "gross_max_shares": 4.74,
+        "five_share_minimum_possible": false
+      }
+    }
+  },
+  "adaptive-hedge-shadow": {
+    "watermark": 1797825689.2459538,
+    "models": {
+      "control": {
+        "equity": 23.123682249999998,
+        "target_for_sizing": 0.8,
+        "gross_max_shares": 3.5,
+        "five_share_minimum_possible": false
+      },
+      "adaptive": {
+        "equity": 23.288572,
+        "target_for_sizing": 0.97,
+        "gross_max_shares": 3.07,
+        "five_share_minimum_possible": false
+      }
+    }
+  },
+  "prearmed-hedge-shadow": {
+    "watermark": 1797825689.1750515,
+    "models": {
+      "control": {
+        "equity": 23.809425010000002,
+        "target_for_sizing": 0.8,
+        "gross_max_shares": 4.39,
+        "five_share_minimum_possible": false
+      },
+      "prearmed": {
+        "equity": 25.960742479999993,
+        "target_for_sizing": 0.97,
+        "gross_max_shares": 4.14,
+        "five_share_minimum_possible": false
+      }
+    }
+  },
+  "prearmed-budget-shadow": {
+    "watermark": 1797825689.2575223,
+    "models": {
+      "control": {
+        "equity": 23.55958429,
+        "target_for_sizing": 0.8,
+        "gross_max_shares": 4.06,
+        "five_share_minimum_possible": false
+      },
+      "prearmed_budget": {
+        "equity": 24.689830399999998,
+        "target_for_sizing": 0.97,
+        "gross_max_shares": 4.65,
+        "five_share_minimum_possible": false
+      }
+    }
+  },
+  "prearmed-sell-stop-shadow": {
+    "watermark": 1797825689.2600405,
+    "models": {
+      "control": {
+        "equity": 22.80857173,
+        "target_for_sizing": 0.8,
+        "gross_max_shares": 3.1,
+        "five_share_minimum_possible": false
+      },
+      "prearmed_sell_stop": {
+        "equity": 24.57823488,
+        "target_for_sizing": 0.97,
+        "gross_max_shares": 4.52,
+        "five_share_minimum_possible": false
+      }
+    }
+  },
+  "payoff-shadow-v1": {
+    "watermark": 1797786469.363113,
+    "models": {
+      "baseline": {
+        "equity": 24.34836379,
+        "target_for_sizing": 0.97,
+        "gross_max_shares": 3.93,
+        "five_share_minimum_possible": false
+      },
+      "payoff": {
+        "equity": 25.05843864,
+        "target_for_sizing": 0.97,
+        "gross_max_shares": 4.5,
+        "five_share_minimum_possible": false
+      }
+    }
+  },
+  "strategy-forward": {
+    "watermark": 1797825682.7837934,
+    "models": {
+      "baseline": {
+        "equity": 25,
+        "target_for_sizing": 0.97,
+        "gross_max_shares": 5.02,
+        "five_share_minimum_possible": true
+      },
+      "payoff": {
+        "equity": 25,
+        "target_for_sizing": 0.97,
+        "gross_max_shares": 5.02,
+        "five_share_minimum_possible": true
+      }
+    }
+  }
+}

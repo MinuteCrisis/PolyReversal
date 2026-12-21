@@ -1,0 +1,125 @@
+{
+  "status": "evaluated",
+  "as_of": 1797771986.1646,
+  "hours": 24.0,
+  "intervals_per_split": {
+    "training": 12,
+    "validation": 4,
+    "testing": 4
+  },
+  "folds": [
+    {
+      "validation_start": 1797749100.0,
+      "test_start": 1797755400.0,
+      "train": 61,
+      "validation": 22,
+      "test": 23,
+      "threshold": null,
+      "scenarios": {
+        "base": {
+          "baseline_pnl": -1.83531932,
+          "gate_pnl": 0,
+          "delta": 1.83531932,
+          "baseline_trades": 2,
+          "gate_trades": 0
+        },
+        "conservative": {
+          "baseline_pnl": -1.5037741199999992,
+          "gate_pnl": 0,
+          "delta": 1.5037741199999992,
+          "baseline_trades": 2,
+          "gate_trades": 0
+        }
+      }
+    },
+    {
+      "validation_start": 1797755400.0,
+      "test_start": 1797759000.0,
+      "train": 89,
+      "validation": 16,
+      "test": 23,
+      "threshold": null,
+      "scenarios": {
+        "base": {
+          "baseline_pnl": -1.652152319999999,
+          "gate_pnl": 0,
+          "delta": 1.652152319999999,
+          "baseline_trades": 2,
+          "gate_trades": 0
+        },
+        "conservative": {
+          "baseline_pnl": -1.7552383999999996,
+          "gate_pnl": 0,
+          "delta": 1.7552383999999996,
+          "baseline_trades": 2,
+          "gate_trades": 0
+        }
+      }
+    },
+    {
+      "validation_start": 1797759000.0,
+      "test_start": 1797762600.0,
+      "train": 105,
+      "validation": 16,
+      "test": 26,
+      "threshold": null,
+      "scenarios": {
+        "base": {
+          "baseline_pnl": -1.6086196999999984,
+          "gate_pnl": 0,
+          "delta": 1.6086196999999984,
+          "baseline_trades": 4,
+          "gate_trades": 0
+        },
+        "conservative": {
+          "baseline_pnl": -0.919665779999999,
+          "gate_pnl": 0,
+          "delta": 0.919665779999999,
+          "baseline_trades": 3,
+          "gate_trades": 0
+        }
+      }
+    },
+    {
+      "validation_start": 1797762600.0,
+      "test_start": 1797767100.0,
+      "train": 128,
+      "validation": 26,
+      "test": 20,
+      "threshold": 0,
+      "scenarios": {
+        "base": {
+          "baseline_pnl": 1.140909220000001,
+          "gate_pnl": 1.0655849500000016,
+          "delta": -0.07532426999999942,
+          "baseline_trades": 9,
+          "gate_trades": 2
+        },
+        "conservative": {
+          "baseline_pnl": -0.8205347300000057,
+          "gate_pnl": 0.596090880000002,
+          "delta": 1.4166256100000076,
+          "baseline_trades": 4,
+          "gate_trades": 1
+        }
+      }
+    }
+  ],
+  "totals": {
+    "base": {
+      "baseline_pnl": -3.9551821199999964,
+      "gate_pnl": 1.0655849500000016,
+      "delta": 5.020767069999998,
+      "baseline_trades": 17,
+      "gate_trades": 2
+    },
+    "conservative": {
+      "baseline_pnl": -4.9992130300000035,
+      "gate_pnl": 0.596090880000002,
+      "delta": 5.5953039100000055,
+      "baseline_trades": 11,
+      "gate_trades": 1
+    }
+  },
+  "warning": "Each fold starts with $25. Complete eligible markets only, assumed fills, exploratory reused history. Totals sum independent fold P&Ls and do not compound capital."
+}

@@ -1,0 +1,13 @@
+{
+  "signals": 24,
+  "warmup": 10,
+  "eligible": 14,
+  "selected": 0,
+  "filled": 7,
+  "selected_filled": 0,
+  "unfilled": 7,
+  "policy_pnl": 0.0,
+  "take_all_pnl": -4.77639798,
+  "warning": "Isolated simulated signals, not a portfolio balance. Missing reference and incomplete paths excluded.",
+  "warning_detail": "Binance spot proxy and reconstructed opening; receipt times unverified. First signal, fixed .90 pair target, full-fill simulation. Reused history is exploratory."
+}

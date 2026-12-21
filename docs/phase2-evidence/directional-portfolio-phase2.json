@@ -1,0 +1,244 @@
+{
+  "cutoff": 1797824000.0,
+  "evidence": "EXPLORATORY",
+  "strategies": {
+    "probability": {
+      "base": {
+        "starting": 25,
+        "ending_cost_basis": 20.18443851,
+        "realized_pnl": -4.8155614899999994,
+        "closed": 3,
+        "counts": {
+          "signals": 36,
+          "minimum_size": 20,
+          "fills": 3,
+          "risk_rejected": 13
+        },
+        "open_or_censored": 0,
+        "max_cost_basis_drawdown": 4.81556149,
+        "total_fees": 0.12586149,
+        "wins": 0,
+        "profit_factor": 0.0,
+        "capital_utilization": 0.0014745722894217309,
+        "by_coin": {
+          "BTC": -3.3705044499999994,
+          "ETH": -1.44505704
+        },
+        "average_win": null,
+        "average_loss": -1.6051871633333332,
+        "daily_realized": {
+          "2026-12-20": -3.3705044499999994,
+          "2026-12-21": -1.44505704
+        }
+      },
+      "conservative": {
+        "starting": 25,
+        "ending_cost_basis": 19.95472599,
+        "realized_pnl": -5.04527401,
+        "closed": 3,
+        "counts": {
+          "signals": 36,
+          "minimum_size": 20,
+          "fills": 3,
+          "risk_rejected": 13
+        },
+        "open_or_censored": 0,
+        "max_cost_basis_drawdown": 5.04527401,
+        "total_fees": 0.12937400999999998,
+        "wins": 0,
+        "profit_factor": 0.0,
+        "capital_utilization": 0.00154509733048839,
+        "by_coin": {
+          "BTC": -3.61656925,
+          "ETH": -1.42870476
+        },
+        "average_win": null,
+        "average_loss": -1.6817580033333333,
+        "daily_realized": {
+          "2026-12-20": -3.61656925,
+          "2026-12-21": -1.42870476
+        }
+      }
+    },
+    "external_momentum": {
+      "base": {
+        "starting": 25,
+        "ending_cost_basis": 19.587703910000002,
+        "realized_pnl": -5.41229609,
+        "closed": 3,
+        "counts": {
+          "signals": 269,
+          "minimum_size": 230,
+          "fills": 3,
+          "partial": 1,
+          "risk_rejected": 36
+        },
+        "open_or_censored": 0,
+        "max_cost_basis_drawdown": 5.412296089999998,
+        "total_fees": 0.03959609,
+        "wins": 0,
+        "profit_factor": 0.0,
+        "capital_utilization": 0.0016529675424778365,
+        "by_coin": {
+          "BNB": -1.764435,
+          "ETH": -1.85705949,
+          "XRP": -1.7908016
+        },
+        "average_win": null,
+        "average_loss": -1.8040986966666666,
+        "daily_realized": {
+          "2026-12-20": -5.41229609
+        }
+      },
+      "conservative": {
+        "starting": 25,
+        "ending_cost_basis": 19.554950619999996,
+        "realized_pnl": -5.44504938,
+        "closed": 3,
+        "counts": {
+          "signals": 269,
+          "minimum_size": 230,
+          "fills": 3,
+          "risk_rejected": 36
+        },
+        "open_or_censored": 0,
+        "max_cost_basis_drawdown": 5.445049380000004,
+        "total_fees": 0.04024938,
+        "wins": 0,
+        "profit_factor": 0.0,
+        "capital_utilization": 0.001663325122527791,
+        "by_coin": {
+          "BNB": -1.8714096999999998,
+          "ETH": -1.79129856,
+          "XRP": -1.7823411200000003
+        },
+        "average_win": null,
+        "average_loss": -1.81501646,
+        "daily_realized": {
+          "2026-12-20": -5.44504938
+        }
+      }
+    },
+    "external_reversal": {
+      "base": {
+        "starting": 25,
+        "ending_cost_basis": 18.59273232,
+        "realized_pnl": -6.40726768,
+        "closed": 4,
+        "counts": {
+          "signals": 269,
+          "risk_rejected": 96,
+          "minimum_size": 169,
+          "fills": 4
+        },
+        "open_or_censored": 0,
+        "max_cost_basis_drawdown": 6.40726768,
+        "total_fees": 0.16166768,
+        "wins": 0,
+        "profit_factor": 0.0,
+        "capital_utilization": 0.001964636789962335,
+        "by_coin": {
+          "BTC": -3.20547295,
+          "ETH": -3.20179473
+        },
+        "average_win": null,
+        "average_loss": -1.60181692,
+        "daily_realized": {
+          "2026-12-20": -3.5974626900000004,
+          "2026-12-21": -2.80980499
+        }
+      },
+      "conservative": {
+        "starting": 25,
+        "ending_cost_basis": 18.691243049999997,
+        "realized_pnl": -6.308756949999999,
+        "closed": 4,
+        "counts": {
+          "signals": 269,
+          "risk_rejected": 101,
+          "minimum_size": 164,
+          "fills": 4
+        },
+        "open_or_censored": 0,
+        "max_cost_basis_drawdown": 6.308756950000003,
+        "total_fees": 0.15825694999999998,
+        "wins": 0,
+        "profit_factor": 0.0,
+        "capital_utilization": 0.0019362222898005848,
+        "by_coin": {
+          "BTC": -3.0990889,
+          "ETH": -3.20966805
+        },
+        "average_win": null,
+        "average_loss": -1.5771892374999998,
+        "daily_realized": {
+          "2026-12-20": -3.48418494,
+          "2026-12-21": -2.82457201
+        }
+      }
+    },
+    "book_imbalance": {
+      "base": {
+        "starting": 25,
+        "ending_cost_basis": 18.365860729999998,
+        "realized_pnl": -6.63413927,
+        "closed": 4,
+        "counts": {
+          "signals": 290,
+          "minimum_size": 184,
+          "risk_rejected": 100,
+          "unfilled": 2,
+          "fills": 4
+        },
+        "open_or_censored": 0,
+        "max_cost_basis_drawdown": 6.634139270000002,
+        "total_fees": 0.053639269999999996,
+        "wins": 0,
+        "profit_factor": 0.0,
+        "capital_utilization": 0.0020350890136048828,
+        "by_coin": {
+          "SOL": -1.85180268,
+          "DOGE": -1.8658992800000003,
+          "HYPE": -1.3749390000000001,
+          "XRP": -1.54149831
+        },
+        "average_win": null,
+        "average_loss": -1.6585348175,
+        "daily_realized": {
+          "2026-12-20": -3.7177019600000003,
+          "2026-12-21": -2.91643731
+        }
+      },
+      "conservative": {
+        "starting": 25,
+        "ending_cost_basis": 18.923229889999998,
+        "realized_pnl": -6.07677011,
+        "closed": 4,
+        "counts": {
+          "signals": 290,
+          "minimum_size": 182,
+          "risk_rejected": 104,
+          "fills": 4
+        },
+        "open_or_censored": 0,
+        "max_cost_basis_drawdown": 6.076770110000002,
+        "total_fees": 0.04967011,
+        "wins": 0,
+        "profit_factor": 0.0,
+        "capital_utilization": 0.0018637878721649804,
+        "by_coin": {
+          "SOL": -1.9097930400000003,
+          "HYPE": -2.61216128,
+          "XRP": -1.55481579
+        },
+        "average_win": null,
+        "average_loss": -1.5191925275,
+        "daily_realized": {
+          "2026-12-20": -3.53372184,
+          "2026-12-21": -2.54304827
+        }
+      }
+    }
+  },
+  "warning": "Directional hold-to-settlement policies, one signal per market. Binance proxy, sampled IOC depth, 1 cent limit buffer, fees and shared capital. No actual execution or independent validation."
+}

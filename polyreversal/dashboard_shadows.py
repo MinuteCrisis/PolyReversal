@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 REPORTS = ("daily-budget-shadow.json", "adaptive-hedge-shadow.json", "prearmed-hedge-shadow.json",
-           "prearmed-budget-shadow.json", "prearmed-sell-stop-shadow.json")
+           "prearmed-budget-shadow.json", "prearmed-sell-stop-shadow.json", "strategy-forward.json")
 
 
 def read(directory, now, max_age=180):

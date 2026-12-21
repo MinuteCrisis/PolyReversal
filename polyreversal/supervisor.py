@@ -20,7 +20,8 @@ SHADOW_REPORTS = {"daily_budget_shadow": "daily-budget-shadow.json",
                   "adaptive_hedge_shadow": "adaptive-hedge-shadow.json",
                   "prearmed_hedge_shadow": "prearmed-hedge-shadow.json",
                   "prearmed_budget_shadow": "prearmed-budget-shadow.json",
-                  "prearmed_sell_stop_shadow": "prearmed-sell-stop-shadow.json"}
+                  "prearmed_sell_stop_shadow": "prearmed-sell-stop-shadow.json",
+                  "strategy_forward": "strategy-forward.json"}
 
 
 def settings(path):
@@ -80,11 +81,15 @@ def commands(db, port, sequence, reference="binance", research_interval=1800):
                                   "--db", str(db), "--observations", str(db.parent/"ptb-observations.sqlite"),
                                   "--interval", "60", "--recent", "0"]
     for module, filename in SHADOW_REPORTS.items():
+        if module == "strategy_forward" and not (db.parent/"payoff-policy-v1.json").exists():
+            continue
         stem = Path(filename).stem
         result[module] = [sys.executable, "-m", "polyreversal."+module, "--db", str(db),
                           "--state", str(db.parent/(stem+".sqlite")),
                           "--output", str(db.parent.parent/"reports"/filename),
                           "--interval", "60"]
+        if module == "strategy_forward":
+            result[module] += ["--artifact", str(db.parent/"payoff-policy-v1.json")]
     return result
 
 

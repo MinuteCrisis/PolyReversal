@@ -1,0 +1,13 @@
+{
+  "status": "evaluated",
+  "cutoff": 1797756300,
+  "threshold": 25,
+  "test_signals": 43,
+  "censored": 0,
+  "selected": 4,
+  "baseline_pnl": -5.985649939999999,
+  "gated_pnl": -3.0118405499999996,
+  "baseline_per_eligible": -0.13920116139534883,
+  "gated_per_eligible": -0.07004280348837208,
+  "warning": "Fixed exploratory ADX gate, isolated simulated markets. Missing reference data abstains. Incomplete paths are censored; shared capital and actual execution are unverified. No policy is promoted."
+}

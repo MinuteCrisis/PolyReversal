@@ -1,0 +1,25 @@
+{
+  "cutoff": 1797824000.0,
+  "evidence": "EXPLORATORY",
+  "base": {
+    "starting": 25,
+    "ending_cost_basis": 25.0,
+    "realized_pnl": 0,
+    "closed": 0,
+    "counts": {},
+    "open_or_censored": 0,
+    "max_cost_basis_drawdown": 0.0,
+    "daily_realized": {}
+  },
+  "conservative": {
+    "starting": 25,
+    "ending_cost_basis": 25.0,
+    "realized_pnl": 0,
+    "closed": 0,
+    "counts": {},
+    "open_or_censored": 0,
+    "max_cost_basis_drawdown": 0.0,
+    "daily_realized": {}
+  },
+  "warning": "Snapshot IOC estimates, independent legs and cost-basis accounting. Censored execution remains reserved. No queue priority or live fills verified."
+}

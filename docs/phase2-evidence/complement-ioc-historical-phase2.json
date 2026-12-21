@@ -1,0 +1,37 @@
+{
+  "cutoff": 1797824000.0,
+  "evidence": "EXPLORATORY",
+  "base": {
+    "starting": 25,
+    "ending_cost_basis": 24.678125,
+    "realized_pnl": -0.32187500000000036,
+    "closed": 2,
+    "counts": {
+      "signals": 2,
+      "partial_or_single": 2
+    },
+    "open_or_censored": 0,
+    "max_cost_basis_drawdown": 1.0399999999999991,
+    "daily_realized": {
+      "2026-08-22": 0.7181249999999997,
+      "2026-08-24": -1.04
+    }
+  },
+  "conservative": {
+    "starting": 25,
+    "ending_cost_basis": 25.718125,
+    "realized_pnl": 0.7181249999999997,
+    "closed": 1,
+    "counts": {
+      "signals": 2,
+      "partial_or_single": 1,
+      "unfilled": 1
+    },
+    "open_or_censored": 0,
+    "max_cost_basis_drawdown": 0.0,
+    "daily_realized": {
+      "2026-08-22": 0.7181249999999997
+    }
+  },
+  "warning": "Snapshot IOC estimates, independent legs and cost-basis accounting. Censored execution remains reserved. No queue priority or live fills verified."
+}

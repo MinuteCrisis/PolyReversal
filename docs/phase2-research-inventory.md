@@ -1,0 +1,186 @@
+# Research and implementation inventory
+
+Each linked note retains its original assumptions, results and reproduction commands. The phase-two comparison maps the evaluated strategy families to these notes.
+
+## Existing notes
+
+- [Accelerated historical validation](accelerated-campaign.md)
+- [Adaptive hedge target](adaptive-hedge.md)
+- [Adverse execution sensitivity](adverse-stress.md)
+- [Order-book barrier experiment](book-barrier-gate.md)
+- [Portfolio capacity study](capacity-study.md)
+- [Capital release audit](capital-release-audit.md)
+- [Historical path gaps and simulated P&L](coverage-pnl-audit.md)
+- [Experimental daily exposure budget](daily-exposure-budget.md)
+- [Daily loss exposure audit](daily-risk-audit.md)
+- [DeepSeek English follow-up](deepseek-english-followup.md)
+- [DeepSeek review follow-up](deepseek-review.md)
+- [DeepSeek source review](deepseek-source-review.md)
+- [Entry threshold experiment](entry-rule-experiment.md)
+- [First-entry stopping experiment](entry-stopping.md)
+- [Exit grid study](exit-grid-study.md)
+- [Exit state study](exit-state-study.md)
+- [Exposure-cap portfolio experiment](exposure-cap-experiment.md)
+- [Comparing frozen candidates](family-evidence.md)
+- [Paper fee precision audit](fee-precision-audit.md)
+- [Fee sensitivity](fee-sensitivity.md)
+- [Prospective prearmed execution validation](forward-stress-gate.md)
+- [BTC and ETH archive research](gensx-research.md)
+- [Grid-constrained research replay](grid-replay.md)
+- [Hedge latency comparison](hedge-latency.md)
+- [Hedge-stage exit sensitivity](hedge-stage-review.md)
+- [Hedge window experiment](hedge-window-experiment.md)
+- [Hindsight benchmark](hindsight-benchmark.md)
+- [Historical portfolio results](historical-aliplayer-results.md)
+- [Historical portfolio results](historical-combined-results.md)
+- [Accelerated historical screening](historical-research.md)
+- [Historical portfolio results](historical-validation-report.md)
+- [Cross-asset lead/lag experiment](lead-lag.md)
+- [Live-data shadow test, 20 December 2026](live-validation-2026-12-20.md)
+- [Local paper bot](local-bot.md)
+- [Loss postmortems](loss-postmortems.md)
+- [Loss-probability research](loss-probability-research.md)
+- [Loss-risk gate research](loss-risk-gate.md)
+- [Passive queue research](maker-queue.md)
+- [Cross-market ranking](market-rank-study.md)
+- [Neighbour return experiment](neighbour-return.md)
+- [Direct net-return regression](net-return-regression.md)
+- [Complementary quote audit](pair-quote-audit.md)
+- [Single-leg recovery study](pair-recovery-study.md)
+- [Pair-target comparison](pair-target-study.md)
+- [Paper execution ledger](paper-ledger.md)
+- [Optional Paperclip coordination](paperclip.md)
+- [Parallel local research](parallel-research.md)
+- [Payoff gate research](payoff-gate-study.md)
+- [Stage-by-stage paper verification](pipeline-audit.md)
+- [Original strategy parameter grid](plan-grid.md)
+- [Reference feed](polybolt.md)
+- [PolyOrderbooks 15-minute historical import](polyorderbooks-import.md)
+- [Prearmed hedge with daily exposure budget](prearmed-budget.md)
+- [Prearmed entry calibration](prearmed-entry-calibration.md)
+- [Prearmed hedge experiment](prearmed-hedge.md)
+- [Prearmed sell-stop candidate](prearmed-sell-stop.md)
+- [Paper product handover](product-handover.md)
+- [PolyReversal project goal](project-goal.md)
+- [Public price endpoint research](ptb-observer.md)
+- [Public trade capture](public-trades.md)
+- [Public-print capture and passive hedge probes](queue-probe.md)
+- [Local readiness checks](readiness.md)
+- [Rebound entry experiment](rebound-entry.md)
+- [Reference price audit](reference-audit.md)
+- [External repository review](repository-review.md)
+- [Research checkpoint](research-checkpoint.md)
+- [Reversal graph audit](reversal-graph-audit.md)
+- [Reversal prediction research](reversal-predictor.md)
+- [Portfolio risk diagnostics](risk-metrics.md)
+- [Sequential reversal research](sequential-reversal-research.md)
+- [Settlement-value hedge experiment](settlement-value-hedge.md)
+- [Paper execution stress](shadow-execution-stress.md)
+- [Finite-horizon stopping research](stopping-dp.md)
+- [Future strategy research plan](strategy-research-plan.md)
+- [Hedge target selection](target-selection.md)
+- [Targeted validation follow-up](targeted-validation.md)
+- [Reference indicators and trend study](technical-indicators.md)
+- [TWAP forecast research](twap-forecast.md)
+- [Walk-forward policy research](walkforward.md)
+
+## Implemented research modules
+
+The modules below contain the existing replay, scoring and research implementations. The paper application owns execution and risk accounting.
+
+- [adaptive_hedge_replay](../polyreversal/adaptive_hedge_replay.py) — Evaluate a predeclared time-dependent hedge target on portfolio archives.
+- [adaptive_hedge_shadow](../polyreversal/adaptive_hedge_shadow.py) — Persistent paper comparison for the time-dependent hedge target.
+- [adaptive_hedge_simulator](../polyreversal/adaptive_hedge_simulator.py) — Experimental time-dependent hedge target, separate from the frozen replay.
+- [allocation_research](../polyreversal/allocation_research.py) — Compare bounded adaptive sizing on chronological portfolios.
+- [book_barrier_gate](../polyreversal/book_barrier_gate.py) — Causal order-book barrier probability research for sequential hedging.
+- [buffered_entry_research](../polyreversal/buffered_entry_research.py) — Research fork with a capped, fee-aware entry price buffer.
+- [calibration_audit](../polyreversal/calibration_audit.py) — Read-only calibration and temporal audit of a frozen sequence artifact.
+- [capacity_study](../polyreversal/capacity_study.py) — Audit blocked candidates and compare portfolio capacity settings.
+- [capital_release_audit](../polyreversal/capital_release_audit.py) — Read-only sensitivity of cash availability to delayed complete-set merges.
+- [complement_ioc_study](../polyreversal/complement_ioc_study.py) — Non-atomic complementary IOC paper replay with a shared $25 cash ledger.
+- [coverage_pnl_audit](../polyreversal/coverage_pnl_audit.py) — Measure how simulated returns vary with retrospective book-path gaps.
+- [daily_budget_shadow](../polyreversal/daily_budget_shadow.py) — Persistent, read-only-source paper comparison for the daily exposure guard.
+- [daily_research_report](../polyreversal/daily_research_report.py) — Read-only daily paper performance and data-quality report.
+- [daily_risk_audit](../polyreversal/daily_risk_audit.py) — Audit potential daily-loss overshoot from concurrent paper positions.
+- [dashboard_shadows](../polyreversal/dashboard_shadows.py) — Read compact paper-shadow reports for the local dashboard.
+- [delayed_merge_research](../polyreversal/delayed_merge_research.py) — Research fork of prearmed replay with delayed complete-set release.
+- [entry_condition_audit](../polyreversal/entry_condition_audit.py) — Compare fixed entry-time conditions on a chronological holdout.
+- [entry_gap_audit](../polyreversal/entry_gap_audit.py) — Compare causal entry-time hedge gaps for closed paper shadow trades.
+- [entry_portfolio_study](../polyreversal/entry_portfolio_study.py) — Validate the calibrated entry gate with shared paper capital.
+- [entry_price_study](../polyreversal/entry_price_study.py) — Compare fixed first-leg price ceilings in chronological portfolio blocks.
+- [entry_stopping](../polyreversal/entry_stopping.py) — Offline fitted optimal stopping for the first leg of a reversal trade.
+- [ev_gate](../polyreversal/ev_gate.py) — A time-decayed, conservative gate based on settled per-asset returns.
+- [ev_research](../polyreversal/ev_research.py) — Fit expected net P&L directly on chronological candidate records.
+- [exit_grid_study](../polyreversal/exit_grid_study.py) — Compare prearmed portfolio exits on chronological research blocks.
+- [exit_state_study](../polyreversal/exit_state_study.py) — Compare hierarchical exit policies on chronological simulated first-leg paths.
+- [fee_precision_audit](../polyreversal/fee_precision_audit.py) — Compare paper fees with documented precision under two match groupings.
+- [fill_persistence_audit](../polyreversal/fill_persistence_audit.py) — Measure quote persistence after simulated hedge fills.
+- [forward_gate](../polyreversal/forward_gate.py) — Freeze a paper policy and assess a fixed future validation window.
+- [forward_stress_gate](../polyreversal/forward_stress_gate.py) — Supplement frozen shadow validation with execution stress and strict coverage.
+- [gate_research](../polyreversal/gate_research.py) — Evaluate a decayed realized-return gate without changing the running bot.
+- [grid_replay](../polyreversal/grid_replay.py) — Research replay with explicit order-grid constraints.
+- [hedge_latency_audit](../polyreversal/hedge_latency_audit.py) — Measure quote persistence after simulated prearmed hedge fills.
+- [hedge_latency_study](../polyreversal/hedge_latency_study.py) — Compare standing hedge assumptions with reactive order latency.
+- [hedge_path_audit](../polyreversal/hedge_path_audit.py) — Attribute the prearmed hedge stage using recorded books and actual entry fills.
+- [hedge_target_study](../polyreversal/hedge_target_study.py) — Compare predeclared hedge ceilings on matched chronological portfolios.
+- [historical_candidate_audit](../polyreversal/historical_candidate_audit.py) — Audit hindsight pair-quote candidates against causal prearmed decisions.
+- [lag_imbalance_study](../polyreversal/lag_imbalance_study.py) — Fixed-time exploratory lag and book-imbalance markouts on recorded books.
+- [lifecycle_audit](../polyreversal/lifecycle_audit.py) — Check persisted paper positions, report and event journal after restart.
+- [loss_probability_research](../polyreversal/loss_probability_research.py) — Chronological loss-probability gate research on first-entry signals.
+- [loss_risk_gate](../polyreversal/loss_risk_gate.py) — Causal, conservative loss-risk gate for first-entry research.
+- [market_rank_study](../polyreversal/market_rank_study.py) — Compare causal cross-market entry rankings under shared paper capital.
+- [merge_delay_study](../polyreversal/merge_delay_study.py) — Compare portfolio decisions under hypothetical merge confirmation delays.
+- [opportunity_audit](../polyreversal/opportunity_audit.py) — Audit first eligible signals, including unfilled entries and failed hedges.
+- [pair_quote_audit](../polyreversal/pair_quote_audit.py) — Measure fee-adjusted complementary book quotes with delayed rechecks.
+- [pair_recovery_study](../polyreversal/pair_recovery_study.py) — Compare recovery policies after independently submitted pair FOKs diverge.
+- [pair_target_study](../polyreversal/pair_target_study.py) — Predeclared fee-inclusive pair target comparison on identical recorded books.
+- [partial_hedge_audit](../polyreversal/partial_hedge_audit.py) — Reconstruct remaining hedge quantity from recorded paper fills.
+- [passage_calibration](../polyreversal/passage_calibration.py) — Causal calibration of first-passage probabilities on first signals.
+- [path_shape_study](../polyreversal/path_shape_study.py) — Chronological comparison of price-path shape and static book features.
+- [payoff_forward_audit](../polyreversal/payoff_forward_audit.py) — Read-only stage audit of the frozen payoff paper shadow.
+- [payoff_gate_study](../polyreversal/payoff_gate_study.py) — Evaluate a shrinkage estimate of net payoff on chronological prearmed signals.
+- [payoff_shadow](../polyreversal/payoff_shadow.py) — Frozen payoff policy versus prearmed baseline on new paper observations.
+- [payoff_walkforward](../polyreversal/payoff_walkforward.py) — Evaluate payoff gates on successive, purged chronological portfolio blocks.
+- [pipeline_audit](../polyreversal/pipeline_audit.py) — Independent, read-only checks of paper trading stages.
+- [prearmed_budget_shadow](../polyreversal/prearmed_budget_shadow.py) — Persistent isolated paper comparison for prearmed hedges with a daily budget.
+- [prearmed_budget_simulator](../polyreversal/prearmed_budget_simulator.py) — Experimental scheduled hedge limits assumed resting after placement latency.
+- [prearmed_budget_study](../polyreversal/prearmed_budget_study.py) — Compare prearmed and budget policies on identical historical portfolio blocks.
+- [prearmed_entry_calibration](../polyreversal/prearmed_entry_calibration.py) — Chronological first-entry calibration using prearmed paper outcomes.
+- [prearmed_hedge_replay](../polyreversal/prearmed_hedge_replay.py) — Compare pre-positioned hedge limits with delayed crossing orders.
+- [prearmed_hedge_shadow](../polyreversal/prearmed_hedge_shadow.py) — Persistent paper comparison for pre-positioned hedge limits.
+- [prearmed_hedge_simulator](../polyreversal/prearmed_hedge_simulator.py) — Experimental scheduled hedge limits assumed resting after placement latency.
+- [prearmed_sell_stop_shadow](../polyreversal/prearmed_sell_stop_shadow.py) — Persistent paper comparison for the sell-stop candidate.
+- [predictor](../polyreversal/predictor.py) — Train and evaluate a reversal predictor using resolved, recorded books.
+- [predictor_data](../polyreversal/predictor_data.py) — Collect public books for reversal research without submitting orders.
+- [predictor_monitor](../polyreversal/predictor_monitor.py) — Periodically audit and train on settled public-data signals.
+- [predictor_replay](../polyreversal/predictor_replay.py) — Compare an experimental predictor with the baseline on its held-out period.
+- [redemption_delay_audit](../polyreversal/redemption_delay_audit.py) — Check whether paper purchases remain cash-feasible with delayed pair redemption.
+- [reference_audit](../polyreversal/reference_audit.py) — Audit Binance spot and reconstructed TWAP as settlement proxies.
+- [reference_entry_study](../polyreversal/reference_entry_study.py) — Chronological test of reference-price agreement at the first entry signal.
+- [research](../polyreversal/research.py) — Illustrative IID daily bootstrap; ignores intraday ruin and regime changes.
+- [research_cycle](../polyreversal/research_cycle.py) — Repeat read-only, causal opportunity research as fresh books arrive.
+- [retry_entry_research](../polyreversal/retry_entry_research.py) — Research fork: permit one delayed retry after an unfilled first entry.
+- [retry_entry_shadow](../polyreversal/retry_entry_shadow.py) — Forward-only paper comparison for a single delayed entry retry.
+- [retry_entry_study](../polyreversal/retry_entry_study.py) — Compare a single delayed entry retry with the frozen paper baseline.
+- [reversal_graph_audit](../polyreversal/reversal_graph_audit.py) — Hindsight graph diagnostics for sequential complementary purchases.
+- [reversal_research](../polyreversal/reversal_research.py) — Compare direct and conditional reversal classifiers on chronological books.
+- [risk_budget_replay](../polyreversal/risk_budget_replay.py) — Compare the experimental daily exposure guard against the frozen simulator.
+- [risk_budget_simulator](../polyreversal/risk_budget_simulator.py) — Experimental simulator with a daily worst-case exposure budget.
+- [risk_exit_study](../polyreversal/risk_exit_study.py) — Compare causal risk exits on matched prearmed-budget portfolios.
+- [sequence_audit](../polyreversal/sequence_audit.py) — Explain recorded candidate outcomes without treating hindsight as a policy.
+- [sequential_research](../polyreversal/sequential_research.py) — Causal, market-grouped research for waiting for a better reversal entry.
+- [shadow_breakdown](../polyreversal/shadow_breakdown.py) — Read-only realized P&L attribution for persistent paper shadows.
+- [shadow_fill_audit](../polyreversal/shadow_fill_audit.py) — Check paper fills against the recorded books at their execution timestamps.
+- [shadow_forward](../polyreversal/shadow_forward.py) — Frozen forward validation for experimental paper policies.
+- [shadow_loss_audit](../polyreversal/shadow_loss_audit.py) — Inspect all closed losses in the persistent daily-budget paper shadow.
+- [shadow_stress](../polyreversal/shadow_stress.py) — Replay a frozen paper shadow window under fixed execution stresses.
+- [shared_depth_audit](../polyreversal/shared_depth_audit.py) — Detect duplicated displayed liquidity across paper fills at one timestamp.
+- [simulator](../polyreversal/simulator.py) — Snapshot replay. Orders execute only on a later eligible observation.
+- [simultaneous_pair_study](../polyreversal/simultaneous_pair_study.py) — Isolated research on simultaneous complementary-token purchases.
+- [sizing_audit](../polyreversal/sizing_audit.py) — Verify recorded paper positions against their entry-time capital limits.
+- [stopping_dp](../polyreversal/stopping_dp.py) — Finite-horizon fitted stopping policy for an already acquired first leg.
+- [tree_research](../polyreversal/tree_research.py) — Compare nonlinear models on the fixed chronological archive split.
+- [trend_gate_study](../polyreversal/trend_gate_study.py) — Test a fixed causal ADX entry gate on recorded first signals.
+- [twap_entry_study](../polyreversal/twap_entry_study.py) — Exploratory first-signal return gating using a TWAP proxy forecast.
+- [twap_forecast](../polyreversal/twap_forecast.py) — Causal log-price diffusion approximation for a trailing TWAP at expiry.
+- [walkforward](../polyreversal/walkforward.py) — Chronological policy selection with independently settled fold portfolios.

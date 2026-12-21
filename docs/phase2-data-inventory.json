@@ -1,0 +1,89 @@
+[
+  {
+    "path": "data/historical-gensx.sqlite",
+    "cutoff": 1797824000.0,
+    "markets": 2318,
+    "resolved": 2318,
+    "chainlink_twap_rule_labels": 0,
+    "market_start_min": 1786012200,
+    "market_end_max": 1787055300,
+    "market_start_dates": 13,
+    "snapshots": 380591,
+    "snapshot_min": 1786012987.153,
+    "snapshot_max": 1787055258.259,
+    "references": [],
+    "receipt_rows": null,
+    "independent_days_verified": 0
+  },
+  {
+    "path": "data/historical-polyorderbooks-15m.sqlite",
+    "cutoff": 1797824000.0,
+    "markets": 265,
+    "resolved": 265,
+    "chainlink_twap_rule_labels": 0,
+    "market_start_min": 1787271300.0,
+    "market_end_max": 1787574600.0,
+    "market_start_dates": 4,
+    "snapshots": 109273,
+    "snapshot_min": 1787271313.0,
+    "snapshot_max": 1787574599.0,
+    "references": [],
+    "receipt_rows": null,
+    "independent_days_verified": 0
+  },
+  {
+    "path": "data/historical-marketlens-crosschecked.sqlite",
+    "cutoff": 1797824000.0,
+    "markets": 96,
+    "resolved": 96,
+    "chainlink_twap_rule_labels": 0,
+    "market_start_min": 1781481600.0,
+    "market_end_max": 1781568000.0,
+    "market_start_dates": 1,
+    "snapshots": 38329,
+    "snapshot_min": 1781481600.0,
+    "snapshot_max": 1781567946.0,
+    "references": [],
+    "receipt_rows": null,
+    "independent_days_verified": 0
+  },
+  {
+    "path": "data/historical-kresmion-btc-mirrored.sqlite",
+    "cutoff": 1797824000.0,
+    "markets": 3092,
+    "resolved": 3092,
+    "chainlink_twap_rule_labels": 0,
+    "market_start_min": 1773496800.0,
+    "market_end_max": 1777132800.0,
+    "market_start_dates": 34,
+    "snapshots": 42933,
+    "snapshot_min": 1773497744.0,
+    "snapshot_max": 1777131690.0,
+    "references": [],
+    "receipt_rows": null,
+    "independent_days_verified": 0
+  },
+  {
+    "path": "data/predictor-live.sqlite",
+    "cutoff": 1797824000.0,
+    "markets": 403,
+    "resolved": 403,
+    "chainlink_twap_rule_labels": 403,
+    "market_start_min": 1797736500,
+    "market_end_max": 1797823800,
+    "market_start_dates": 2,
+    "snapshots": 164991,
+    "snapshot_min": 1797737180.9450407,
+    "snapshot_max": 1797823998.933536,
+    "references": [
+      {
+        "source": "binance_spot",
+        "count": 142945,
+        "first": 1797737178.62,
+        "last": 1797823999.762
+      }
+    ],
+    "receipt_rows": 76062,
+    "independent_days_verified": 0
+  }
+]
