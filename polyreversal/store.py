@@ -6,9 +6,15 @@ from .models import Snapshot
 
 
 class Store:
-    def __init__(self, path):
+    def __init__(self, path, readonly=False):
+        if readonly:
+            self.db = sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro", uri=True, timeout=5)
+            return
         Path(path).parent.mkdir(parents=True, exist_ok=True)
-        self.db = sqlite3.connect(path)
+        # Multiple paper workers share the WAL database. Wait for short writers
+        # instead of interrupting a portfolio on transient contention.
+        self.db = sqlite3.connect(path, timeout=30)
+        self.db.execute("PRAGMA busy_timeout=30000")
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.executescript("""
         CREATE TABLE IF NOT EXISTS markets (id TEXT PRIMARY KEY, payload TEXT NOT NULL, outcome TEXT);

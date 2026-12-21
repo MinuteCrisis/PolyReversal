@@ -12,6 +12,9 @@ small{color:#a9bac9}canvas{width:100%;height:160px}
 </style>
 <h1>PolyReversal</h1><small>Local paper trading · Simulated fills</small>
 <div class="grid" id="metrics"></div>
+<section><h2>Capital and system health</h2><div class="grid" id="health"></div><small id="marknote"></small></section>
+<section><h2>Open positions</h2><table><thead><tr><th>Market</th><th>Side</th><th>State</th><th>Shares</th><th>Reserved</th></tr></thead><tbody id="positions"></tbody></table></section>
+<section><h2>Execution and risk</h2><p id="risk"></p><p id="reject"></p></section>
 <section><h2>Portfolio comparison</h2><table><thead><tr><th>Policy</th><th>Equity</th><th>P&amp;L</th><th>Pairs</th><th>Drawdown</th></tr></thead><tbody id="models"></tbody></table><canvas id="curve"></canvas></section>
 <section><h2>Paper shadow portfolios</h2><small>Independent $25 portfolios. Equity carries open positions at cost. Start times differ.</small>
 <table><thead><tr><th>Policy</th><th>Equity</th><th>Net P&amp;L</th><th>Closed</th><th>Open</th><th>Data age</th></tr></thead><tbody id="shadows"></tbody></table></section>
@@ -27,12 +30,27 @@ function table(id,rows){document.querySelector(id).replaceChildren(...rows.map(v
 function curve(points,start){let c=document.querySelector('#curve'),w=c.width=c.clientWidth,h=c.height=160,g=c.getContext('2d');g.clearRect(0,0,w,h);if(!points.length)return;let vals=[start,...points.map(p=>p[1])],lo=Math.min(...vals)-.1,hi=Math.max(...vals)+.1;g.strokeStyle='#74e0c1';g.lineWidth=2;g.beginPath();vals.forEach((v,i)=>{let x=8+i*(w-16)/Math.max(1,vals.length-1),y=h-8-(v-lo)/(hi-lo)*(h-16);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}
 async function refresh(){try{
 let r=await fetch('/api/status'),d=await r.json(),p=d.paper;
+let h=d.health||{};
+document.querySelector('#health').replaceChildren(...[
+['Cash',h.cash==null?'—':money(h.cash)],['Reserved',money(h.reserved)],
+['Available',h.available_after_reserves==null?'—':money(h.available_after_reserves)],
+['Realized P&L',money(h.realized_pnl)],['Unrealized estimate',h.unrealized_pnl==null?'Unavailable':money(h.unrealized_pnl)],
+['Active markets',h.active_markets??'—'],['Database',h.database||'Unknown'],
+['Bot',d.bot_status||'Unknown'],['Latest snapshot',h.latest_snapshot?new Date(h.latest_snapshot*1000).toISOString():'Unknown'],
+['Collector heartbeat',h.collector_heartbeat_age==null?'Unknown':Math.round(h.collector_heartbeat_age)+'s'],
+['Bot heartbeat',h.bot_heartbeat_age==null?'Unknown':Math.round(h.bot_heartbeat_age)+'s']
+].map(([k,v])=>{let a=document.createElement('article'),s=document.createElement('strong');a.textContent=k;s.textContent=v;a.append(s);return a}));
+document.querySelector('#marknote').textContent=h.unrealized_note||'';
+table('#positions',(p?.open_positions||[]).map(x=>[x.market,x.side,x.state,x.qty,money(x.reserved)]));
+let ts=p?.trade_details||[],wins=ts.filter(t=>t.pnl>0).length;
+document.querySelector('#risk').textContent='Win rate '+pct(ts.length?wins/ts.length:0)+' · Drawdown '+money(p?.max_drawdown_settled)+' · Completed hedges '+ts.filter(t=>t.completed_pair).length+' · Failed hedges '+ts.filter(t=>!t.completed_pair).length;
+document.querySelector('#reject').textContent='Scanner candidates: '+(d.scanner||[]).filter(x=>x.status==='candidate').length+' · Rejected-order reasons are not persisted for the baseline.';
 document.querySelector('#metrics').replaceChildren(...[['Mode',d.stop?'Stopped':'Paper'],['Equity',p?money(p.ending):'—'],['Net P&L',p?money(p.net_profit):'—'],['Open positions',p?.open_positions?.length||0],['Feed age',d.feed_age==null?'—':Math.round(d.feed_age)+'s']].map(([k,v])=>{let a=document.createElement('article'),s=document.createElement('strong');a.textContent=k;s.textContent=v;a.append(s);return a}));
 table('#models',Object.entries(d.models||{}).map(([k,v])=>[k,money(v.ending),money(v.net_profit),pct(v.hedge_completion_rate),money(v.max_drawdown_settled)]));
 table('#shadows',Object.entries(d.paper_shadows||{}).flatMap(([name,s])=>s.models?
 Object.entries(s.models).map(([k,v])=>[name+' / '+k,money(v.ending),money(v.net_profit),v.trades,v.open_positions,(s.stale?'Stale · ':'')+s.age_seconds+'s']):
 [[name,'—','—','—','—','Unavailable']]));
-table('#scan',(d.scanner||[]).map(s=>[s.coin,s.asks.UP==null?'—':money(s.asks.UP),s.asks.DOWN==null?'—':money(s.asks.DOWN),pct(s.score),s.status]));
+table('#scan',(d.scanner||[]).map(s=>[s.coin,s.asks.UP==null?'—':money(s.asks.UP),s.asks.DOWN==null?'—':money(s.asks.DOWN),pct(s.score),s.screening_reason||s.status]));
 table('#trades',(p?.trade_details||[]).slice(-30).reverse().map(t=>[t.coin,t.side,t.reason,money(t.pnl)]));curve(p?.equity||[],p?.starting||25);
 document.querySelector('#timelines').replaceChildren(...(p?.trade_details||[]).slice(-20).reverse().map(t=>{
 let d=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('p');

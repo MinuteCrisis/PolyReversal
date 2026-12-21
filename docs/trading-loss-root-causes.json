@@ -1,0 +1,307 @@
+{
+  "records": [
+    {
+      "market": "0x01596848bea359a622b17a0d3cf5492f36000000000000000000000000000000",
+      "coin": "DOGE",
+      "side": "DOWN",
+      "decision_ts": 1797754158.3591993,
+      "entry_ask": 0.11,
+      "fills": [],
+      "entry_cost": 0.626589,
+      "quantity": 6.21,
+      "hedge_target": 0.696988042890106,
+      "observed_opposite_min": 0.9,
+      "quote_count": 104,
+      "quotes_at_target": [],
+      "opposite_first_last": [
+        [
+          1797754160.388796,
+          0.92
+        ],
+        [
+          1797754388.7531905,
+          0.999
+        ]
+      ],
+      "outcome": "UP",
+      "timeline": [
+        {
+          "ts": 1797754158.3591993,
+          "state": "FIRST_ORDER_PENDING"
+        },
+        {
+          "ts": 1797754160.388796,
+          "state": "WAITING_FOR_REVERSAL"
+        },
+        {
+          "ts": 1797754460.8342595,
+          "state": "HOLD_TO_SETTLEMENT"
+        },
+        {
+          "ts": 1797754560.0,
+          "state": "COMPLETED"
+        }
+      ],
+      "pnl": -0.626589,
+      "reason": "settlement"
+    },
+    {
+      "market": "0x017658ecd11ee2086e186caf18fd512348000000000000000000000000000000",
+      "coin": "HYPE",
+      "side": "DOWN",
+      "decision_ts": 1797754158.3591993,
+      "entry_ask": 0.03,
+      "fills": [],
+      "entry_cost": 0.18810711,
+      "quantity": 6.21,
+      "hedge_target": 0.767926847958293,
+      "observed_opposite_min": 0.975,
+      "quote_count": 121,
+      "quotes_at_target": [],
+      "opposite_first_last": [
+        [
+          1797754160.388796,
+          0.979
+        ],
+        [
+          1797754405.3918493,
+          0.999
+        ]
+      ],
+      "outcome": "UP",
+      "timeline": [
+        {
+          "ts": 1797754158.3591993,
+          "state": "FIRST_ORDER_PENDING"
+        },
+        {
+          "ts": 1797754160.388796,
+          "state": "WAITING_FOR_REVERSAL"
+        },
+        {
+          "ts": 1797754460.8342595,
+          "state": "HOLD_TO_SETTLEMENT"
+        },
+        {
+          "ts": 1797754560.0,
+          "state": "COMPLETED"
+        }
+      ],
+      "pnl": -0.18810711,
+      "reason": "settlement"
+    },
+    {
+      "market": "0x01b0ce334c7a572326c4766984957cb5bd000000000000000000000000000000",
+      "coin": "DOGE",
+      "side": "UP",
+      "decision_ts": 1797754637.1107163,
+      "entry_ask": 0.19,
+      "fills": [],
+      "entry_cost": 1.028466,
+      "quantity": 6.0,
+      "hedge_target": 0.626248386550824,
+      "observed_opposite_min": 0.8,
+      "quote_count": 150,
+      "quotes_at_target": [],
+      "opposite_first_last": [
+        [
+          1797754639.1130683,
+          0.85
+        ],
+        [
+          1797754938.6066806,
+          0.99
+        ]
+      ],
+      "outcome": "DOWN",
+      "timeline": [
+        {
+          "ts": 1797754637.1107163,
+          "state": "FIRST_ORDER_PENDING"
+        },
+        {
+          "ts": 1797754639.1130683,
+          "state": "WAITING_FOR_REVERSAL"
+        },
+        {
+          "ts": 1797754940.6068375,
+          "state": "HOLD_TO_SETTLEMENT"
+        },
+        {
+          "ts": 1797755460.0,
+          "state": "COMPLETED"
+        }
+      ],
+      "pnl": -1.028466,
+      "reason": "settlement"
+    },
+    {
+      "market": "0x0157036a2d7919e338800c3fc6797d020d000000000000000000000000000000",
+      "coin": "SOL",
+      "side": "UP",
+      "decision_ts": 1797754641.1202922,
+      "entry_ask": 0.19,
+      "fills": [],
+      "entry_cost": 1.149234,
+      "quantity": 6.0,
+      "hedge_target": 0.6060735159076391,
+      "observed_opposite_min": 0.82,
+      "quote_count": 150,
+      "quotes_at_target": [],
+      "opposite_first_last": [
+        [
+          1797754643.1228864,
+          0.82
+        ],
+        [
+          1797754942.6987758,
+          0.996
+        ]
+      ],
+      "outcome": "DOWN",
+      "timeline": [
+        {
+          "ts": 1797754641.1202922,
+          "state": "FIRST_ORDER_PENDING"
+        },
+        {
+          "ts": 1797754643.1228864,
+          "state": "WAITING_FOR_REVERSAL"
+        },
+        {
+          "ts": 1797754944.7070544,
+          "state": "HOLD_TO_SETTLEMENT"
+        },
+        {
+          "ts": 1797755460.0,
+          "state": "COMPLETED"
+        }
+      ],
+      "pnl": -1.149234,
+      "reason": "settlement"
+    },
+    {
+      "market": "0x01c1cb1402a59dd1c65256cb060736bd8c000000000000000000000000000000",
+      "coin": "HYPE",
+      "side": "DOWN",
+      "decision_ts": 1797822163.3265371,
+      "entry_ask": 0.19,
+      "fills": [
+        {
+          "ts": 1797822165.3307524,
+          "action": "buy",
+          "side": "DOWN",
+          "leg": "entry",
+          "quantity": 5.46,
+          "notional": 0.8736,
+          "fee": 0.00733824,
+          "levels": [
+            [
+              0.16,
+              5.46
+            ]
+          ]
+        }
+      ],
+      "entry_cost": 0.8809382400000001,
+      "quantity": 5.46,
+      "hedge_target": 0.6363418911126634,
+      "observed_opposite_min": 0.86,
+      "quote_count": 149,
+      "quotes_at_target": [],
+      "opposite_first_last": [
+        [
+          1797822165.3307524,
+          0.87
+        ],
+        [
+          1797822464.2077367,
+          0.977
+        ]
+      ],
+      "outcome": "UP",
+      "timeline": [
+        {
+          "ts": 1797822163.3265371,
+          "state": "FIRST_ORDER_PENDING"
+        },
+        {
+          "ts": 1797822165.3307524,
+          "state": "WAITING_FOR_REVERSAL"
+        },
+        {
+          "ts": 1797822466.2236469,
+          "state": "HOLD_TO_SETTLEMENT"
+        },
+        {
+          "ts": 1797822960.0,
+          "state": "COMPLETED"
+        }
+      ],
+      "pnl": -0.8809382400000001,
+      "reason": "settlement"
+    },
+    {
+      "market": "0x01276a724cd0b1ec4bd6dc77fbff8fe341000000000000000000000000000000",
+      "coin": "SOL",
+      "side": "DOWN",
+      "decision_ts": 1797822177.3840573,
+      "entry_ask": 0.2,
+      "fills": [
+        {
+          "ts": 1797822179.3959126,
+          "action": "buy",
+          "side": "DOWN",
+          "leg": "entry",
+          "quantity": 5.46,
+          "notional": 1.092,
+          "fee": 0.008736,
+          "levels": [
+            [
+              0.2,
+              5.46
+            ]
+          ]
+        }
+      ],
+      "entry_cost": 1.1007360000000002,
+      "quantity": 5.46,
+      "hedge_target": 0.5959921449185206,
+      "observed_opposite_min": 0.81,
+      "quote_count": 149,
+      "quotes_at_target": [],
+      "opposite_first_last": [
+        [
+          1797822179.3959126,
+          0.81
+        ],
+        [
+          1797822478.273738,
+          0.95
+        ]
+      ],
+      "outcome": "UP",
+      "timeline": [
+        {
+          "ts": 1797822177.3840573,
+          "state": "FIRST_ORDER_PENDING"
+        },
+        {
+          "ts": 1797822179.3959126,
+          "state": "WAITING_FOR_REVERSAL"
+        },
+        {
+          "ts": 1797822480.3003714,
+          "state": "HOLD_TO_SETTLEMENT"
+        },
+        {
+          "ts": 1797822960.0,
+          "state": "COMPLETED"
+        }
+      ],
+      "pnl": -1.1007360000000002,
+      "reason": "settlement"
+    }
+  ],
+  "warning": "Observed quotes can miss crossings in gaps. Target touches alone do not prove fills."
+}
