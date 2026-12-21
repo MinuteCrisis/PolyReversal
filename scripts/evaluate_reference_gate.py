@@ -27,6 +27,16 @@ def after_cutoff(markets, cutoff):
     return [m for m in markets if cutoff is None or m[4] >= cutoff]
 
 
+def frozen_cutoff(manifest):
+    expected = {"baseline":None, "reference_required":policy(True), "missing_allowed":policy(False)}
+    if manifest.get("policies") != expected:
+        raise ValueError("Frozen policies differ from current implementation")
+    cutoff = float(manifest["cutoff"])
+    if not math.isfinite(cutoff) or cutoff <= 0:
+        raise ValueError("Invalid frozen cutoff")
+    return cutoff
+
+
 def run(path, cutoff=None):
     policies = {"baseline":None, "reference_required":policy(True),
                 "missing_allowed":policy(False)}
@@ -65,7 +75,12 @@ if __name__ == "__main__":
     parser.add_argument("--db", default="data/historical-polyorderbooks-15m.sqlite")
     parser.add_argument("--output", default="reports/reference-gate.json")
     parser.add_argument("--cutoff", type=float, help="UTC epoch; include only markets starting at or after this frozen time")
+    parser.add_argument("--freeze", type=Path, help="Read and verify a saved policy freeze")
     args = parser.parse_args()
+    if args.freeze:
+        if args.cutoff is not None:
+            parser.error("Use either --freeze or --cutoff")
+        args.cutoff = frozen_cutoff(json.loads(args.freeze.read_text(encoding="utf-8-sig")))
     result = run(args.db, args.cutoff)
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text(json.dumps(result, indent=2), encoding="utf-8")
