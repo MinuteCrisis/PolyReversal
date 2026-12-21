@@ -2,6 +2,7 @@
 import json
 import math
 import hashlib
+import sqlite3
 from contextlib import closing
 from dataclasses import asdict
 from itertools import groupby
@@ -37,6 +38,17 @@ def frozen_cutoff(manifest):
     return cutoff
 
 
+def forward_coverage(path, cutoff):
+    with closing(sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro", uri=True)) as db:
+        db.execute("BEGIN")
+        markets, resolved = db.execute("""SELECT count(*), count(outcome) FROM markets
+            WHERE json_extract(payload,'$.start') >= ?""", (cutoff,)).fetchone()
+        snapshots, latest = db.execute("SELECT count(*),max(ts) FROM snapshots WHERE ts >= ?",
+                                       (cutoff,)).fetchone()
+        return {"markets_started":markets, "resolved_markets":resolved,
+                "snapshots_since_cutoff":snapshots, "latest_snapshot_ts":latest}
+
+
 def run(path, cutoff=None):
     policies = {"baseline":None, "reference_required":policy(True),
                 "missing_allowed":policy(False)}
@@ -44,7 +56,8 @@ def run(path, cutoff=None):
         selected, _ = select_markets([inventory(db)])
         selected = after_cutoff(selected, cutoff)
         if not selected:
-            return {"status":"no_resolved_markets", "cutoff":cutoff}
+            return {"status":"no_resolved_markets", "cutoff":cutoff,
+                    "coverage":forward_coverage(path, cutoff) if cutoff is not None else None}
         outcomes = {m:o for _,m,o,_,_,_ in selected}
         times = {m:t for _,m,_,t,_,_ in selected}
         checkpoints = {}
