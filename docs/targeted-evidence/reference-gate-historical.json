@@ -1,0 +1,257 @@
+{
+  "status": "exploratory",
+  "source": "data/historical-polyorderbooks-15m.sqlite",
+  "results": {
+    "baseline": {
+      "start": 1787271300.0,
+      "end": 1787661001.0,
+      "starting_balance": 25,
+      "ending_cost_basis_equity": 29.897415749999997,
+      "cash": 29.897415749999997,
+      "realized_net_pnl": 4.897415749999997,
+      "average_daily_realized_pnl": 0.9794831499999997,
+      "covered_days": 5,
+      "profitable_days": 2,
+      "losing_days": 3,
+      "zero_trade_days": 0,
+      "worst_day": -2.7835456,
+      "closed_trades": 20,
+      "hedge_completion_rate": 0.6,
+      "profit_factor": 1.5783905692288405,
+      "closed_trade_fees": 1.61788425,
+      "by_coin": {
+        "DOGE": {
+          "trades": 2,
+          "wins": 2,
+          "losses": 0,
+          "pnl": 1.2162250000000006,
+          "fees": 0.169775
+        },
+        "BTC": {
+          "trades": 3,
+          "wins": 1,
+          "losses": 2,
+          "pnl": -2.2569511,
+          "fees": 0.19735110000000006
+        },
+        "XRP": {
+          "trades": 4,
+          "wins": 3,
+          "losses": 1,
+          "pnl": 1.657193000000001,
+          "fees": 0.39220700000000003
+        },
+        "HYPE": {
+          "trades": 5,
+          "wins": 5,
+          "losses": 0,
+          "pnl": 7.161373899999998,
+          "fees": 0.46242609999999995
+        },
+        "BNB": {
+          "trades": 2,
+          "wins": 2,
+          "losses": 0,
+          "pnl": 1.3203053999999996,
+          "fees": 0.2258946
+        },
+        "ZEC": {
+          "trades": 2,
+          "wins": 0,
+          "losses": 2,
+          "pnl": -2.0792622499999998,
+          "fees": 0.08376225000000001
+        },
+        "SOL": {
+          "trades": 2,
+          "wins": 0,
+          "losses": 2,
+          "pnl": -2.1214682000000002,
+          "fees": 0.08646820000000002
+        }
+      },
+      "daily": {
+        "2026-08-21": {
+          "pnl": 4.822000399999999,
+          "trades": 8
+        },
+        "2026-08-22": {
+          "pnl": 5.6617900500000005,
+          "trades": 4
+        },
+        "2026-08-23": {
+          "pnl": -0.4557947000000009,
+          "trades": 4
+        },
+        "2026-08-24": {
+          "pnl": -2.7835456,
+          "trades": 2
+        },
+        "2026-08-25": {
+          "pnl": -2.3470344,
+          "trades": 2
+        }
+      },
+      "max_cost_basis_drawdown": 6.613620000000001,
+      "daily_mean_bootstrap_95": {
+        "lower_95": -2.2306931800000003,
+        "upper_95": 4.27031517,
+        "block_days": 2,
+        "replicates": 500
+      },
+      "open_positions": 0,
+      "limitations": "Cost-basis drawdown excludes liquidation marks. Bootstrap is descriptive and assumes representative days. Fees cover closed trades only. Partial calendar days may bias daily averages."
+    },
+    "reference_required": {
+      "start": 1787271300.0,
+      "end": 1787661001.0,
+      "starting_balance": 25,
+      "ending_cost_basis_equity": 25,
+      "cash": 25,
+      "realized_net_pnl": 0.0,
+      "average_daily_realized_pnl": 0.0,
+      "covered_days": 5,
+      "profitable_days": 0,
+      "losing_days": 0,
+      "zero_trade_days": 5,
+      "worst_day": 0.0,
+      "closed_trades": 0,
+      "hedge_completion_rate": null,
+      "profit_factor": null,
+      "closed_trade_fees": 0.0,
+      "by_coin": {},
+      "daily": {
+        "2026-08-21": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-22": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-23": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-24": {
+          "pnl": 0.0,
+          "trades": 0
+        },
+        "2026-08-25": {
+          "pnl": 0.0,
+          "trades": 0
+        }
+      },
+      "max_cost_basis_drawdown": 0.0,
+      "daily_mean_bootstrap_95": {
+        "lower_95": 0.0,
+        "upper_95": 0.0,
+        "block_days": 2,
+        "replicates": 500
+      },
+      "open_positions": 0,
+      "limitations": "Cost-basis drawdown excludes liquidation marks. Bootstrap is descriptive and assumes representative days. Fees cover closed trades only. Partial calendar days may bias daily averages."
+    },
+    "missing_allowed": {
+      "start": 1787271300.0,
+      "end": 1787661001.0,
+      "starting_balance": 25,
+      "ending_cost_basis_equity": 29.897415749999997,
+      "cash": 29.897415749999997,
+      "realized_net_pnl": 4.897415749999997,
+      "average_daily_realized_pnl": 0.9794831499999997,
+      "covered_days": 5,
+      "profitable_days": 2,
+      "losing_days": 3,
+      "zero_trade_days": 0,
+      "worst_day": -2.7835456,
+      "closed_trades": 20,
+      "hedge_completion_rate": 0.6,
+      "profit_factor": 1.5783905692288405,
+      "closed_trade_fees": 1.61788425,
+      "by_coin": {
+        "DOGE": {
+          "trades": 2,
+          "wins": 2,
+          "losses": 0,
+          "pnl": 1.2162250000000006,
+          "fees": 0.169775
+        },
+        "BTC": {
+          "trades": 3,
+          "wins": 1,
+          "losses": 2,
+          "pnl": -2.2569511,
+          "fees": 0.19735110000000006
+        },
+        "XRP": {
+          "trades": 4,
+          "wins": 3,
+          "losses": 1,
+          "pnl": 1.657193000000001,
+          "fees": 0.39220700000000003
+        },
+        "HYPE": {
+          "trades": 5,
+          "wins": 5,
+          "losses": 0,
+          "pnl": 7.161373899999998,
+          "fees": 0.46242609999999995
+        },
+        "BNB": {
+          "trades": 2,
+          "wins": 2,
+          "losses": 0,
+          "pnl": 1.3203053999999996,
+          "fees": 0.2258946
+        },
+        "ZEC": {
+          "trades": 2,
+          "wins": 0,
+          "losses": 2,
+          "pnl": -2.0792622499999998,
+          "fees": 0.08376225000000001
+        },
+        "SOL": {
+          "trades": 2,
+          "wins": 0,
+          "losses": 2,
+          "pnl": -2.1214682000000002,
+          "fees": 0.08646820000000002
+        }
+      },
+      "daily": {
+        "2026-08-21": {
+          "pnl": 4.822000399999999,
+          "trades": 8
+        },
+        "2026-08-22": {
+          "pnl": 5.6617900500000005,
+          "trades": 4
+        },
+        "2026-08-23": {
+          "pnl": -0.4557947000000009,
+          "trades": 4
+        },
+        "2026-08-24": {
+          "pnl": -2.7835456,
+          "trades": 2
+        },
+        "2026-08-25": {
+          "pnl": -2.3470344,
+          "trades": 2
+        }
+      },
+      "max_cost_basis_drawdown": 6.613620000000001,
+      "daily_mean_bootstrap_95": {
+        "lower_95": -2.2306931800000003,
+        "upper_95": 4.27031517,
+        "block_days": 2,
+        "replicates": 500
+      },
+      "open_positions": 0,
+      "limitations": "Cost-basis drawdown excludes liquidation marks. Bootstrap is descriptive and assumes representative days. Fees cover closed trades only. Partial calendar days may bias daily averages."
+    }
+  },
+  "warning": "First eligible signal only. Reference availability and source quality vary. This archive is reused; no independent validation is implied."
+}

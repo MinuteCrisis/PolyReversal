@@ -1,0 +1,131 @@
+{
+  "status": "exploratory",
+  "source": "data/predictor-live.sqlite",
+  "results": {
+    "baseline": {
+      "start": 1797736500,
+      "end": 1797786076.5060313,
+      "starting_balance": 25,
+      "ending_cost_basis_equity": 24.330158719999996,
+      "cash": 24.330158719999996,
+      "realized_net_pnl": -0.6698412799999994,
+      "average_daily_realized_pnl": -0.6698412799999994,
+      "covered_days": 1,
+      "profitable_days": 0,
+      "losing_days": 1,
+      "zero_trade_days": 0,
+      "worst_day": -0.6698412799999994,
+      "closed_trades": 2,
+      "hedge_completion_rate": 0.5,
+      "profit_factor": 0.31696221135121366,
+      "closed_trade_fees": 0.09864128,
+      "by_coin": {
+        "BTC": {
+          "trades": 1,
+          "wins": 1,
+          "losses": 0,
+          "pnl": 0.3108384000000006,
+          "fees": 0.0907616
+        },
+        "ETH": {
+          "trades": 1,
+          "wins": 0,
+          "losses": 1,
+          "pnl": -0.98067968,
+          "fees": 0.007879680000000002
+        }
+      },
+      "daily": {
+        "2026-12-20": {
+          "pnl": -0.6698412799999994,
+          "trades": 2
+        }
+      },
+      "max_cost_basis_drawdown": 0.9806796800000015,
+      "daily_mean_bootstrap_95": null,
+      "open_positions": 0,
+      "limitations": "Cost-basis drawdown excludes liquidation marks. Bootstrap is descriptive and assumes representative days. Fees cover closed trades only. Partial calendar days may bias daily averages."
+    },
+    "reference_required": {
+      "start": 1797736500,
+      "end": 1797786076.5060313,
+      "starting_balance": 25,
+      "ending_cost_basis_equity": 25,
+      "cash": 25,
+      "realized_net_pnl": 0.0,
+      "average_daily_realized_pnl": 0.0,
+      "covered_days": 1,
+      "profitable_days": 0,
+      "losing_days": 0,
+      "zero_trade_days": 1,
+      "worst_day": 0.0,
+      "closed_trades": 0,
+      "hedge_completion_rate": null,
+      "profit_factor": null,
+      "closed_trade_fees": 0.0,
+      "by_coin": {},
+      "daily": {
+        "2026-12-20": {
+          "pnl": 0.0,
+          "trades": 0
+        }
+      },
+      "max_cost_basis_drawdown": 0.0,
+      "daily_mean_bootstrap_95": null,
+      "open_positions": 0,
+      "limitations": "Cost-basis drawdown excludes liquidation marks. Bootstrap is descriptive and assumes representative days. Fees cover closed trades only. Partial calendar days may bias daily averages."
+    },
+    "missing_allowed": {
+      "start": 1797736500,
+      "end": 1797786076.5060313,
+      "starting_balance": 25,
+      "ending_cost_basis_equity": 23.81393102,
+      "cash": 23.81393102,
+      "realized_net_pnl": -1.1860689799999995,
+      "average_daily_realized_pnl": -1.1860689799999997,
+      "covered_days": 1,
+      "profitable_days": 0,
+      "losing_days": 1,
+      "zero_trade_days": 0,
+      "worst_day": -1.1860689799999997,
+      "closed_trades": 4,
+      "hedge_completion_rate": 0.5,
+      "profit_factor": 0.4260215931087884,
+      "closed_trade_fees": 0.05066898,
+      "by_coin": {
+        "HYPE": {
+          "trades": 2,
+          "wins": 1,
+          "losses": 1,
+          "pnl": -0.4674636799999994,
+          "fees": 0.026663680000000006
+        },
+        "ETH": {
+          "trades": 1,
+          "wins": 0,
+          "losses": 1,
+          "pnl": -1.054368,
+          "fees": 0.008368
+        },
+        "XRP": {
+          "trades": 1,
+          "wins": 1,
+          "losses": 0,
+          "pnl": 0.33576269999999964,
+          "fees": 0.015637299999999996
+        }
+      },
+      "daily": {
+        "2026-12-20": {
+          "pnl": -1.1860689799999997,
+          "trades": 4
+        }
+      },
+      "max_cost_basis_drawdown": 2.0664000000000016,
+      "daily_mean_bootstrap_95": null,
+      "open_positions": 0,
+      "limitations": "Cost-basis drawdown excludes liquidation marks. Bootstrap is descriptive and assumes representative days. Fees cover closed trades only. Partial calendar days may bias daily averages."
+    }
+  },
+  "warning": "First eligible signal only. Reference availability and source quality vary. This archive is reused; no independent validation is implied."
+}

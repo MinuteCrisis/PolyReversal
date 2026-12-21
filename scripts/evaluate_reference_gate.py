@@ -1,0 +1,64 @@
+"""Test a predeclared directional reference gate using causal entry features."""
+import json
+import math
+from contextlib import closing
+from dataclasses import asdict
+from itertools import groupby
+from pathlib import Path
+
+from polyreversal.continuous_history import inventory, open_source, select_markets, stream
+from polyreversal.historical_metrics import summarize
+from polyreversal.models import Snapshot
+from polyreversal.prearmed_hedge_simulator import PrearmedHedgeSimulator
+from polyreversal.predictor import FEATURES
+from polyreversal.simulator import Config
+
+
+def policy(require_reference):
+    weights = {"reference_distance":1, "reference_missing":-10 if require_reference else 1}
+    return {"config":asdict(Config()), "threshold":.500001,
+            "model":{"features":list(FEATURES), "means":[0]*len(FEATURES),
+                     "scales":[.001 if k == "reference_distance" else 1 for k in FEATURES],
+                     "weights":[weights.get(k,0) for k in FEATURES], "bias":0}}
+
+
+def run(path):
+    policies = {"baseline":None, "reference_required":policy(True),
+                "missing_allowed":policy(False)}
+    with closing(open_source(path)) as db:
+        selected, _ = select_markets([inventory(db)])
+        if not selected:
+            return {"status":"no_resolved_markets"}
+        outcomes = {m:o for _,m,o,_,_,_ in selected}
+        times = {m:t for _,m,_,t,_,_ in selected}
+        checkpoints = {}
+        for hour, group in groupby(stream(db, set(outcomes), 0), key=lambda e: math.floor(e[0]/3600)):
+            rows = [Snapshot.parse(json.loads(p)) for _,_,_,p in group]
+            for name, predictor in policies.items():
+                result = PrearmedHedgeSimulator(Config(), predictor=predictor).run(rows, outcomes,
+                    as_of=math.nextafter((hour+1)*3600., -math.inf), resolution_times=times,
+                    checkpoint=checkpoints.get(name), save_checkpoint=True)
+                checkpoints[name] = result["checkpoint"]
+        start = min(x[4] for x in selected)
+        end = max(max(times.values()), max(x[5] for x in selected)+60)+1
+        results = {}
+        for name, predictor in policies.items():
+            result = PrearmedHedgeSimulator(Config(), predictor=predictor).run([], outcomes,
+                as_of=end, resolution_times=times, checkpoint=checkpoints[name], save_checkpoint=True)
+            results[name] = summarize(result, start, end, bootstrap=500)
+        return {"status":"exploratory", "source":str(path), "results":results,
+                "warning":"First eligible signal only. Reference availability and source quality vary. "
+                          "This archive is reused; no independent validation is implied."}
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--db", default="data/historical-polyorderbooks-15m.sqlite")
+    parser.add_argument("--output", default="reports/reference-gate.json")
+    args = parser.parse_args()
+    result = run(args.db)
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.output).write_text(json.dumps(result, indent=2), encoding="utf-8")
+    for name, row in result.get("results", {}).items():
+        print(name, row["realized_net_pnl"], row["closed_trades"])
