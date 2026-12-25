@@ -138,20 +138,26 @@ def compact_history(rows, ceiling=.99):
     return kept
 
 
-def run(path, cutoff):
+def run(path, cutoff, start=0.):
+    if not 0 <= start < cutoff:
+        raise ValueError("Expected a start before the cutoff")
     with closing(sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro", uri=True)) as db:
         db.execute("BEGIN")
         groups = []
+        markets_inspected = 0
         rows = db.execute("""SELECT s.market,s.payload,m.outcome,m.resolved_at FROM snapshots s
-            JOIN markets m ON m.id=s.market WHERE s.ts<=? AND json_extract(m.payload,'$.end')<=?
-            ORDER BY s.market,s.ts""", (cutoff,cutoff))
+            JOIN markets m ON m.id=s.market WHERE s.ts>=? AND s.ts<=?
+                AND json_extract(m.payload,'$.start')>=? AND json_extract(m.payload,'$.end')<=?
+            ORDER BY s.market,s.ts""", (start,cutoff,start,cutoff))
         for _, group in groupby(rows, lambda r:r[0]):
+            markets_inspected += 1
             first = next(group)
             from itertools import chain
             history = compact_history(chain((first,), group))
             if history:
                 groups.append((history, first[2], first[3] if first[3] and first[3]<=cutoff else None))
-        return {"cutoff": cutoff, "evidence": "EXPLORATORY",
+        return {"start": start, "cutoff": cutoff, "evidence": "EXPLORATORY",
+                "markets_inspected": markets_inspected, "qualifying_markets": len(groups),
                 "base": replay(groups, cutoff=cutoff), "conservative": replay(groups, latency=5, depth=.5, cutoff=cutoff),
                 "warning": "Snapshot IOC estimates, independent legs and cost-basis accounting. "
                            "Censored execution remains reserved. No queue priority or live fills verified."}
@@ -161,9 +167,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--db", required=True)
     p.add_argument("--cutoff", type=float, required=True)
+    p.add_argument("--start", type=float, default=0.)
     p.add_argument("--output", required=True)
     a = p.parse_args()
-    result = run(a.db, a.cutoff)
+    result = run(a.db, a.cutoff, a.start)
     Path(a.output).write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")
     print(json.dumps(result, indent=2))
 

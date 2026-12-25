@@ -22,7 +22,8 @@ SHADOW_REPORTS = {"daily_budget_shadow": "daily-budget-shadow.json",
                   "prearmed_budget_shadow": "prearmed-budget-shadow.json",
                   "prearmed_sell_stop_shadow": "prearmed-sell-stop-shadow.json",
                   "strategy_forward": "strategy-forward.json",
-                  "feasibility_monitor": "feasibility-status.json"}
+                  "feasibility_monitor": "feasibility-status.json",
+                  "trade_outcome_audit": "trade-outcome-audit.json"}
 
 
 def settings(path):
@@ -82,7 +83,8 @@ def commands(db, port, sequence, reference="binance", research_interval=1800):
                                   "--db", str(db), "--observations", str(db.parent/"ptb-observations.sqlite"),
                                   "--interval", "60", "--recent", "0"]
     for module, filename in SHADOW_REPORTS.items():
-        if module == "strategy_forward" and not (db.parent/"payoff-policy-v1.json").exists():
+        if module in ("strategy_forward", "feasibility_monitor", "trade_outcome_audit") and not (
+                db.parent/"payoff-policy-v1.json").exists():
             continue
         stem = Path(filename).stem
         result[module] = [sys.executable, "-m", "polyreversal."+module, "--db", str(db),
@@ -95,6 +97,12 @@ def commands(db, port, sequence, reference="binance", research_interval=1800):
             result[module] = [sys.executable, "-m", "polyreversal.feasibility_monitor", "--db", str(db),
                 "--journal", str(db.parent/"strategy-forward.sqlite"),
                 "--state", str(db.parent/"signal-feasibility-v6.sqlite"),
+                "--artifact", str(db.parent/"payoff-policy-v1.json"),
+                "--output", str(db.parent.parent/"reports"/filename), "--interval", "60"]
+        if module == "trade_outcome_audit":
+            result[module] = [sys.executable, "-m", "polyreversal.trade_outcome_audit", "--db", str(db),
+                "--journal", str(db.parent/"strategy-forward.sqlite"),
+                "--diagnostic", str(db.parent/"signal-feasibility-v6.sqlite"),
                 "--artifact", str(db.parent/"payoff-policy-v1.json"),
                 "--output", str(db.parent.parent/"reports"/filename), "--interval", "60"]
     return result
@@ -120,6 +128,8 @@ def check_shadow_locks(db):
     for name, filename in SHADOW_REPORTS.items():
         stem = "signal-feasibility-v6" if name == "feasibility_monitor" else Path(filename).stem
         lock = Path(db).parent / (stem+".lock")
+        if name == "trade_outcome_audit":
+            lock = Path(db).parent.parent / "reports" / (stem+".lock")
         if lock.exists():
             try:
                 with exclusive(lock):
@@ -275,9 +285,12 @@ def main():
     p.add_argument("--duration", type=float, help="Optional run duration in seconds")
     p.add_argument("--research-interval", type=float, default=1800,
                    help="Seconds between read-only research cycles")
+    p.add_argument("--no-auxiliary-research", action="store_true",
+                   help="Skip the periodic research cycle and price-to-beat observer")
     a = p.parse_args()
     logging.basicConfig(level=logging.INFO)
-    supervise(a.db, a.port, a.sequence, a.logs, a.reference, a.duration, a.research_interval)
+    supervise(a.db, a.port, a.sequence, a.logs, a.reference, a.duration,
+              None if a.no_auxiliary_research else a.research_interval)
 
 
 if __name__ == "__main__":
